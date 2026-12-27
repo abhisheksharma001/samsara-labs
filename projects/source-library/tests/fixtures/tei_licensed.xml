@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+ <teiHeader>
+  <fileDesc>
+   <titleStmt>
+    <title xml:lang="lat">De Exemplo</title>
+    <author>Fixturius</author>
+    <editor>A. Editor</editor>
+   </titleStmt>
+   <publicationStmt>
+    <availability><licence target="https://creativecommons.org/licenses/by-sa/4.0/">Available under CC BY-SA 4.0</licence></availability>
+   </publicationStmt>
+   <sourceDesc><biblStruct><monogr>
+    <editor>A. Editor</editor>
+    <imprint><pubPlace>Leipzig</pubPlace><publisher>Teubner</publisher><date>1912</date></imprint>
+   </monogr></biblStruct></sourceDesc>
+  </fileDesc>
+ </teiHeader>
+ <text><body>
+  <div type="edition" xml:lang="lat" n="urn:cts:latinLit:fix001.fix001.test-lat1">
+   <head>DE EXEMPLO</head>
+   <div type="textpart" subtype="book" n="1">
+    <head>LIBER PRIMUS</head>
+    <div type="textpart" subtype="chapter" n="pr">
+     <div type="textpart" subtype="section" n="1"><p>Aqua   ducitur<note>editor's note, dropped</note> per canales&mdash;structiles.</p></div>
+     <div type="textpart" subtype="section" n="2"><p>Fistulis plumbeis<pb n="5"/> aut tubulis fictilibus.</p><p>Altera paragraphus.</p></div>
+    </div>
+    <div type="textpart" subtype="chapter" n="2">
+     <div type="textpart" subtype="section" n="1"><p>Calx et harena.</p></div>
+     <div type="textpart" subtype="section" n="10"><p>Pulvis Puteolanus.</p></div>
+    </div>
+   </div>
+   <div type="textpart" subtype="book" n="2">
+    <div type="textpart" subtype="chapter" n="1">
+     <div type="textpart" subtype="section" n="1"><p>Liber secundus.</p></div>
+    </div>
+   </div>
+  </div>
+ </body></text>
+</TEI>

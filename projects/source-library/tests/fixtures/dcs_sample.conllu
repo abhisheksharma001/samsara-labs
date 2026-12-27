@@ -1,0 +1,22 @@
+## text: Kṛṣiparāśara
+## text_id: 395
+## chapter: KṛṣiPar, 1
+## chapter_id: 7410
+# text = prajāpatiṃ namaskṛtya kṛṣikarmavivecanam
+# sent_id = 505368
+# sent_counter = 1
+# sent_subcounter = 1
+1	prajāpatiṃ	prajāpati	NOUN	_	Case=Acc	_	_	_	LemmaId=151290
+2	namaskṛtya	namaskṛ	VERB	_	VerbForm=Conv	_	_	_	LemmaId=167646
+
+# text = kṛṣakāṇāṃ hitārthāya brūte ṛṣiparāśaraḥ
+# sent_id = 505369
+# sent_counter = 1
+# sent_subcounter = 2
+1	kṛṣakāṇāṃ	kṛṣaka	NOUN	_	Case=Gen	_	_	_	LemmaId=4036
+
+# text = caturvedāntago vipraḥ śāstravādī vicakṣaṇaḥ
+# sent_id = 505370
+# sent_counter = 2
+# sent_subcounter = 1
+1	caturvedāntago	_	_	_	_	_	_	_	_
