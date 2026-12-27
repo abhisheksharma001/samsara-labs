@@ -1,0 +1,1800 @@
+{
+ "manifest_version": 1,
+ "total_records": 17755,
+ "sources": [
+  {
+   "id": "perseus-greek",
+   "name": "Perseus Digital Library, canonical Greek literature",
+   "status": "collected",
+   "records": 2862,
+   "files": [
+    {
+     "work_id": "euclid-elements",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg1799/tlg001/tlg1799.tlg001.perseus-grc2.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 602,
+     "title": "Στοιχεῖα",
+     "edition": "Johan Ludvig Heiberg, Teubner, Leipzig, 1883-1888",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "euclid-elements",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg1799/tlg001/tlg1799.tlg001.perseus-eng2.xml",
+     "language": "eng",
+     "status": "ok",
+     "records": 607,
+     "title": "The Thirteen Books of Euclid's Elements",
+     "edition": "Thomas Little Heath, Cambridge University Press, Cambridge, UK, 1908",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg001",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg001/tlg0627.tlg001.perseus-grc2.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 24,
+     "title": "Περὶ ἀρχαίας ἰατρικῆς",
+     "edition": "William Henry Samuel Jones, William Heinemann Ltd., London, 1923",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg001",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg001/tlg0627.tlg001.perseus-eng3.xml",
+     "language": "eng",
+     "status": "ok",
+     "records": 24,
+     "title": "On Ancient Medicine",
+     "edition": "Francis Adams, William Wood and Company, New York, 1886",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg002",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg002/tlg0627.tlg002.perseus-grc2.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 24,
+     "title": "Περὶ ἀέρων, ὑδάτων, τόπων",
+     "edition": "William Henry Samuel Jones, William Heinemann Ltd., London, 1923",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg002",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg002/tlg0627.tlg002.perseus-eng3.xml",
+     "language": "eng",
+     "status": "ok",
+     "records": 24,
+     "title": "On Airs, Waters, and Places",
+     "edition": "Francis Adams, William Wood and Company, New York, 1886",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg003",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg003/tlg0627.tlg003.perseus-grc2.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 25,
+     "title": "Προγνωστικόν",
+     "edition": "Émile Littré, Adolf M. Hakkert, Amsterdam, 1961",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg003",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg003/tlg0627.tlg003.perseus-eng2.xml",
+     "language": "eng",
+     "status": "ok",
+     "records": 25,
+     "title": "The Book of Prognostics",
+     "edition": "Francis Adams, William Wood and Company, New York, 1886",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg004",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg004/tlg0627.tlg004.perseus-grc2.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 18,
+     "title": "Περὶ διαίτης ὀξέων",
+     "edition": "Émile Littré, Adolf M. Hakkert, Amsterdam, 1961",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg004",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg004/tlg0627.tlg004.perseus-eng2.xml",
+     "language": "eng",
+     "status": "ok",
+     "records": 57,
+     "title": "On Regimen in Acute Diseases",
+     "edition": "Francis Adams, William Wood and Company, New York, 1886",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg006",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg006/tlg0627.tlg006.perseus-grc2.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 83,
+     "title": "Ἐπιδημίων",
+     "edition": "William Henry Samuel Jones, William Heinemann Ltd., London, 1923",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg006",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg006/tlg0627.tlg006.perseus-eng3.xml",
+     "language": "eng",
+     "status": "ok",
+     "records": 77,
+     "title": "The Epidemics",
+     "edition": "Francis Adams, William Wood and Company, New York, 1886",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg007",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg007/tlg0627.tlg007.perseus-grc2.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 21,
+     "title": "Περὶ τῶν ἐν κεφαλῇ τρωμάτων",
+     "edition": "Émile Littré, Adolf M. Hakkert, Amsterdam, 1961",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg007",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg007/tlg0627.tlg007.perseus-eng2.xml",
+     "language": "eng",
+     "status": "ok",
+     "records": 21,
+     "title": "On Injuries of the Head",
+     "edition": "Francis Adams, William Wood and Company, New York, 1886",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg008",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg008/tlg0627.tlg008.perseus-grc2.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 25,
+     "title": "Κατ’ ἰητρεῖον",
+     "edition": "Émile Littré, Adolf M. Hakkert, Amsterdam, 1961",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg008",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg008/tlg0627.tlg008.perseus-eng2.xml",
+     "language": "eng",
+     "status": "ok",
+     "records": 25,
+     "title": "On the Surgery",
+     "edition": "Francis Adams, William Wood and Company, New York, 1886",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg009",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg009/tlg0627.tlg009.perseus-grc2.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 48,
+     "title": "Περὶ ἀγμῶν",
+     "edition": "Émile Littré, Adolf M. Hakkert, Amsterdam, 1961",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg009",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg009/tlg0627.tlg009.perseus-eng2.xml",
+     "language": "eng",
+     "status": "ok",
+     "records": 49,
+     "title": "On Fractures",
+     "edition": "Francis Adams, William Wood and Company, New York, 1886",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg010",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg010/tlg0627.tlg010.perseus-grc2.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 87,
+     "title": "Περὶ ἄρθρων",
+     "edition": "Émile Littré, Adolf M. Hakkert, Amsterdam, 1961",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg010",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg010/tlg0627.tlg010.perseus-eng2.xml",
+     "language": "eng",
+     "status": "ok",
+     "records": 87,
+     "title": "On the Articulations",
+     "edition": "Francis Adams, William Wood and Company, New York, 1886",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg011",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg011/tlg0627.tlg011.perseus-grc2.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 42,
+     "title": "Μοχλικός",
+     "edition": "Émile Littré, Adolf M. Hakkert, Amsterdam, 1961",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg011",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg011/tlg0627.tlg011.perseus-eng2.xml",
+     "language": "eng",
+     "status": "ok",
+     "records": 42,
+     "title": "Mochlicus",
+     "edition": "Francis Adams, William Wood and Company, New York, 1886",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg012",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg012/tlg0627.tlg012.perseus-grc2.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 412,
+     "title": "Ἀφορισμοί",
+     "edition": "Émile Littré, Adolf M. Hakkert, Amsterdam, 1961",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg012",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg012/tlg0627.tlg012.perseus-eng2.xml",
+     "language": "eng",
+     "status": "ok",
+     "records": 413,
+     "title": "Aphorisms",
+     "edition": "Francis Adams, William Wood and Company, New York, 1886",
+     "license": "CC BY-SA 4.0"
+    }
+   ]
+  },
+  {
+   "id": "perseus-latin",
+   "name": "Perseus Digital Library, canonical Latin literature",
+   "status": "collected",
+   "records": 1458,
+   "files": [
+    {
+     "work_id": "vitruvius-de-architectura",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/b90cd90b1721c76bbf692540a9d006a2373c1e8a/data/phi1056/phi001/phi1056.phi001.perseus-lat2.xml",
+     "language": "lat",
+     "status": "ok",
+     "records": 727,
+     "title": "De Architectura",
+     "edition": "Fritz Krohn, B.G. Teubner, Leipzig, 1912",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "vitruvius-de-architectura",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/b90cd90b1721c76bbf692540a9d006a2373c1e8a/data/phi1056/phi001/phi1056.phi001.perseus-eng2.xml",
+     "language": "eng",
+     "status": "ok",
+     "records": 731,
+     "title": "The Ten Books on Architecture",
+     "edition": "Morris Hicky Morgan, Harvard University Press, Cambridge, 1914",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "celsus-de-medicina",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/b90cd90b1721c76bbf692540a9d006a2373c1e8a/data/phi0836/phi002/phi0836.phi002.perseus-lat6.xml",
+     "language": "lat",
+     "status": "skipped",
+     "reason": "licence in file header is not one we may redistribute: no licence statement in the header"
+    },
+    {
+     "work_id": "celsus-de-medicina",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/b90cd90b1721c76bbf692540a9d006a2373c1e8a/data/phi0836/phi002/phi0836.phi002.perseus-eng2.xml",
+     "language": "eng",
+     "status": "skipped",
+     "reason": "licence in file header is not one we may redistribute: no licence statement in the header"
+    },
+    {
+     "work_id": "columella-res-rustica",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/b90cd90b1721c76bbf692540a9d006a2373c1e8a/data/phi0845/phi002/phi0845.phi002.perseus-lat3.xml",
+     "language": "lat",
+     "status": "skipped",
+     "reason": "licence in file header is not one we may redistribute: no licence statement in the header"
+    },
+    {
+     "work_id": "columella-res-rustica",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/b90cd90b1721c76bbf692540a9d006a2373c1e8a/data/phi0845/phi002/phi0845.phi002.perseus-eng1.xml",
+     "language": "eng",
+     "status": "skipped",
+     "reason": "licence in file header is not one we may redistribute: no licence statement in the header"
+    },
+    {
+     "work_id": "pliny-naturalis-historia",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/b90cd90b1721c76bbf692540a9d006a2373c1e8a/data/phi0978/phi001/phi0978.phi001.perseus-lat2.xml",
+     "language": "lat",
+     "status": "skipped",
+     "reason": "licence in file header is not one we may redistribute: no licence statement in the header"
+    },
+    {
+     "work_id": "pliny-naturalis-historia",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/b90cd90b1721c76bbf692540a9d006a2373c1e8a/data/phi0978/phi001/phi0978.phi001.perseus-eng1.xml",
+     "language": "eng",
+     "status": "skipped",
+     "reason": "licence in file header is not one we may redistribute: no licence statement in the header"
+    }
+   ]
+  },
+  {
+   "id": "first1kgreek",
+   "name": "Open Greek and Latin, First Thousand Years of Greek",
+   "status": "collected",
+   "records": 1050,
+   "files": [
+    {
+     "work_id": "hero-tlg001",
+     "url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173/data/tlg0559/tlg001/tlg0559.tlg001.1st1K-grc1.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 81,
+     "title": "Πνευματικά",
+     "edition": "Wilhelm Schmidt, Teubner, Leipzig, 1899",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hero-tlg002",
+     "url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173/data/tlg0559/tlg002/tlg0559.tlg002.1st1K-grc1.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 31,
+     "title": "De automatis",
+     "edition": "Wilhelm Schmidt, Teubner, Leipzig, 1899",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "ptolemy-tlg001",
+     "url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173/data/tlg0363/tlg001/tlg0363.tlg001.1st1K-grc1.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 155,
+     "title": "Μαθηματικὴ Σύνταξις",
+     "edition": "J. L. Heiberg, Leipzig, Teubner, 1898",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "theophrastus-tlg001",
+     "url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173/data/tlg0093/tlg001/tlg0093.tlg001.1st1K-grc1.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 783,
+     "title": "Enquiry into Plants",
+     "edition": "Arthur Hort, William Heinemann, London, 1916",
+     "license": "CC BY-SA 4.0"
+    }
+   ]
+  },
+  {
+   "id": "dcs",
+   "name": "Digital Corpus of Sanskrit (DCS)",
+   "status": "collected",
+   "records": 11965,
+   "files": [
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0000-Su%2C%20S%C5%AB.%2C%201-2054.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 41,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0001-Su%2C%20S%C5%AB.%2C%202-2055.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 10,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0002-Su%2C%20S%C5%AB.%2C%203-2056.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 12,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0003-Su%2C%20S%C5%AB.%2C%204-2060.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 9,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0004-Su%2C%20S%C5%AB.%2C%205-2061.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 42,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0005-Su%2C%20S%C5%AB.%2C%206-2076.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 38,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0006-Su%2C%20S%C5%AB.%2C%207-2713.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 22,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0007-Su%2C%20S%C5%AB.%2C%208-2714.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 20,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0008-Su%2C%20S%C5%AB.%2C%209-2734.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 6,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0009-Su%2C%20S%C5%AB.%2C%2010-2735.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 9,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0010-Su%2C%20S%C5%AB.%2C%2011-2736.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 31,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0011-Su%2C%20S%C5%AB.%2C%2012-2738.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 39,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0012-Su%2C%20S%C5%AB.%2C%2013-2777.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 24,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0013-Su%2C%20S%C5%AB.%2C%2014-2136.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 45,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0014-Su%2C%20S%C5%AB.%2C%2015-2585.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 41,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0015-Su%2C%20S%C5%AB.%2C%2016-2586.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 26,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0016-Su%2C%20S%C5%AB.%2C%2017-2587.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 5,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0017-Su%2C%20S%C5%AB.%2C%2018-2588.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 45,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0018-Su%2C%20S%C5%AB.%2C%2019-2589.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 37,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0019-Su%2C%20S%C5%AB.%2C%2020-2590.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 30,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0020-Su%2C%20S%C5%AB.%2C%2021-2591.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 40,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0021-Su%2C%20S%C5%AB.%2C%2022-2592.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 13,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0022-Su%2C%20S%C5%AB.%2C%2023-2593.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 21,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0023-Su%2C%20S%C5%AB.%2C%2024-2594.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 12,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0024-Su%2C%20S%C5%AB.%2C%2025-2901.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 46,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0025-Su%2C%20S%C5%AB.%2C%2026-2902.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 23,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0026-Su%2C%20S%C5%AB.%2C%2027-2903.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 26,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0027-Su%2C%20S%C5%AB.%2C%2028-2904.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 21,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0028-Su%2C%20S%C5%AB.%2C%2029-2905.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 81,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0029-Su%2C%20S%C5%AB.%2C%2030-2906.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 23,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0030-Su%2C%20S%C5%AB.%2C%2031-2907.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 32,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0031-Su%2C%20S%C5%AB.%2C%2032-2908.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 7,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0032-Su%2C%20S%C5%AB.%2C%2033-3362.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 26,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0033-Su%2C%20S%C5%AB.%2C%2034-3361.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 26,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0034-Su%2C%20S%C5%AB.%2C%2035-3363.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 50,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0035-Su%2C%20S%C5%AB.%2C%2036-3383.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 17,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0036-Su%2C%20S%C5%AB.%2C%2037-3384.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 33,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0037-Su%2C%20S%C5%AB.%2C%2038-3385.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 81,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0038-Su%2C%20S%C5%AB.%2C%2039-3386.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 14,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0039-Su%2C%20S%C5%AB.%2C%2040-3387.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 21,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0040-Su%2C%20S%C5%AB.%2C%2041-3509.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 12,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0041-Su%2C%20S%C5%AB.%2C%2042-3515.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 13,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0042-Su%2C%20S%C5%AB.%2C%2043-3590.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 11,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0043-Su%2C%20S%C5%AB.%2C%2044-3591.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 91,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0044-Su%2C%20S%C5%AB.%2C%2045-3605.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 229,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "susrutasamhita-sutrasthana",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Su%C5%9Brutasa%E1%B9%83hit%C4%81/Su%C5%9Brutasa%E1%B9%83hit%C4%81-0045-Su%2C%20S%C5%AB.%2C%2046-3663.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 532,
+     "title": "Suśrutasaṃhitā, Sūtrasthāna",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasaratnasamuccaya",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Rasaratnasamuccaya/Rasaratnasamuccaya-0000-RRS%2C%201-1208.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 90,
+     "title": "Rasaratnasamuccaya",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasaratnasamuccaya",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Rasaratnasamuccaya/Rasaratnasamuccaya-0001-RRS%2C%202-1321.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 163,
+     "title": "Rasaratnasamuccaya",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasaratnasamuccaya",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Rasaratnasamuccaya/Rasaratnasamuccaya-0002-RRS%2C%203-1599.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 166,
+     "title": "Rasaratnasamuccaya",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasaratnasamuccaya",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Rasaratnasamuccaya/Rasaratnasamuccaya-0003-RRS%2C%204-1600.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 77,
+     "title": "Rasaratnasamuccaya",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasaratnasamuccaya",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Rasaratnasamuccaya/Rasaratnasamuccaya-0004-RRS%2C%205-1601.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 243,
+     "title": "Rasaratnasamuccaya",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasaratnasamuccaya",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Rasaratnasamuccaya/Rasaratnasamuccaya-0005-RRS%2C%206-1602.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 64,
+     "title": "Rasaratnasamuccaya",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasaratnasamuccaya",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Rasaratnasamuccaya/Rasaratnasamuccaya-0006-RRS%2C%207-1603.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 37,
+     "title": "Rasaratnasamuccaya",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasaratnasamuccaya",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Rasaratnasamuccaya/Rasaratnasamuccaya-0007-RRS%2C%208-1604.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 101,
+     "title": "Rasaratnasamuccaya",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasaratnasamuccaya",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Rasaratnasamuccaya/Rasaratnasamuccaya-0008-RRS%2C%209-1605.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 87,
+     "title": "Rasaratnasamuccaya",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasaratnasamuccaya",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Rasaratnasamuccaya/Rasaratnasamuccaya-0009-RRS%2C%2010-1626.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 97,
+     "title": "Rasaratnasamuccaya",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasaratnasamuccaya",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Rasaratnasamuccaya/Rasaratnasamuccaya-0010-RRS%2C%2011-1709.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 135,
+     "title": "Rasaratnasamuccaya",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasaratnasamuccaya",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Rasaratnasamuccaya/Rasaratnasamuccaya-0011-RRS%2C%2012-1748.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 150,
+     "title": "Rasaratnasamuccaya",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasaratnasamuccaya",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Rasaratnasamuccaya/Rasaratnasamuccaya-0012-RRS%2C%2013-1871.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 95,
+     "title": "Rasaratnasamuccaya",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasaratnasamuccaya",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Rasaratnasamuccaya/Rasaratnasamuccaya-0013-RRS%2C%2014-1914.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 100,
+     "title": "Rasaratnasamuccaya",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasaratnasamuccaya",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Rasaratnasamuccaya/Rasaratnasamuccaya-0014-RRS%2C%2015-4085.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 88,
+     "title": "Rasaratnasamuccaya",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasaratnasamuccaya",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Rasaratnasamuccaya/Rasaratnasamuccaya-0015-RRS%2C%2016-4088.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 159,
+     "title": "Rasaratnasamuccaya",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasaratnasamuccaya",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Rasaratnasamuccaya/Rasaratnasamuccaya-0016-RRS%2C%2017-4109.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 21,
+     "title": "Rasaratnasamuccaya",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasaratnasamuccaya",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Rasaratnasamuccaya/Rasaratnasamuccaya-0017-RRS%2C%2022-5277.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 29,
+     "title": "Rasaratnasamuccaya",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasarnava",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ras%C4%81r%E1%B9%87ava/Ras%C4%81r%E1%B9%87ava-0000-RAr%E1%B9%87%2C%201-1051.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 60,
+     "title": "Rasārṇava",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasarnava",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ras%C4%81r%E1%B9%87ava/Ras%C4%81r%E1%B9%87ava-0001-RAr%E1%B9%87%2C%202-1053.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 133,
+     "title": "Rasārṇava",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasarnava",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ras%C4%81r%E1%B9%87ava/Ras%C4%81r%E1%B9%87ava-0002-RAr%E1%B9%87%2C%203-1060.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 33,
+     "title": "Rasārṇava",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasarnava",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ras%C4%81r%E1%B9%87ava/Ras%C4%81r%E1%B9%87ava-0003-RAr%E1%B9%87%2C%204-1061.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 65,
+     "title": "Rasārṇava",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasarnava",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ras%C4%81r%E1%B9%87ava/Ras%C4%81r%E1%B9%87ava-0004-RAr%E1%B9%87%2C%205-1108.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 45,
+     "title": "Rasārṇava",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasarnava",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ras%C4%81r%E1%B9%87ava/Ras%C4%81r%E1%B9%87ava-0005-RAr%E1%B9%87%2C%206-1186.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 140,
+     "title": "Rasārṇava",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasarnava",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ras%C4%81r%E1%B9%87ava/Ras%C4%81r%E1%B9%87ava-0006-RAr%E1%B9%87%2C%207-1580.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 154,
+     "title": "Rasārṇava",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasarnava",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ras%C4%81r%E1%B9%87ava/Ras%C4%81r%E1%B9%87ava-0007-RAr%E1%B9%87%2C%208-2238.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 88,
+     "title": "Rasārṇava",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasarnava",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ras%C4%81r%E1%B9%87ava/Ras%C4%81r%E1%B9%87ava-0008-RAr%E1%B9%87%2C%209-2241.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 19,
+     "title": "Rasārṇava",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasarnava",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ras%C4%81r%E1%B9%87ava/Ras%C4%81r%E1%B9%87ava-0009-RAr%E1%B9%87%2C%2010-2248.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 60,
+     "title": "Rasārṇava",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasarnava",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ras%C4%81r%E1%B9%87ava/Ras%C4%81r%E1%B9%87ava-0010-RAr%E1%B9%87%2C%2011-2250.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 221,
+     "title": "Rasārṇava",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasarnava",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ras%C4%81r%E1%B9%87ava/Ras%C4%81r%E1%B9%87ava-0011-RAr%E1%B9%87%2C%2012-2254.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 382,
+     "title": "Rasārṇava",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasarnava",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ras%C4%81r%E1%B9%87ava/Ras%C4%81r%E1%B9%87ava-0012-RAr%E1%B9%87%2C%2013-2290.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 31,
+     "title": "Rasārṇava",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasarnava",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ras%C4%81r%E1%B9%87ava/Ras%C4%81r%E1%B9%87ava-0013-RAr%E1%B9%87%2C%2014-2297.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 174,
+     "title": "Rasārṇava",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasarnava",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ras%C4%81r%E1%B9%87ava/Ras%C4%81r%E1%B9%87ava-0014-RAr%E1%B9%87%2C%2015-2308.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 207,
+     "title": "Rasārṇava",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasarnava",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ras%C4%81r%E1%B9%87ava/Ras%C4%81r%E1%B9%87ava-0015-RAr%E1%B9%87%2C%2016-2317.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 110,
+     "title": "Rasārṇava",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasarnava",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ras%C4%81r%E1%B9%87ava/Ras%C4%81r%E1%B9%87ava-0016-RAr%E1%B9%87%2C%2017-2321.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 166,
+     "title": "Rasārṇava",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rasarnava",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ras%C4%81r%E1%B9%87ava/Ras%C4%81r%E1%B9%87ava-0017-RAr%E1%B9%87%2C%2018-3253.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 230,
+     "title": "Rasārṇava",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "krsiparasara",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/K%E1%B9%9B%E1%B9%A3ipar%C4%81%C5%9Bara/K%E1%B9%9B%E1%B9%A3ipar%C4%81%C5%9Bara-0000-K%E1%B9%9B%E1%B9%A3iPar%2C%201-7410.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 244,
+     "title": "Kṛṣiparāśara",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "arthasastra-book-2",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Artha%C5%9B%C4%81stra/Artha%C5%9B%C4%81stra-0021-Artha%C5%9A%2C%202%2C%201-7282.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 39,
+     "title": "Arthaśāstra, book 2",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "arthasastra-book-2",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Artha%C5%9B%C4%81stra/Artha%C5%9B%C4%81stra-0022-Artha%C5%9A%2C%202%2C%202-7283.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 16,
+     "title": "Arthaśāstra, book 2",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "arthasastra-book-2",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Artha%C5%9B%C4%81stra/Artha%C5%9B%C4%81stra-0023-Artha%C5%9A%2C%202%2C%203-7284.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 36,
+     "title": "Arthaśāstra, book 2",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "arthasastra-book-2",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Artha%C5%9B%C4%81stra/Artha%C5%9B%C4%81stra-0024-Artha%C5%9A%2C%202%2C%204-7285.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 32,
+     "title": "Arthaśāstra, book 2",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "arthasastra-book-2",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Artha%C5%9B%C4%81stra/Artha%C5%9B%C4%81stra-0025-Artha%C5%9A%2C%202%2C%205-7286.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 22,
+     "title": "Arthaśāstra, book 2",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "arthasastra-book-2",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Artha%C5%9B%C4%81stra/Artha%C5%9B%C4%81stra-0026-Artha%C5%9A%2C%202%2C%206-7287.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 28,
+     "title": "Arthaśāstra, book 2",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "arthasastra-book-2",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Artha%C5%9B%C4%81stra/Artha%C5%9B%C4%81stra-0027-Artha%C5%9A%2C%202%2C%207-7288.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 41,
+     "title": "Arthaśāstra, book 2",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "arthasastra-book-2",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Artha%C5%9B%C4%81stra/Artha%C5%9B%C4%81stra-0028-Artha%C5%9A%2C%202%2C%208-7289.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 32,
+     "title": "Arthaśāstra, book 2",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "arthasastra-book-2",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Artha%C5%9B%C4%81stra/Artha%C5%9B%C4%81stra-0029-Artha%C5%9A%2C%202%2C%209-7290.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 36,
+     "title": "Arthaśāstra, book 2",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "arthasastra-book-2",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Artha%C5%9B%C4%81stra/Artha%C5%9B%C4%81stra-0030-Artha%C5%9A%2C%202%2C%2010-7291.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 63,
+     "title": "Arthaśāstra, book 2",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "arthasastra-book-2",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Artha%C5%9B%C4%81stra/Artha%C5%9B%C4%81stra-0031-Artha%C5%9A%2C%202%2C%2011-7292.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 117,
+     "title": "Arthaśāstra, book 2",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "arthasastra-book-2",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Artha%C5%9B%C4%81stra/Artha%C5%9B%C4%81stra-0032-Artha%C5%9A%2C%202%2C%2012-7293.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 37,
+     "title": "Arthaśāstra, book 2",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "arthasastra-book-2",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Artha%C5%9B%C4%81stra/Artha%C5%9B%C4%81stra-0033-Artha%C5%9A%2C%202%2C%2013-7294.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 61,
+     "title": "Arthaśāstra, book 2",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "arthasastra-book-2",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Artha%C5%9B%C4%81stra/Artha%C5%9B%C4%81stra-0034-Artha%C5%9A%2C%202%2C%2014-7295.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 54,
+     "title": "Arthaśāstra, book 2",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "arthasastra-book-2",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Artha%C5%9B%C4%81stra/Artha%C5%9B%C4%81stra-0035-Artha%C5%9A%2C%202%2C%2015-11917.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 64,
+     "title": "Arthaśāstra, book 2",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "arthasastra-book-2",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Artha%C5%9B%C4%81stra/Artha%C5%9B%C4%81stra-0036-Artha%C5%9A%2C%202%2C%2016-7296.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 25,
+     "title": "Arthaśāstra, book 2",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "arthasastra-book-2",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Artha%C5%9B%C4%81stra/Artha%C5%9B%C4%81stra-0037-Artha%C5%9A%2C%202%2C%2017-7297.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 17,
+     "title": "Arthaśāstra, book 2",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "arthasastra-book-2",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Artha%C5%9B%C4%81stra/Artha%C5%9B%C4%81stra-0038-Artha%C5%9A%2C%202%2C%2018-7298.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 20,
+     "title": "Arthaśāstra, book 2",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "arthasastra-book-2",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Artha%C5%9B%C4%81stra/Artha%C5%9B%C4%81stra-0039-Artha%C5%9A%2C%202%2C%2019-7461.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 20,
+     "title": "Arthaśāstra, book 2",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "arthasastra-book-2",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Artha%C5%9B%C4%81stra/Artha%C5%9B%C4%81stra-0040-Artha%C5%9A%2C%202%2C%2025-7467.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 40,
+     "title": "Arthaśāstra, book 2",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0000-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%201%2C%201-8177.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 75,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0001-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%201%2C%202-8300.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 73,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0002-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%201%2C%203-8306.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 93,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0003-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%201%2C%204-8639.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 109,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0004-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%202%2C%201-8830.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 72,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0005-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%202%2C%202-8876.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 38,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0006-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%202%2C%203-8877.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 73,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0007-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%202%2C%204-8878.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 85,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0008-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%203%2C%201-8883.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 150,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0009-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%203%2C%202-8891.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 188,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0010-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%203%2C%203-8916.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 176,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0011-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%203%2C%204-8926.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 117,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0012-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%204%2C%201-8931.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 178,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0013-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%204%2C%202-8932.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 145,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0014-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%204%2C%203-8936.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 168,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0015-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%204%2C%204-8937.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 144,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0016-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%205%2C%201-8948.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 136,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0017-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%205%2C%202-8949.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 140,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0018-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%205%2C%203-8950.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 119,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0019-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%205%2C%204-8951.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 160,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0020-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%206%2C%201-8321.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 223,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0021-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%206%2C%202-8345.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 199,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0022-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%206%2C%203-8346.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 139,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0023-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%206%2C%204-8347.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 175,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0024-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%207%2C%201-8733.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 103,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0025-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%207%2C%202-8796.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 118,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0026-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%207%2C%203-8805.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 120,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0027-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%207%2C%204-8820.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 97,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0028-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%208%2C%201-8341.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 74,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0029-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%208%2C%202-8343.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 108,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0030-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%208%2C%203-8344.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 119,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "astadhyayi",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB-0031-A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB%2C%208%2C%204-8843.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 68,
+     "title": "Aṣṭādhyāyī",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "nyayasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ny%C4%81yas%C5%ABtra/Ny%C4%81yas%C5%ABtra-0000-Ny%C4%81S%C5%AB%2C%201%2C%201-7164.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 41,
+     "title": "Nyāyasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "nyayasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ny%C4%81yas%C5%ABtra/Ny%C4%81yas%C5%ABtra-0001-Ny%C4%81S%C5%AB%2C%201%2C%202-7172.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 20,
+     "title": "Nyāyasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "nyayasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ny%C4%81yas%C5%ABtra/Ny%C4%81yas%C5%ABtra-0002-Ny%C4%81S%C5%AB%2C%202%2C%201-7246.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 69,
+     "title": "Nyāyasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "nyayasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ny%C4%81yas%C5%ABtra/Ny%C4%81yas%C5%ABtra-0003-Ny%C4%81S%C5%AB%2C%202%2C%202-8286.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 71,
+     "title": "Nyāyasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "nyayasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ny%C4%81yas%C5%ABtra/Ny%C4%81yas%C5%ABtra-0004-Ny%C4%81S%C5%AB%2C%203%2C%201-7165.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 73,
+     "title": "Nyāyasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "nyayasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ny%C4%81yas%C5%ABtra/Ny%C4%81yas%C5%ABtra-0005-Ny%C4%81S%C5%AB%2C%203%2C%202-7166.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 72,
+     "title": "Nyāyasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "nyayasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ny%C4%81yas%C5%ABtra/Ny%C4%81yas%C5%ABtra-0006-Ny%C4%81S%C5%AB%2C%204%2C%201-7158.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 68,
+     "title": "Nyāyasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "nyayasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ny%C4%81yas%C5%ABtra/Ny%C4%81yas%C5%ABtra-0007-Ny%C4%81S%C5%AB%2C%204%2C%202-7217.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 51,
+     "title": "Nyāyasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "nyayasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ny%C4%81yas%C5%ABtra/Ny%C4%81yas%C5%ABtra-0008-Ny%C4%81S%C5%AB%2C%205%2C%201-8291.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 45,
+     "title": "Nyāyasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "nyayasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Ny%C4%81yas%C5%ABtra/Ny%C4%81yas%C5%ABtra-0009-Ny%C4%81S%C5%AB%2C%205%2C%202-8293.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 25,
+     "title": "Nyāyasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "suryasiddhanta",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/S%C5%ABryasiddh%C4%81nta/S%C5%ABryasiddh%C4%81nta-0000-S%C5%ABrSiddh%2C%201-433.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 70,
+     "title": "Sūryasiddhānta",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "suryasiddhanta",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/S%C5%ABryasiddh%C4%81nta/S%C5%ABryasiddh%C4%81nta-0001-S%C5%ABrSiddh%2C%202-438.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 69,
+     "title": "Sūryasiddhānta",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "rgvedavedangajyotisa",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/%E1%B9%9Agvedaved%C4%81%E1%B9%85gajyoti%E1%B9%A3a/%E1%B9%9Agvedaved%C4%81%E1%B9%85gajyoti%E1%B9%A3a-0000-%E1%B9%9AVJ%2C%201-166.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 12,
+     "title": "Ṛgvedavedāṅgajyotiṣa",
+     "license": "CC BY 4.0"
+    }
+   ]
+  },
+  {
+   "id": "suttacentral",
+   "name": "SuttaCentral bilara-data (Pali Vinaya)",
+   "status": "collected",
+   "records": 420,
+   "files": [
+    {
+     "work_id": "vinaya-khandhaka-6",
+     "url": "https://raw.githubusercontent.com/suttacentral/bilara-data/8851e5e80806bf9983f0da10ddb0a9cb2032d8a0/root/pli/ms/vinaya/pli-tv-kd/pli-tv-kd6_root-pli-ms.json",
+     "language": "pli",
+     "status": "ok",
+     "records": 200,
+     "title": "Vinaya Khandhaka 6: Bhesajjakkhandhaka (medicines)",
+     "license": "Public Domain"
+    },
+    {
+     "work_id": "vinaya-khandhaka-6",
+     "url": "https://raw.githubusercontent.com/suttacentral/bilara-data/8851e5e80806bf9983f0da10ddb0a9cb2032d8a0/translation/en/brahmali/vinaya/pli-tv-kd/pli-tv-kd6_translation-en-brahmali.json",
+     "language": "eng",
+     "status": "not run",
+     "reason": "Legally CC0 (_publication.json, scpub8), but the translator asks that it not be used in AI datasets or AI-derived technologies. This dataset is served to AI clients, so the request is honoured and the translation is left out."
+    },
+    {
+     "work_id": "vinaya-khandhaka-8",
+     "url": "https://raw.githubusercontent.com/suttacentral/bilara-data/8851e5e80806bf9983f0da10ddb0a9cb2032d8a0/root/pli/ms/vinaya/pli-tv-kd/pli-tv-kd8_root-pli-ms.json",
+     "language": "pli",
+     "status": "ok",
+     "records": 144,
+     "title": "Vinaya Khandhaka 8: Cīvarakkhandhaka (robes; the physician Jīvaka)",
+     "license": "Public Domain"
+    },
+    {
+     "work_id": "vinaya-khandhaka-8",
+     "url": "https://raw.githubusercontent.com/suttacentral/bilara-data/8851e5e80806bf9983f0da10ddb0a9cb2032d8a0/translation/en/brahmali/vinaya/pli-tv-kd/pli-tv-kd8_translation-en-brahmali.json",
+     "language": "eng",
+     "status": "not run",
+     "reason": "Legally CC0 (_publication.json, scpub8), but the translator asks that it not be used in AI datasets or AI-derived technologies. This dataset is served to AI clients, so the request is honoured and the translation is left out."
+    },
+    {
+     "work_id": "vinaya-khandhaka-16",
+     "url": "https://raw.githubusercontent.com/suttacentral/bilara-data/8851e5e80806bf9983f0da10ddb0a9cb2032d8a0/root/pli/ms/vinaya/pli-tv-kd/pli-tv-kd16_root-pli-ms.json",
+     "language": "pli",
+     "status": "ok",
+     "records": 76,
+     "title": "Vinaya Khandhaka 16: Senāsanakkhandhaka (lodgings and building)",
+     "license": "Public Domain"
+    },
+    {
+     "work_id": "vinaya-khandhaka-16",
+     "url": "https://raw.githubusercontent.com/suttacentral/bilara-data/8851e5e80806bf9983f0da10ddb0a9cb2032d8a0/translation/en/brahmali/vinaya/pli-tv-kd/pli-tv-kd16_translation-en-brahmali.json",
+     "language": "eng",
+     "status": "not run",
+     "reason": "Legally CC0 (_publication.json, scpub8), but the translator asks that it not be used in AI datasets or AI-derived technologies. This dataset is served to AI clients, so the request is honoured and the translation is left out."
+    }
+   ]
+  },
+  {
+   "id": "kanripo",
+   "name": "Kanseki Repository (Kanripo)",
+   "status": "not run",
+   "records": 0,
+   "files": [],
+   "reason": "Licence unclear. The text repositories on GitHub (checked KR3f0032, KR-Catalog, KR-Workspace on 2026-12-27) carry no licence file or statement, and kanripo.org, where the terms are published, was not reachable from the build environment. Adapter written and tested; enable once the licence is confirmed."
+  },
+  {
+   "id": "wikisource-zh",
+   "name": "Chinese Wikisource",
+   "status": "not run",
+   "records": 0,
+   "files": [],
+   "reason": "Not run here: host not reachable from the build environment (zh.wikisource.org is outside the network allowlist). The page URL and the licence have not been checked from here. The licence in this entry is what Wikisource is expected to state; confirm it in the page footer before the first run."
+  },
+  {
+   "id": "oracc",
+   "name": "Open Richly Annotated Cuneiform Corpus (ORACC)",
+   "status": "not run",
+   "records": 0,
+   "files": [],
+   "reason": "Not run here: host not reachable from the build environment (oracc.museum.upenn.edu is outside the network allowlist; no text-data repository was found under github.com/oracc on 2026-12-27). The licence has not been read; read each project's terms before adding files. No works listed yet."
+  },
+  {
+   "id": "gretil",
+   "name": "GRETIL (Göttingen Register of Electronic Texts in Indian Languages)",
+   "status": "not run",
+   "records": 0,
+   "files": [],
+   "reason": "Not run here: host not reachable from the build environment, and licence unclear: the terms could not be read from here. Skipped until they are read for each text."
+  }
+ ]
+}
