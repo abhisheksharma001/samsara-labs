@@ -1,0 +1,225 @@
+"""Build and query a SQLite full-text index over data/passages/*.jsonl.
+
+The index is a cache, not data: it is rebuilt from the JSONL whenever the
+JSONL changes, and it is not committed.
+
+Search ignores case and diacritics in every script, so "krsi" finds "kṛṣi"
+and "ιατρικης" finds "ἰατρικῆς". A trailing "*" matches a word's beginning,
+which matters for compounds and inflected forms ("krsi*"). SQLite's own diacritic removal does not
+cover polytonic Greek, so text is folded here before it is indexed.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sqlite3
+import unicodedata
+from pathlib import Path
+
+from .records import FIELD_ORDER
+
+PROJECT = Path(__file__).resolve().parents[2]
+SCHEMA_VERSION = "1"
+_WORD = re.compile(r"\w+", re.UNICODE)
+_PREFIXED = re.compile(r"(\w+)(\*?)", re.UNICODE)
+FILTERS = ("tradition", "language", "source_id", "work_id", "kind")
+
+
+def fold(text: str) -> str:
+    """Lower-case and strip diacritics. Not length-preserving."""
+    decomposed = unicodedata.normalize("NFKD", text)
+    return "".join(c for c in decomposed if not unicodedata.combining(c)).casefold()
+
+
+def fold_with_map(text: str) -> tuple[str, list[int]]:
+    """Folded text plus, for each folded character, its index in `text`."""
+    out: list[str] = []
+    positions: list[int] = []
+    for index, char in enumerate(text):
+        folded = fold(char)
+        out.append(folded)
+        positions.extend([index] * len(folded))
+    return "".join(out), positions
+
+
+def query_terms(query: str) -> list[str]:
+    """Folded words of a query, without any trailing '*'."""
+    return _WORD.findall(fold(query))
+
+
+def _fts_terms(query: str) -> list[str]:
+    """Each word quoted for FTS5; a trailing '*' makes it a prefix match."""
+    return [
+        f'"{match.group(1)}"' + ("*" if match.group(2) else "")
+        for match in _PREFIXED.finditer(fold(query))
+    ]
+
+
+def fts_query(query: str, match: str = "all") -> str | None:
+    """Turn free text into a safe FTS5 expression. Operators are not passed on."""
+    query = query.strip()
+    if len(query) > 1 and query[0] == query[-1] == '"':
+        terms = query_terms(query)
+        return '"' + " ".join(terms) + '"' if terms else None
+    terms = _fts_terms(query)
+    if not terms:
+        return None
+    return (" OR " if match == "any" else " AND ").join(terms)
+
+
+def snippet(text: str, terms: list[str], width: int = 240) -> str:
+    """A window of the original text around the first matching term."""
+    folded, positions = fold_with_map(text)
+    hits = [folded.find(term) for term in terms]
+    hits = [h for h in hits if h >= 0]
+    if not hits:
+        return text[:width] + ("…" if len(text) > width else "")
+    centre = positions[min(hits)]
+    start = max(0, centre - width // 3)
+    end = min(len(text), start + width)
+    return ("…" if start else "") + text[start:end] + ("…" if end < len(text) else "")
+
+
+def fingerprint(data_dir: Path) -> str:
+    digest = hashlib.sha256(SCHEMA_VERSION.encode())
+    for path in sorted((data_dir / "passages").rglob("*.jsonl")):
+        digest.update(str(path.relative_to(data_dir)).encode())
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
+
+
+def build(data_dir: Path, db_path: Path) -> int:
+    """(Re)build the index. Returns the number of passages indexed."""
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = db_path.with_suffix(".building")
+    temporary.unlink(missing_ok=True)
+    db = sqlite3.connect(temporary)
+    columns = [c for c in FIELD_ORDER if c != "id"]
+    db.execute(
+        "CREATE TABLE passages (seq INTEGER PRIMARY KEY, id TEXT UNIQUE NOT NULL, "
+        + ", ".join(f"{c} TEXT" for c in columns)
+        + ")"
+    )
+    db.execute("CREATE TABLE topics (seq INTEGER, topic TEXT)")
+    db.execute("CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT)")
+    db.execute(
+        "CREATE VIRTUAL TABLE passages_fts USING fts5("
+        "text, heading, tokenize='unicode61', content='', contentless_delete=0)"
+    )
+    count = 0
+    for path in sorted((data_dir / "passages").rglob("*.jsonl")):
+        with path.open(encoding="utf-8") as handle:
+            for line in handle:
+                record = json.loads(line)
+                count += 1
+                values = [record["id"]] + [
+                    json.dumps(record[c], ensure_ascii=False) if c == "topics" else record[c]
+                    for c in columns
+                ]
+                db.execute(
+                    f"INSERT INTO passages VALUES (?, {', '.join('?' * len(values))})",
+                    [count] + values,
+                )
+                db.executemany(
+                    "INSERT INTO topics VALUES (?, ?)", [(count, t) for t in record["topics"]]
+                )
+                heading = " ".join(
+                    str(v) for v in (record["work"], record["author"], record["ref"]) if v
+                )
+                db.execute(
+                    "INSERT INTO passages_fts (rowid, text, heading) VALUES (?, ?, ?)",
+                    (count, fold(record["text"]), fold(heading)),
+                )
+    for column in ("source_id", "work_id", "tradition", "language"):
+        db.execute(f"CREATE INDEX idx_{column} ON passages ({column})")
+    db.execute("CREATE INDEX idx_topic ON topics (topic)")
+    db.execute("INSERT INTO meta VALUES ('fingerprint', ?)", (fingerprint(data_dir),))
+    db.commit()
+    db.close()
+    temporary.replace(db_path)
+    return count
+
+
+def open_index(data_dir: Path, db_path: Path | None = None) -> sqlite3.Connection:
+    """Open the index read-only, building it first if it is missing or stale."""
+    db_path = db_path or data_dir / "index.sqlite"
+    stale = True
+    if db_path.exists():
+        try:
+            probe = sqlite3.connect(db_path)
+            try:
+                row = probe.execute("SELECT value FROM meta WHERE key='fingerprint'").fetchone()
+            finally:
+                probe.close()
+            stale = not row or row[0] != fingerprint(data_dir)
+        except sqlite3.DatabaseError:
+            stale = True
+    if stale:
+        build(data_dir, db_path)
+    db = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, check_same_thread=False)
+    db.row_factory = sqlite3.Row
+    return db
+
+
+def row_to_record(row: sqlite3.Row) -> dict:
+    record = {key: row[key] for key in FIELD_ORDER}
+    record["topics"] = json.loads(record["topics"])
+    return record
+
+
+def search(
+    db: sqlite3.Connection,
+    query: str,
+    *,
+    match: str = "all",
+    topic: str | None = None,
+    limit: int = 10,
+    offset: int = 0,
+    **filters: str | None,
+) -> tuple[int, list[tuple[dict, float]]]:
+    """Returns (total matches, [(record, rank)]). Lower rank is a better match."""
+    expression = fts_query(query, match)
+    if expression is None:
+        return 0, []
+    where = ["passages_fts MATCH ?"]
+    params: list = [expression]
+    for key, value in filters.items():
+        if key not in FILTERS:
+            raise ValueError(f"unknown filter {key}")
+        if value:
+            where.append(f"p.{key} = ?")
+            params.append(value)
+    if topic:
+        where.append("p.seq IN (SELECT seq FROM topics WHERE topic = ?)")
+        params.append(topic)
+    base = "FROM passages_fts JOIN passages p ON p.seq = passages_fts.rowid WHERE " + " AND ".join(where)
+    total = db.execute("SELECT count(*) " + base, params).fetchone()[0]
+    rows = db.execute(
+        "SELECT p.*, bm25(passages_fts, 1.0, 4.0) AS rank " + base + " ORDER BY rank, p.seq LIMIT ? OFFSET ?",
+        params + [limit, offset],
+    ).fetchall()
+    return total, [(row_to_record(row), row["rank"]) for row in rows]
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Build the full-text index, or search it.")
+    parser.add_argument("--data", type=Path, default=PROJECT / "data")
+    parser.add_argument("query", nargs="*", help="search words; omit to only build")
+    args = parser.parse_args(argv)
+    count = build(args.data, args.data / "index.sqlite")
+    print(f"indexed {count} passages into {args.data / 'index.sqlite'}")
+    if args.query:
+        db = open_index(args.data)
+        terms = query_terms(" ".join(args.query))
+        total, hits = search(db, " ".join(args.query))
+        print(f"{total} matches")
+        for record, _rank in hits:
+            print(f"\n{record['id']}\n  {snippet(record['text'], terms)!r}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
