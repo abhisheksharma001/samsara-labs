@@ -1,6 +1,7 @@
 """Drive the MCP server in-process through a real MCP client session."""
 
 import json
+import os
 import shutil
 import tempfile
 import unittest
@@ -15,6 +16,21 @@ try:
     from source_library.server import NOTICE, create_server
 except ModuleNotFoundError:  # the collector works without the MCP SDK
     Client = None
+
+# CI sets this to "with" or "without" so that a job cannot pass by skipping the
+# server tests it was meant to run, or by running them where the SDK should be absent.
+EXPECT_MCP = os.environ.get("SOURCE_LIBRARY_EXPECT_MCP", "")
+
+
+class McpExpectationTests(unittest.TestCase):
+    def test_mcp_sdk_is_in_the_state_this_run_expects(self):
+        if EXPECT_MCP not in ("", "with", "without"):
+            self.fail(f"SOURCE_LIBRARY_EXPECT_MCP must be 'with' or 'without', not {EXPECT_MCP!r}")
+        if EXPECT_MCP == "with":
+            self.assertIsNotNone(Client, "the MCP SDK is expected but is not installed")
+        if EXPECT_MCP == "without":
+            self.assertIsNone(Client, "the MCP SDK is installed but this run expects it to be absent")
+
 
 def with_client(test):
     """Open a client session on a fresh in-process server for one test."""

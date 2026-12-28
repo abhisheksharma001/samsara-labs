@@ -4,7 +4,7 @@
 - **What it builds:** a collector that gathers passages from ancient technical texts with their provenance, the collected dataset, and an MCP server so that a researcher's AI client can search and cite them.
 - **Plain modern baseline to beat:** opening each corpus by hand, and citing a passage without its edition, retrieval date or licence.
 - **How to run it:** see below.
-- **Status:** working. 17,755 passages from five corpora collected on 2026-12-27. 63 tests pass. Chinese and Mesopotamian sources are listed but not collected yet (see "What is not here").
+- **Status:** working. 17,755 passages from five corpora collected on 2026-12-27. 64 tests pass. Chinese and Mesopotamian sources are listed but not collected yet (see "What is not here").
 
 A passage shows what a text says. It is not evidence that a technique works. Verdicts live only in [`CATALOG.md`](../../CATALOG.md).
 
@@ -113,7 +113,9 @@ cd projects/source-library
 python3 -m unittest discover -s tests -t .
 ```
 
-63 tests. None of them uses the network: the test package makes every socket connection fail. The nine server tests drive the server through a real MCP client session in-process and are skipped if the `mcp` package is missing.
+64 tests. None of them uses the network: the test package makes every socket connection fail. The nine server tests drive the server through a real MCP client session in-process and are skipped if the `mcp` package is missing.
+
+[`.github/workflows/source-library.yml`](../../.github/workflows/source-library.yml) runs the suite on every push and pull request, four ways: without the `mcp` package (55 run, 9 skipped) and with it (all 64 run), on Python 3.11 and on Python 3.14. Each job sets `SOURCE_LIBRARY_EXPECT_MCP` to `with` or `without`, and one test fails if the package is not in that state, so a job cannot pass by skipping the server tests.
 
 ## What is not here
 

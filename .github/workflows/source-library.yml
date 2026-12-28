@@ -1,0 +1,52 @@
+name: source-library tests
+
+# Runs the source library's test suite four ways: with and without the MCP
+# SDK, on the oldest Python the project supports and on the newest stable one.
+# The tests themselves never use the network: tests/__init__.py makes every
+# socket connection fail. Only `pip install` talks to the package index.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-library-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }}, ${{ matrix.mcp }} mcp
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.14"]
+        mcp: ["without", "with"]
+    defaults:
+      run:
+        working-directory: projects/source-library
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install the package without the MCP SDK
+        if: matrix.mcp == 'without'
+        run: python -m pip install -e .
+
+      - name: Install the package with the MCP SDK
+        if: matrix.mcp == 'with'
+        run: python -m pip install -e ".[mcp]"
+
+      # SOURCE_LIBRARY_EXPECT_MCP makes the suite fail, rather than quietly
+      # skip or quietly run, when the SDK is not in the state this job wants.
+      - name: Run the tests
+        env:
+          SOURCE_LIBRARY_EXPECT_MCP: ${{ matrix.mcp }}
+        run: python -m unittest discover -s tests -t .
