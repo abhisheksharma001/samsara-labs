@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -44,9 +45,42 @@ class IndexTests(unittest.TestCase):
         self.assertEqual(self.ids("KRSAKANAM"), ["fix-dcs:krsi:san:krsipar-1-1"])
         self.assertEqual(self.ids("kṛṣakāṇāṃ"), ["fix-dcs:krsi:san:krsipar-1-1"])
 
-    def test_prefix_search_reaches_into_compounds(self):
-        self.assertEqual(self.ids("krsikarma"), [])
+    def test_a_word_also_finds_the_compound_it_begins(self):
+        # Found with the real client: "krsi" returned nothing on the real data,
+        # because Sanskrit writes "kṛṣikarmavivecanam" as one word.
+        self.assertEqual(self.ids("krsikarma"), ["fix-dcs:krsi:san:krsipar-1-1"])
         self.assertEqual(self.ids("kṛṣikarma*"), ["fix-dcs:krsi:san:krsipar-1-1"])
+        self.assertEqual(self.ids("krsi hitarthaya"), ["fix-dcs:krsi:san:krsipar-1-1"])
+        # A phrase in quotes is whole words only.
+        self.assertEqual(self.ids('"krsikarma"'), [])
+        # Words under three letters are whole words only: "et" is not "etiam", "ca" is not "calx".
+        self.assertEqual(self.ids("ca"), [])
+        self.assertEqual(self.ids("et"), ["fix-tei:de-exemplo:lat:1.2.1"])
+        self.assertEqual(fts_query("krsi et", beginnings=True), '"krsi"* AND "et"')
+
+    def test_whole_word_matches_come_before_word_beginnings(self):
+        hits = search(self.db, "pulv puteolanus", match="any")[1]
+        self.assertEqual([(r["id"], r["whole_word"]) for r, _ in hits], [("fix-tei:de-exemplo:lat:1.2.10", True)])
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp)
+            lines = (self.data / "passages/fix-tei/de-exemplo.lat.jsonl").read_text("utf-8").splitlines()
+            texts = ["aquaeductus aquaeductus aquaeductus", "fons et aqua", "aquarum ductus", "nihil"]
+            out = []
+            for number, text in enumerate(texts):
+                record = json.loads(lines[0])
+                record.update(id=f"t:{number}", ref=str(number), text=text)
+                out.append(json.dumps(record, ensure_ascii=False))
+            (data / "passages/t").mkdir(parents=True)
+            (data / "passages/t/w.lat.jsonl").write_text("\n".join(out) + "\n", "utf-8")
+            db = open_index(data)
+            self.addCleanup(db.close)
+            total, hits = search(db, "aqua")
+            self.assertEqual(total, 3)
+            self.assertEqual([(r["id"], r["whole_word"]) for r, _ in hits][0], ("t:1", True))
+            self.assertEqual({(r["id"], r["whole_word"]) for r, _ in hits[1:]}, {("t:0", False), ("t:2", False)})
+            # Paging keeps that order: the whole-word hit is page one.
+            self.assertEqual(search(db, "aqua", limit=1)[1][0][0]["id"], "t:1")
+            self.assertNotIn("t:1", [r["id"] for r, _ in search(db, "aqua", limit=2, offset=1)[1]])
 
     def test_all_any_and_phrase(self):
         self.assertEqual(self.ids("pulvis harena"), [])
@@ -64,6 +98,47 @@ class IndexTests(unittest.TestCase):
         self.assertEqual(self.ids("liber", topic="agriculture"), [])
         with self.assertRaises(ValueError):
             search(self.db, "liber", colour="red")
+
+    def test_two_builds_at_once_do_not_break_each_other(self):
+        # Found with the real client: four servers started together on a fresh
+        # clone, three died ("disk I/O error", "attempt to write a readonly
+        # database") because they all built into one shared temporary file.
+        import threading
+
+        from source_library import index as index_module
+
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "index.sqlite"
+            first_is_inside, second_is_done = threading.Event(), threading.Event()
+            real_fold, errors = index_module.fold, []
+
+            def slow_fold(text):
+                if threading.current_thread().name == "first" and not first_is_inside.is_set():
+                    first_is_inside.set()
+                    second_is_done.wait(10)
+                return real_fold(text)
+
+            def first():
+                try:
+                    build(self.data, target)
+                except Exception as error:  # noqa: BLE001
+                    errors.append(error)
+
+            index_module.fold = slow_fold
+            try:
+                thread = threading.Thread(target=first, name="first")
+                thread.start()
+                self.assertTrue(first_is_inside.wait(10))
+                self.assertEqual(build(self.data, target), 7)  # a second build, start to finish
+                second_is_done.set()
+                thread.join(10)
+            finally:
+                index_module.fold = real_fold
+            self.assertEqual(errors, [])
+            db = open_index(self.data, target)
+            self.addCleanup(db.close)
+            self.assertEqual(db.execute("SELECT count(*) FROM passages").fetchone()[0], 7)
+            self.assertEqual([p.name for p in Path(tmp).iterdir()], ["index.sqlite"])
 
     def test_hostile_query_is_harmless(self):
         for query in ('"', "a AND", "text:x", "NEAR(", "'; DROP TABLE passages;--", ""):

@@ -3,3 +3,5 @@ data/index.sqlite
 __pycache__/
 *.egg-info/
 .venv/
+build/
+data/*.building

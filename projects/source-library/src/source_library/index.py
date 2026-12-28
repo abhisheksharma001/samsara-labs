@@ -4,9 +4,13 @@ The index is a cache, not data: it is rebuilt from the JSONL whenever the
 JSONL changes, and it is not committed.
 
 Search ignores case and diacritics in every script, so "krsi" finds "kṛṣi"
-and "ιατρικης" finds "ἰατρικῆς". A trailing "*" matches a word's beginning,
-which matters for compounds and inflected forms ("krsi*"). SQLite's own diacritic removal does not
-cover polytonic Greek, so text is folded here before it is indexed.
+and "ιατρικης" finds "ἰατρικῆς". SQLite's own diacritic removal does not cover
+polytonic Greek, so text is folded here before it is indexed.
+
+A word of three or more letters also matches the beginning of a longer word,
+because Sanskrit writes compounds as one word ("kṛṣikarmavivecanam") and every
+language here inflects. Whole-word matches are ranked first. A query in double
+quotes is an exact phrase of whole words.
 """
 
 from __future__ import annotations
@@ -15,7 +19,9 @@ import argparse
 import hashlib
 import json
 import re
+import os
 import sqlite3
+import tempfile
 import unicodedata
 from pathlib import Path
 
@@ -50,21 +56,29 @@ def query_terms(query: str) -> list[str]:
     return _WORD.findall(fold(query))
 
 
-def _fts_terms(query: str) -> list[str]:
-    """Each word quoted for FTS5; a trailing '*' makes it a prefix match."""
+MIN_PREFIX = 3  # shorter words match whole words only: "a*" would match almost everything
+
+
+def _fts_terms(query: str, beginnings: bool) -> list[str]:
+    """Each word quoted for FTS5. A trailing '*' makes it a prefix match, and so
+    does `beginnings` for words long enough to be worth it."""
     return [
-        f'"{match.group(1)}"' + ("*" if match.group(2) else "")
+        f'"{match.group(1)}"'
+        + ("*" if match.group(2) or (beginnings and len(match.group(1)) >= MIN_PREFIX) else "")
         for match in _PREFIXED.finditer(fold(query))
     ]
 
 
-def fts_query(query: str, match: str = "all") -> str | None:
-    """Turn free text into a safe FTS5 expression. Operators are not passed on."""
+def fts_query(query: str, match: str = "all", beginnings: bool = False) -> str | None:
+    """Turn free text into a safe FTS5 expression. Operators are not passed on.
+
+    With `beginnings`, each word also matches the start of a longer word.
+    """
     query = query.strip()
     if len(query) > 1 and query[0] == query[-1] == '"':
         terms = query_terms(query)
         return '"' + " ".join(terms) + '"' if terms else None
-    terms = _fts_terms(query)
+    terms = _fts_terms(query, beginnings)
     if not terms:
         return None
     return (" OR " if match == "any" else " AND ").join(terms)
@@ -94,8 +108,20 @@ def fingerprint(data_dir: Path) -> str:
 def build(data_dir: Path, db_path: Path) -> int:
     """(Re)build the index. Returns the number of passages indexed."""
     db_path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = db_path.with_suffix(".building")
-    temporary.unlink(missing_ok=True)
+    # A name of its own for every build: two servers that start at the same
+    # moment must not write to, or delete, each other's half-built file.
+    handle, name = tempfile.mkstemp(prefix=db_path.name + ".", suffix=".building", dir=db_path.parent)
+    os.close(handle)
+    temporary = Path(name)
+    try:
+        count = _build_into(data_dir, temporary)
+        temporary.replace(db_path)
+    finally:
+        temporary.unlink(missing_ok=True)
+    return count
+
+
+def _build_into(data_dir: Path, temporary: Path) -> int:
     db = sqlite3.connect(temporary)
     columns = [c for c in FIELD_ORDER if c != "id"]
     db.execute(
@@ -139,7 +165,6 @@ def build(data_dir: Path, db_path: Path) -> int:
     db.execute("INSERT INTO meta VALUES ('fingerprint', ?)", (fingerprint(data_dir),))
     db.commit()
     db.close()
-    temporary.replace(db_path)
     return count
 
 
@@ -180,8 +205,14 @@ def search(
     offset: int = 0,
     **filters: str | None,
 ) -> tuple[int, list[tuple[dict, float]]]:
-    """Returns (total matches, [(record, rank)]). Lower rank is a better match."""
-    expression = fts_query(query, match)
+    """Returns (total matches, [(record, rank)]). Lower rank is a better match.
+
+    Passages that hold the query's words as whole words come first; passages
+    where a word only begins a longer word follow. Each record gets a
+    `whole_word` flag saying which of the two it is.
+    """
+    whole = fts_query(query, match)
+    expression = fts_query(query, match, beginnings=True)
     if expression is None:
         return 0, []
     where = ["passages_fts MATCH ?"]
@@ -198,10 +229,13 @@ def search(
     base = "FROM passages_fts JOIN passages p ON p.seq = passages_fts.rowid WHERE " + " AND ".join(where)
     total = db.execute("SELECT count(*) " + base, params).fetchone()[0]
     rows = db.execute(
-        "SELECT p.*, bm25(passages_fts, 1.0, 4.0) AS rank " + base + " ORDER BY rank, p.seq LIMIT ? OFFSET ?",
-        params + [limit, offset],
+        "SELECT p.*, bm25(passages_fts, 1.0, 4.0) AS rank, "
+        "p.seq IN (SELECT rowid FROM passages_fts WHERE passages_fts MATCH ?) AS whole_word "
+        + base
+        + " ORDER BY whole_word DESC, rank, p.seq LIMIT ? OFFSET ?",
+        [whole] + params + [limit, offset],
     ).fetchall()
-    return total, [(row_to_record(row), row["rank"]) for row in rows]
+    return total, [({**row_to_record(row), "whole_word": bool(row["whole_word"])}, row["rank"]) for row in rows]
 
 
 def main(argv: list[str] | None = None) -> int:

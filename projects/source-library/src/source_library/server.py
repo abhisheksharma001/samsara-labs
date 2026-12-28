@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import sqlite3
+import sys
 import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -55,6 +56,10 @@ PROVENANCE = (
 )
 
 
+class NoDataError(Exception):
+    """The data folder holds no passages, so there is nothing to serve."""
+
+
 def _with_page(record: dict) -> dict:
     record = dict(record)
     record["source_page"] = source_page(record["source_url"])
@@ -65,6 +70,7 @@ def _summary(record: dict, terms: list[str]) -> dict:
     record = _with_page(record)
     keys = ("id", "citation", "work", "author", "date", "tradition", "language", "kind", "ref", "topics")
     out = {key: record[key] for key in keys}
+    out["matched"] = "whole word" if record.get("whole_word") else "word beginning"
     out["snippet"] = snippet(record["text"], terms)
     out.update({key: record[key] for key in PROVENANCE})
     return out
@@ -72,6 +78,12 @@ def _summary(record: dict, terms: list[str]) -> dict:
 
 def create_server(data_dir: Path | None = None, catalog_path: Path | None = None) -> MCPServer:
     data_dir = Path(data_dir or PROJECT / "data")
+    if not any((data_dir / "passages").rglob("*.jsonl")):
+        raise NoDataError(
+            f"No passages found in {data_dir / 'passages'}. The dataset lives in the repository, "
+            "not in the installed package: install from the repository folder with "
+            "pip install -e \".[mcp]\", or pass --data /path/to/samsara-labs/projects/source-library/data."
+        )
     db = open_index(data_dir)
     lock = threading.Lock()
     manifest_path = data_dir.parent / "manifest.json"
@@ -114,9 +126,11 @@ def create_server(data_dir: Path | None = None, catalog_path: Path | None = None
             "Full-text search over the collected passages. Case and diacritics are ignored in every "
             "script, so 'krsi' finds 'kṛṣi'. Words are matched in the language of the text: search "
             "English translations in English, originals in Greek, Latin, Sanskrit (IAST) or Pali. "
-            "By default every word must occur; set match='any' for either, wrap the query in "
-            "double quotes for an exact phrase, or end a word with * to match its beginning "
-            "(useful for inflected forms and Sanskrit compounds: 'krsi*'). Optional filters: tradition, language (ISO 639-3: "
+            "A word of three or more letters also matches the beginning of a longer word, so 'krsi' "
+            "finds the compound 'kṛṣikarma' and 'water' finds 'waters'; passages with the whole word "
+            "come first and each hit says which it is (matched). By default every word must occur; "
+            "set match='any' for either, or wrap the query in double quotes for an exact phrase of "
+            "whole words. Optional filters: tradition, language (ISO 639-3: "
             "grc, lat, eng, san, pli), topic, source_id, work_id (see list_works). Each hit has a "
             "snippet and full provenance: source URL, retrieval time, licence, attribution." + DATA_IS_DATA
         ),
@@ -376,7 +390,7 @@ def create_server(data_dir: Path | None = None, catalog_path: Path | None = None
             "list_catalog_ideas." + DATA_IS_DATA
         ),
     )
-    def get_catalog_idea(key: str) -> dict[str, Any]:
+    def get_catalog_idea(key: str | int) -> dict[str, Any]:
         file, ideas = catalog()
         for idea in ideas:
             if idea["key"] == str(key).strip().lstrip("#"):
@@ -391,7 +405,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--data", type=Path, default=PROJECT / "data", help="folder with passages/")
     parser.add_argument("--catalog", type=Path, default=None, help="path to CATALOG.md")
     args = parser.parse_args(argv)
-    create_server(args.data, args.catalog).run("stdio")
+    try:
+        server = create_server(args.data, args.catalog)
+    except NoDataError as error:
+        print(f"source-library-mcp: {error}", file=sys.stderr)
+        return 2
+    server.run("stdio")
     return 0
 
 

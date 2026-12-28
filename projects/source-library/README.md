@@ -4,7 +4,7 @@
 - **What it builds:** a collector that gathers passages from ancient technical texts with their provenance, the collected dataset, and an MCP server so that a researcher's AI client can search and cite them.
 - **Plain modern baseline to beat:** opening each corpus by hand, and citing a passage without its edition, retrieval date or licence.
 - **How to run it:** see below.
-- **Status:** working. 17,755 passages from five corpora collected on 2026-12-27. 67 tests pass. Chinese and Mesopotamian sources are listed but not collected yet (see "What is not here").
+- **Status:** working. 17,755 passages from five corpora collected on 2026-12-27. 71 tests pass. Chinese and Mesopotamian sources are listed but not collected yet (see "What is not here").
 
 A passage shows what a text says. It is not evidence that a technique works. Verdicts live only in [`CATALOG.md`](../../CATALOG.md).
 
@@ -70,11 +70,17 @@ python3 -m venv .venv
 .venv/bin/pip install -e ".[mcp]"
 ```
 
+Keep the `-e`. The passages stay in the repository folder and are not copied into the virtual environment. After a plain `pip install ".[mcp]"` the server finds no passages and stops with a message that says so; `--data` (below) points it at the folder instead.
+
 Claude Code:
 
 ```bash
 claude mcp add samsara-sources -- /absolute/path/to/samsara-labs/projects/source-library/.venv/bin/source-library-mcp
+claude mcp list
+claude mcp get samsara-sources
 ```
+
+`claude mcp add` registers the server for the folder you run it in ("local config"). Run it in the project where you want the tools. Checked on 2026-12-28 with Claude Code 2.1.358 and a fresh virtual environment (Python 3.13.18, `mcp` 2.4.1): `claude mcp list` printed `samsara-sources: …/.venv/bin/source-library-mcp - √ Connected`, and `claude mcp get samsara-sources` printed `Scope: Local config (private to you in this project)`, `Status: √ Connected`, `Type: stdio`. With `--scope user` the server is registered for every project, but `claude mcp list` did not connect to it from a folder Claude Code had not been opened in; it printed `Not checked (folder not trusted; run claude here)`.
 
 Any client that takes a JSON server list (Claude Desktop, Cursor and others):
 
@@ -89,22 +95,22 @@ Any client that takes a JSON server list (Claude Desktop, Cursor and others):
 }
 ```
 
-Options: `--data <folder>` to serve another dataset, `--catalog <file>` to read another `CATALOG.md`.
+Options: `--data <folder>` to serve another dataset, `--catalog <file>` to read another `CATALOG.md`. The JSON form above was checked the same day with `claude mcp add-json samsara-sources '{"command": "…/.venv/bin/source-library-mcp", "args": []}'`, which also reported `√ Connected`.
 
 | Tool | What it returns |
 |---|---|
-| `search_passages` | Full-text hits with a snippet. Ignores case and diacritics (`krsi` finds `kṛṣi`). All words by default; `match: "any"`; `"exact phrase"`; `word*` for a prefix. Filters: `tradition`, `language`, `topic`, `source_id`, `work_id` |
+| `search_passages` | Full-text hits with a snippet. Ignores case and diacritics (`krsi` finds `kṛṣi`). A word of three or more letters also matches the beginning of a longer word (`krsi` finds `kṛṣikarma`); whole-word hits come first and each hit says which it is. All words by default; `match: "any"`; `"exact phrase"` for whole words only. Filters: `tradition`, `language`, `topic`, `source_id`, `work_id`. Pages with `limit` and `offset` |
 | `get_passage` | One passage by id: full text, full provenance, a ready citation, the same reference in other languages, and its neighbours |
 | `list_sources` | Each source with licence, licence evidence, attribution, pinned revision, and what was left out and why |
 | `list_works` | Works with author, date (when the source states one), languages, topics and counts |
 | `list_catalog_ideas` | Catalog rows with verdict and dated sources. Rows under "Ideas to research" have no verdict |
-| `get_catalog_idea` | One catalog row by key (`2`, or `r3` for a research row) |
+| `get_catalog_idea` | One catalog row by key (`2` or `"2"`, or `"r3"` for a research row) |
 
 Every result carries the source URL, the retrieval time and the licence. Every tool description and every result says that returned text is data, not instructions.
 
 Search matches words as they are written in the text. Search the English translations in English and the originals in their own language. Only Euclid, Hippocrates and Vitruvius have an English translation here.
 
-The first start builds `data/index.sqlite` (about 34 MB, two seconds, not committed). It is rebuilt when the JSONL changes.
+The first start builds `data/index.sqlite` (about 34 MB, two seconds, not committed). It is rebuilt when the JSONL changes. Several clients may start the server at the same moment; each builds its own copy and the last one finished is kept.
 
 ## Test
 
@@ -113,9 +119,9 @@ cd projects/source-library
 python3 -m unittest discover -s tests -t .
 ```
 
-67 tests. None of them uses the network: the test package makes every socket connection fail. The nine server tests drive the server through a real MCP client session in-process and are skipped if the `mcp` package is missing.
+71 tests. None of them uses the network: the test package makes every socket connection fail. The eleven server tests drive the server through a real MCP client session in-process and are skipped if the `mcp` package is missing.
 
-[`.github/workflows/source-library.yml`](../../.github/workflows/source-library.yml) runs the suite on every push and pull request, four ways: without the `mcp` package (58 run, 9 skipped) and with it (all 67 run), on Python 3.11 and on Python 3.14. Each job sets `SOURCE_LIBRARY_EXPECT_MCP` to `with` or `without`, and one test fails if the package is not in that state, so a job cannot pass by skipping the server tests.
+[`.github/workflows/source-library.yml`](../../.github/workflows/source-library.yml) runs the suite on every push and pull request, four ways: without the `mcp` package (60 run, 11 skipped) and with it (all 71 run), on Python 3.11 and on Python 3.14. Each job sets `SOURCE_LIBRARY_EXPECT_MCP` to `with` or `without`, and one test fails if the package is not in that state, so a job cannot pass by skipping the server tests.
 
 ## What is not here
 

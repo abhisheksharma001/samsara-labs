@@ -13,7 +13,7 @@ from .test_collect import run, web
 try:
     from mcp import Client
 
-    from source_library.server import NOTICE, create_server
+    from source_library.server import NOTICE, NoDataError, create_server, main
 except ModuleNotFoundError:  # the collector works without the MCP SDK
     Client = None
 
@@ -101,6 +101,32 @@ class ServerTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(out["total_matches"], 0)
 
     @with_client
+    async def test_search_says_whether_a_hit_is_a_whole_word(self):
+        out = await self.call("search_passages", {"query_text": "krsi"})
+        self.assertEqual(out["total_matches"], 2)
+        self.assertEqual({hit["matched"] for hit in out["results"]}, {"word beginning"})
+        snippets = {hit["id"]: hit["snippet"] for hit in out["results"]}
+        self.assertIn("kṛṣikarmavivecanam", snippets["fix-dcs:krsi:san:krsipar-1-1"])
+        out = await self.call("search_passages", {"query_text": "plumbeis"})
+        self.assertEqual(out["results"][0]["matched"], "whole word")
+
+    async def test_an_empty_data_folder_is_an_error_not_an_empty_library(self):
+        # Found with the real client: after `pip install .` (not editable) the
+        # server started on an empty folder inside the virtual environment and
+        # answered every search with nothing.
+        import contextlib
+        import io
+
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(NoDataError, "No passages found"):
+                create_server(Path(tmp) / "data")
+            stderr = io.StringIO()
+            with contextlib.redirect_stderr(stderr):
+                self.assertEqual(main(["--data", str(Path(tmp) / "data")]), 2)
+            self.assertIn("pip install -e", stderr.getvalue())
+            self.assertEqual(list(Path(tmp).iterdir()), [])  # nothing was created
+
+    @with_client
     async def test_get_passage_full_record_and_neighbours(self):
         out = await self.call("get_passage", {"id": "fix-tei:de-exemplo:lat:1.pr.2"})
         passage = out["passage"]
@@ -164,6 +190,9 @@ class ServerTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(out["idea"]["sources"][0]["read"], "copy of 2026-11-25")
         result = await self.client.call_tool("get_catalog_idea", {"key": "99"})
         self.assertTrue(result.is_error)
+        # Found with the real client: a number as the key was refused.
+        out = await self.call("get_catalog_idea", {"key": 2})
+        self.assertEqual(out["idea"]["verdict"], "disputed")
 
     @with_client
     async def test_server_offers_no_way_to_write(self):
