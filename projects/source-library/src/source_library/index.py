@@ -21,6 +21,9 @@ Three ways to match (`match`):
         eval/questions.json and evaluate.py measure the difference.
   all   every word must occur.
   any   one word is enough; ranked by relevance alone.
+
+A query is at most MAX_QUERY_CHARS characters, and a filter value the dataset
+does not have is an error that lists what it has (UnknownFilterValue).
 """
 
 from __future__ import annotations
@@ -31,6 +34,7 @@ import json
 import re
 import os
 import sqlite3
+import sys
 import tempfile
 import unicodedata
 from pathlib import Path
@@ -44,11 +48,31 @@ _PREFIXED = re.compile(r"(\w+)(\*?)", re.UNICODE)
 FILTERS = ("tradition", "language", "source_id", "work_id", "kind")
 MATCH_MODES = ("best", "all", "any")
 BEST_WORDS = 24  # match="best" ranks by the first this many different words of a query
+# SQLite's time for a query grows with the square of the times a word is
+# repeated, and with the number of passages that hold the word. On 24,301
+# passages, measured 2026-12-28: "water" (in 296 passages) typed 3,000 times took
+# 10 s, and "the" (in 3,847) typed 250 times, which is 999 characters, took 9 s.
+# So a query has a length limit, and fts_query asks a repeated word once.
+MAX_QUERY_CHARS = 1000
+LISTED = 150  # an error names at most this many of the values the dataset has
 
 
 class UnknownFilterValue(ValueError):
     """A filter named something the dataset does not have. Lists what it has."""
 
+
+class QueryTooLong(ValueError):
+    """The query has more than MAX_QUERY_CHARS characters."""
+
+
+def _shown(value: str, most: int = 60) -> str:
+    """A caller's value as an error repeats it: its beginning is enough."""
+    return value if len(value) <= most else value[:most] + "…"
+
+
+def _listed(values: list[str]) -> str:
+    more = len(values) - LISTED
+    return ", ".join(values[:LISTED]) + (f" and {more} more" if more > 0 else "")
 
 
 def fold(text: str) -> str:
@@ -167,7 +191,7 @@ def fts_query(query: str, match: str = "all", beginnings: bool = False) -> str |
     if is_phrase(query):
         terms = query_terms(query)
         return '"' + " ".join(terms) + '"' if terms else None
-    terms = _fts_terms(query, beginnings)
+    terms = list(dict.fromkeys(_fts_terms(query, beginnings)))  # a word typed twice is asked once
     if not terms:
         return None
     return (" OR " if match == "any" else " AND ").join(terms)
@@ -319,7 +343,7 @@ def resolve_traditions(db: sqlite3.Connection, value: str) -> list[str]:
         if wanted and all(any(part.startswith(word) for part in query_terms(t)) for word in wanted)
     ]
     if not found:
-        raise UnknownFilterValue(f"No tradition matches '{value}'. The dataset has: {', '.join(every)}.")
+        raise UnknownFilterValue(f"No tradition matches '{_shown(value)}'. The dataset has: {_listed(every)}.")
     return found
 
 
@@ -334,11 +358,45 @@ def resolve_works(db: sqlite3.Connection, value: str) -> list[str]:
     found = [row[0] for row in rows if wanted and all(word in row[1] for word in wanted)]
     if not found:
         raise UnknownFilterValue(
-            f"No work matches '{value}'. Use list_works to see them. The work_ids are: "
-            + ", ".join(sorted({row[0] for row in rows}))
+            f"No work matches '{_shown(value)}'. Use list_works to see them. The work_ids are: "
+            + _listed(sorted({row[0] for row in rows}))
             + "."
         )
     return sorted(set(found))
+
+
+EXACT_FILTERS = ("language", "source_id", "work_id", "kind", "topic")
+
+
+def resolve_value(db: sqlite3.Connection, column: str, value: str) -> str:
+    """`value` as the dataset writes it in `column`, ignoring case and diacritics.
+
+    For the filters that take one exact value: a language code, a source_id, a
+    work_id, a kind or a topic. A value the dataset does not have raises
+    UnknownFilterValue, because an empty result would say "the library holds
+    nothing on this" when the truth is "no such language".
+    """
+    if column not in EXACT_FILTERS:
+        raise ValueError(f"unknown filter {column}")
+    table = "topics" if column == "topic" else "passages"
+    every = [row[0] for row in db.execute(f"SELECT DISTINCT {column} FROM {table} ORDER BY {column}")]
+    wanted = fold(value.strip())
+    for known in every:
+        if fold(known) == wanted:
+            return known
+    if column == "work_id":
+        try:
+            names = resolve_works(db, value)
+        except UnknownFilterValue:
+            names = []
+        if names:
+            raise UnknownFilterValue(
+                f"No passage has the work_id '{_shown(value)}'. work_id is exact; a name goes in "
+                f"the work filter: work='{_shown(value)}' finds: {_listed(names)}."
+            )
+    raise UnknownFilterValue(
+        f"No passage has the {column} '{_shown(value)}'. The dataset has: {_listed(every)}."
+    )
 
 
 def search(
@@ -364,9 +422,17 @@ def search(
     Each record then also gets `every_word`, `words_found` and
     `words_missing`. The total counts every passage with at least one counted
     word. One word alone, or a phrase in quotes, is the same search as "all".
+
+    Raises QueryTooLong for a query of more than MAX_QUERY_CHARS characters and
+    UnknownFilterValue for a filter value the dataset does not have.
     """
     if match not in MATCH_MODES:
         raise ValueError(f"match must be one of: {', '.join(MATCH_MODES)}")
+    if len(query) > MAX_QUERY_CHARS:
+        raise QueryTooLong(
+            f"The query is {len(query):,} characters long; the limit is {MAX_QUERY_CHARS:,}. "
+            "Search with the few words that matter, or with one short phrase in double quotes."
+        )
     counted: list[str] = []
     held: list[str] = []
     if match == "best":
@@ -397,14 +463,14 @@ def search(
             params.extend(names)
         else:
             where.append(f"p.{key} = ?")
-            params.append(value)
+            params.append(resolve_value(db, key, value))
     if work:
         ids = resolve_works(db, work)
         where.append(f"p.work_id IN ({', '.join('?' * len(ids))})")
         params.extend(ids)
     if topic:
         where.append("p.seq IN (SELECT seq FROM topics WHERE topic = ?)")
-        params.append(topic)
+        params.append(resolve_value(db, "topic", topic))
     base = "FROM passages_fts JOIN passages p ON p.seq = passages_fts.rowid WHERE " + " AND ".join(where)
     total = db.execute("SELECT count(*) " + base, params).fetchone()[0]
     holds = "p.seq IN (SELECT rowid FROM passages_fts WHERE passages_fts MATCH ?)"
@@ -447,7 +513,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.query:
         db = open_index(args.data)
         terms = query_terms(" ".join(args.query))
-        total, hits = search(db, " ".join(args.query), match=args.match)
+        try:
+            total, hits = search(db, " ".join(args.query), match=args.match)
+        except QueryTooLong as error:
+            print(error, file=sys.stderr)
+            return 2
         print(f"{total} matches")
         for record, _rank in hits:
             some = "" if record.get("every_word", True) else f"  (holds: {' '.join(record['words_found'])})"

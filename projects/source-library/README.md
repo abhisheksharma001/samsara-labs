@@ -4,7 +4,7 @@
 - **What it builds:** a collector that gathers passages from ancient technical texts with their provenance, the collected dataset, and an MCP server so that a researcher's AI client can search and cite them.
 - **Plain modern baseline to beat:** opening each corpus by hand, and citing a passage without its edition, retrieval date or licence.
 - **How to run it:** see below.
-- **Status:** working. 24,301 passages from six corpora, collected on 2026-12-27 and 2026-12-28. 110 tests pass. Chinese and Mesopotamian sources are listed but not collected yet (see "What is not here").
+- **Status:** working. 24,301 passages from six corpora, collected on 2026-12-27 and 2026-12-28. 135 tests pass. Chinese and Mesopotamian sources are listed but not collected yet (see "What is not here").
 
 A passage shows what a text says. It is not evidence that a technique works. Verdicts live only in [`CATALOG.md`](../../CATALOG.md).
 
@@ -85,6 +85,8 @@ claude mcp get samsara-sources
 
 `claude mcp add` registers the server for the folder you run it in ("local config"). Run it in the project where you want the tools. Checked on 2026-12-28 with Claude Code 2.1.358 and a fresh virtual environment (Python 3.13.18, `mcp` 2.4.1): `claude mcp list` printed `samsara-sources: …/.venv/bin/source-library-mcp - √ Connected`, and `claude mcp get samsara-sources` printed `Scope: Local config (private to you in this project)`, `Status: √ Connected`, `Type: stdio`. With `--scope user` the server is registered for every project, but `claude mcp list` did not connect to it from a folder Claude Code had not been opened in; it printed `Not checked (folder not trusted; run claude here)`.
 
+If `claude mcp list` prints `× Failed to connect`, run the registered command by hand in a terminal. The server says on stderr why it stopped (no passages in the data folder, or a search index it cannot write) and ends with exit code 2. Checked the same day with `--data` pointing at a folder that does not exist.
+
 Any client that takes a JSON server list (Claude Desktop, Cursor and others):
 
 ```json
@@ -98,18 +100,18 @@ Any client that takes a JSON server list (Claude Desktop, Cursor and others):
 }
 ```
 
-Options: `--data <folder>` to serve another dataset, `--catalog <file>` to read another `CATALOG.md`. The JSON form above was checked the same day with `claude mcp add-json samsara-sources '{"command": "…/.venv/bin/source-library-mcp", "args": []}'`, which also reported `√ Connected`.
+Options: `--data <folder>` to serve another dataset, `--catalog <file>` to read another `CATALOG.md`, `--index <file>` to keep the search index somewhere else (for a repository folder you cannot write to), `--answer-chars <n>` to cut lists shorter for a client that keeps less of an answer (see [below](#what-the-server-refuses-and-how-long-an-answer-can-be)). The JSON form above was checked the same day with `claude mcp add-json samsara-sources '{"command": "…/.venv/bin/source-library-mcp", "args": []}'`, which also reported `√ Connected`, and so did the same with `"args": ["--index", "/some/folder/index.sqlite"]`, which built the index there, and with `"args": ["--answer-chars", "20000"]`.
 
 | Tool | What it returns |
 |---|---|
-| `search_passages` | Full-text hits with a snippet. Ignores case and diacritics (`krsi` finds `kṛṣi`). A word of three or more letters also matches the beginning of a longer word (`krsi` finds `kṛṣikarma`). `match: "best"` (the default) puts passages that hold every word first, then passages that hold some of the words, most words first; words such as `what`, `the` or `der` are not counted, so a question can be typed as a sentence. Each hit says what it matched: `whole word` or `word beginning` when it holds every word, `some words` otherwise, with `words_found` and `words_missing`. The result also says how many passages hold every word (`matches_with_every_word`), which words were not counted and which words no passage holds. `match: "all"`: every word must occur. `match: "any"`: one is enough. `"exact phrase"` for whole words only. Filters: `tradition` (the civilisation: `greek`, `roman`, `egyptian`, `indian`, `sanskrit`, `pali`), `work` (a title, an author or a work id: `susruta`, `Vitruvius`), `language`, `topic`, `source_id`, `work_id`. `tradition` and `work` ignore case and diacritics, and a value that matches nothing is an error that lists what the dataset has. Every hit has `cite_as`. Pages with `limit` and `offset`; `next_offset` is null on the last page |
-| `get_passage` | One passage by id: full text, full provenance, the same `cite_as` as in search, the same reference in other languages, and its neighbours |
-| `list_sources` | Each source with licence, licence evidence, attribution, pinned revision, and what was left out and why |
-| `list_works` | Works with author, date (when the source states one), languages, topics and counts. Filters: `source_id`, `tradition`, `topic` |
+| `search_passages` | Full-text hits with a snippet. Ignores case and diacritics (`krsi` finds `kṛṣi`). A word of three or more letters also matches the beginning of a longer word (`krsi` finds `kṛṣikarma`). `match: "best"` (the default) puts passages that hold every word first, then passages that hold some of the words, most words first; words such as `what`, `the` or `der` are not counted, so a question can be typed as a sentence. Each hit says what it matched: `whole word` or `word beginning` when it holds every word, `some words` otherwise, with `words_found` and `words_missing`. The result also says how many passages hold every word (`matches_with_every_word`), which words were not counted and which words no passage holds. `match: "all"`: every word must occur. `match: "any"`: one is enough. `"exact phrase"` for whole words only. Filters: `tradition` (the civilisation: `greek`, `roman`, `egyptian`, `indian`, `sanskrit`, `pali`), `work` (a title, an author or a work id: `susruta`, `Vitruvius`), `language`, `topic`, `source_id`, `work_id`. All filters ignore case and diacritics, and a value the dataset does not have is an error that lists what it has. Every hit has `cite_as`. A page holds at most `limit` hits (10 unless you say otherwise, at most 50); continue from `next_offset`, which is null on the last page |
+| `get_passage` | One passage by id: text, full provenance, the same `cite_as` as in search, the same reference in other languages, and its neighbours. One answer holds at most 20,000 characters of text; a longer passage says where the next part begins (`next_start`, to pass as `start`) |
+| `list_sources` | Each source with licence, licence evidence, attribution, pinned revision, retrieval dates, and what was left out and why |
+| `list_works` | Works with author, date (when the source states one), languages, topics, counts, licence and source link, ten at a time. `work_ids` names every work the filters match. Filters: `source_id`, `tradition`, `topic`, `work` |
 | `list_catalog_ideas` | Catalog rows with verdict and dated sources. Rows under "Ideas to research" have no verdict |
-| `get_catalog_idea` | One catalog row by key (`2` or `"2"`, or `"r3"` for a research row) |
+| `get_catalog_idea` | One catalog row by key (`2` or `"2"`, or `"r3"` for a research row). An unknown key is an error that lists the keys |
 
-Every result carries the source URL, the retrieval time and the licence. Every tool description and every result says that returned text is data, not instructions.
+Every passage a tool returns carries its source URL, its retrieval time and its licence; a test checks this on every passage the server serves, 24,301 today. A catalog row with a verdict carries its source links with the date each was read. The first table under "Ideas to research" in `CATALOG.md` has no source column, so those rows come back with an empty list of sources. Every tool description and every result says that returned text is data, not instructions.
 
 `cite_as` has one fixed form, built only from the passage's own fields: reference, edition when the source file states one, who to credit, the pinned URL with the retrieval time and licence, and the passage id. For example:
 
@@ -121,7 +123,31 @@ Search matches words as they are written in the text. Search the English transla
 
 A question may be typed as a sentence. Until 2026-12-28 every word had to occur, and none of the 98 test questions below found its passage when typed as a sentence. Now the passages that hold every word still come first, and after them the passages that hold most of the words, each marked `some words` with the words it holds and the words it lacks. [How well the search finds things](#how-well-the-search-finds-things) has the numbers.
 
-The first start builds `data/index.sqlite` (about 46 MB, two seconds, not committed). It is rebuilt when the JSONL changes. Several clients may start the server at the same moment; each builds its own copy and the last one finished is kept.
+The first start builds `data/index.sqlite` (about 48 MB, two seconds, not committed). It is rebuilt at the next start after the JSONL changes. Several clients may start the server at the same moment; each builds its own copy and the last one finished is kept.
+
+### What the server refuses, and how long an answer can be
+
+On 2026-12-28 the server was sent wrong, oversized and broken requests, through an MCP client and as raw lines on its input. What that found is fixed, and each fix has a test that fails without it.
+
+| Sent | Before | Now |
+|---|---|---|
+| A query of one megabyte, one word repeated | The server was busy until it was killed and answered no later call. SQLite's time grows with the square of the times a word is repeated, and with the number of passages that hold the word: `water` (in 296 passages) typed 3,000 times took 10 seconds, and `the` (in 3,847) typed 250 times, which is 999 characters, took 9 seconds | A query takes at most 1,000 characters and any other text argument 300. More is an error that says so. A word typed twice is asked once: `the` typed 250 times is answered in under 0.2 seconds. The slowest query found within the limit, 250 different common word beginnings with `match: "any"`, took 1.7 seconds |
+| `offset` of 2^63 or more | `Error executing tool search_passages` and nothing else | `limit`, `offset`, `max_chars` and `start` are moved into range |
+| An argument the tool does not have (`lang` for `language`) | Dropped without a word; the search ran with no filter | An error that names the argument and lists the ones the tool has |
+| A tool that does not exist | `Unknown tool: ` and the name, however long: a name of 100,000 characters came back whole | One line that lists the six tools |
+| `language: "english"`, or a `topic`, `source_id` or `work_id` the dataset does not have | No results and no reason, although the description promised an error | An error that lists what the dataset has. `LAT` and `lat` are the same |
+| A passage id that does not exist | "No passage with id" | The same, with up to five ids that begin with what was sent |
+| A passage longer than `max_chars` | Cut, with no way to read the rest. Eleven passages are longer than 20,000 characters | Read in parts: `next_start` says where the next part begins |
+| `--catalog` pointing at no file | The catalog tools listed no ideas, as if the catalog were empty | An error from both catalog tools and a line on stderr at the start. The passage tools work |
+| A data folder the server cannot write its index to | A Python traceback | A message that names `--index` |
+| Half a surrogate pair in a text, a number of 5,000 digits (only a client in the same process can send these; on the wire the MCP SDK refuses the line) | `Error executing tool …` and nothing else | "… is not valid Unicode text"; the number is moved into range |
+| Lines that are not JSON, bytes that are not UTF-8, a request cut off half way, 100,000 opening brackets | Ignored, or answered with a JSON-RPC error, by the MCP SDK. The server went on | The same; a test now holds it, and that the server ends with exit code 0 when its input closes |
+
+A list is cut so that its answer stays within 45,000 characters. Claude Code keeps a tool answer in the conversation up to 50,000 characters and saves a longer one to a file ([Claude Code documentation, "MCP output limits and warnings"](https://code.claude.com/docs/en/mcp.md), read 2026-12-28). Before, on this dataset, 50 search hits took up to 150,701 characters and the full list of works 139,834. Now a list is cut to the entries that fit. The answer says how many it holds (`returned`), where the next page starts (`next_offset`) and, when it was cut, why (`note`). Measured on the 196 test queries of the next section: the default page of ten hits takes 21,626 characters at the median and 31,273 at most; asked for 50 hits, 181 pages were cut and held 14 to 24 hits, the longest answer 44,885 characters. These are counted as `mcp` 2.3 prints an answer, indented; `mcp` 2.4 leaves the spaces out, so its answers are shorter. `get_passage` returns at most 20,000 characters of text, about 22,600 characters in all.
+
+Claude Code has a second limit, counted in tokens: by default it saves an answer of more than 25,000 tokens to a file (same page, read 2026-12-28). Tokens were not counted here, so whether every answer stays under that limit is not known. A page of hits is mostly links, hashes and licence lines; the longest measured took 50,962 bytes. One part of a Greek passage is mostly Greek letters: the longest takes 22,613 characters and 41,110 bytes. If a client saves or cuts answers, ask for fewer hits (`limit`) or shorter parts of a passage (`max_chars`), or start the server with `--answer-chars 20000`, which cuts every list to that many characters (1,000 or more; it does not shorten passages).
+
+What the limits do not cover: one entry that is longer than 45,000 characters by itself would still be sent, alone (the longest today, a source in `list_sources`, takes about 5,200; the longest search hit about 3,300). `work_ids` in `list_works` grows with the library and is not cut; today it takes about 2,000 characters for 72 works. The descriptions of the tools list the languages, traditions and topics the dataset holds; they are read from the data at the start, so they do not go stale when a source is added.
 
 ## How well the search finds things
 
@@ -149,7 +175,7 @@ How the numbers were made:
 - The split was fixed before anything was measured: odd question numbers are the development half, even numbers the held-out half. The questions were written in pairs of the same kind, so the halves are alike.
 - Ways of relaxing the search were tried on the development half only: any word instead of every word, ranking by how many of the words a passage holds, giving rare words more weight, with and without a list of function words. On that half the variants with such a list scored 68 to 76 of 98 at 5, and those without one 59 to 66. The one kept scores 72. It was chosen because it is the plainest to explain (every word first, then most words, function words not counted), not because it scored highest: differences that small mean nothing on 49 questions.
 - The held-out half was run once, on 2026-12-28, after that choice. The questions were not edited afterwards. The numbers went up on it, from 26 to 75 of 98 at 5 and from 26 to 81 of 98 at 10, so the change was kept.
-- `match: "any"`, which the search already had, scores 61/98 at 5 and 72/98 at 10 on the held-out half. It counts function words, and it does not put the passages with every word first.
+- `match: "any"`, which the search already had, scored 61/98 at 5 and 72/98 at 10 on the held-out half when that choice was made. Later the same day a word typed twice in a query began to be asked once, because repeating a word made SQLite slow (see [what the server refuses](#what-the-server-refuses-and-how-long-an-answer-can-be)). That was done for speed, not to raise a number, but it changes the order of `any` when a question repeats a word such as "the": it now scores 63/98 at 5 and 73/98 at 10 on the held-out half. `all` and `best` score exactly as before. `any` counts function words, and it does not put the passages with every word first.
 
 What the numbers do not show:
 
@@ -166,11 +192,11 @@ cd projects/source-library
 python3 -m unittest discover -s tests -t .
 ```
 
-110 tests. None of them uses the network: the test package makes every socket connection fail. The fifteen server tests drive the server through a real MCP client session in-process and are skipped if the `mcp` package is missing.
+135 tests. None of them uses the network: the test package makes every socket connection fail. The 34 server tests are skipped if the `mcp` package is missing. Thirty-one of them run the server in-process, nearly all through a real MCP client session, on the test fixtures and on the committed passages; three start it as a separate process and write raw lines to its input, broken ones among them.
 
 One file, `tests/test_website.py`, is allowed to connect to `127.0.0.1` and nowhere else. It starts a small web server inside the test and runs the real collector against it: the allowed pages are collected, the page that `robots.txt` disallows is never requested (also not through a redirect), requests arrive no closer together than the rate limit, and a run stopped half way picks up from the cache.
 
-[`.github/workflows/source-library.yml`](../../.github/workflows/source-library.yml) runs the suite on every push and pull request, four ways: without the `mcp` package (95 run, 15 skipped) and with it (all 110 run), on Python 3.11 and on Python 3.14. Each job sets `SOURCE_LIBRARY_EXPECT_MCP` to `with` or `without`, and one test fails if the package is not in that state, so a job cannot pass by skipping the server tests.
+[`.github/workflows/source-library.yml`](../../.github/workflows/source-library.yml) runs the suite on every push and pull request, four ways: without the `mcp` package (101 run, 34 skipped) and with it (all 135 run), on Python 3.11 and on Python 3.14. Each job sets `SOURCE_LIBRARY_EXPECT_MCP` to `with` or `without`, and one test fails if the package is not in that state, so a job cannot pass by skipping the server tests.
 
 ## What is not here
 

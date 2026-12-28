@@ -73,7 +73,7 @@ class MeasuredTests(unittest.TestCase):
         cls.db = open_index(PROJECT / "data", Path(cls.tmp.name) / "index.sqlite")
         cls.addClassCleanup(cls.db.close)
         cls.questions = load_questions()
-        cls.results = {match: measure(cls.db, cls.questions, match) for match in ("all", "best")}
+        cls.results = {match: measure(cls.db, cls.questions, match) for match in ("all", "best", "any")}
 
     def rate(self, match, at, half="held-out", form=None):
         rows = [r for r in self.results[match] if r["half"] == half and form in (None, r["form"])]
@@ -115,6 +115,13 @@ class MeasuredTests(unittest.TestCase):
                         cells.append(f"{hits}/{tries}")
                 line = "| " + " | ".join(cells) + " |"
                 self.assertTrue(line in readme, f"README.md does not have this measured row: {line}")
+
+    def test_the_readme_reports_what_any_scores_now(self):
+        # "any" was not chosen. Its numbers moved once, when a word typed twice began to be asked once.
+        readme = (PROJECT / "README.md").read_text("utf-8")
+        (at_5, tries), (at_10, _) = self.rate("any", 5), self.rate("any", 10)
+        sentence = f"it now scores {at_5}/{tries} at 5 and {at_10}/{tries} at 10 on the held-out half"
+        self.assertTrue(sentence in readme, f"README.md does not say of match 'any': {sentence}")
 
     def test_table_prints_every_half_and_way_of_matching(self):
         text = table(self.results)

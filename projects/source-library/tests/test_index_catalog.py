@@ -1,3 +1,5 @@
+import contextlib
+import io
 import json
 import tempfile
 import unittest
@@ -5,14 +7,18 @@ from pathlib import Path
 
 from source_library.catalog import parse_catalog
 from source_library.index import (
+    MAX_QUERY_CHARS,
     STOP_WORDS,
+    QueryTooLong,
     UnknownFilterValue,
     build,
     counted_words,
     fold,
     fts_query,
+    main,
     open_index,
     resolve_traditions,
+    resolve_value,
     resolve_works,
     search,
     snippet,
@@ -263,6 +269,67 @@ class IndexTests(unittest.TestCase):
         for query in ('"', "a AND", "text:x", "NEAR(", "'; DROP TABLE passages;--", ""):
             search(self.db, query)
         self.assertEqual(self.db.execute("SELECT count(*) FROM passages").fetchone()[0], 7)
+
+    def test_a_word_typed_twice_is_asked_once(self):
+        # Found by timing the real data: SQLite took 9 s for "the" typed 250 times
+        # and 10 s for "water" typed 3,000 times, the square of the count.
+        self.assertEqual(fts_query("pulvis PULVIS harena pulvis"), '"pulvis" AND "harena"')
+        self.assertEqual(fts_query("pulvis harena pulvis", "any", beginnings=True), '"pulvis"* OR "harena"*')
+        self.assertEqual(fts_query('"pulvis pulvis"'), '"pulvis pulvis"')  # a phrase keeps every word
+        for match in ("best", "all", "any"):
+            self.assertEqual(self.ids("pulvis pulvis pulvis", match=match), self.ids("pulvis", match=match))
+
+    def test_a_query_longer_than_the_limit_is_refused(self):
+        longest = ("pulvis " * 143)[:MAX_QUERY_CHARS]
+        self.assertEqual((len(longest), MAX_QUERY_CHARS), (1000, 1000))
+        self.assertEqual(self.ids(longest), ["fix-tei:de-exemplo:lat:1.2.10"])
+        with self.assertRaisesRegex(QueryTooLong, "1,001 characters long; the limit is 1,000"):
+            search(self.db, longest + "x")
+        self.assertTrue(issubclass(QueryTooLong, ValueError))
+
+    def test_the_command_line_searches_and_refuses_a_query_that_is_too_long(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp) / "data"
+            run(data, None, web())
+            out, err = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                self.assertEqual(main(["--data", str(data), "pulvis", "puteolanus"]), 0)
+                self.assertEqual(main(["--data", str(data), "pulvis " * 200]), 2)
+            self.assertIn("indexed 7 passages", out.getvalue())
+            self.assertIn("1 matches\n\nfix-tei:de-exemplo:lat:1.2.10\n", out.getvalue())
+            self.assertIn("The query is 1,400 characters long; the limit is 1,000.", err.getvalue())
+
+    def test_a_filter_value_the_dataset_lacks_is_an_error_that_lists_what_it_has(self):
+        # Found with the real client: language="english" answered with no
+        # results and no word of why, as if the library held nothing.
+        self.assertEqual(self.ids("liber", language="LAT"), ["fix-tei:de-exemplo:lat:2.1.1"])
+        self.assertEqual(
+            self.ids("liber", topic="Hydraulics", source_id="FIX-TEI", work_id="De-Exemplo", kind="Original"),
+            ["fix-tei:de-exemplo:lat:2.1.1"],
+        )
+        for filters, listed in (
+            ({"language": "latin"}, "No passage has the language 'latin'. The dataset has: lat, san."),
+            ({"topic": "alchemy"}, "The dataset has: agriculture, architecture, hydraulics."),
+            ({"source_id": "perseus"}, "The dataset has: fix-dcs, fix-tei."),
+            ({"work_id": "almagest"}, "No passage has the work_id 'almagest'. The dataset has: de-exemplo, krsi."),
+            ({"kind": "summary"}, "The dataset has: original."),
+        ):
+            with self.assertRaises(UnknownFilterValue) as caught:
+                search(self.db, "liber", **filters)
+            self.assertIn(listed, str(caught.exception))
+        # work_id is exact. A name is what the work filter takes, and the error says so.
+        with self.assertRaisesRegex(UnknownFilterValue, "work='fixturius' finds: de-exemplo"):
+            search(self.db, "liber", work_id="fixturius")
+        self.assertEqual(resolve_value(self.db, "language", " San "), "san")
+        with self.assertRaises(ValueError):
+            resolve_value(self.db, "text", "x")  # not a column to filter by
+
+    def test_an_error_repeats_no_more_of_a_value_than_it_needs(self):
+        for filters in ({"tradition": "m" * 5000}, {"work": "m" * 5000}, {"language": "m" * 5000}):
+            with self.assertRaises(UnknownFilterValue) as caught:
+                search(self.db, "liber", **filters)
+            self.assertLess(len(str(caught.exception)), 300)
+            self.assertIn("m" * 60 + "…", str(caught.exception))
 
     def test_index_is_read_only_and_rebuilt_when_data_changes(self):
         import sqlite3
