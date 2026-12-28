@@ -55,7 +55,7 @@ class CollectTests(unittest.TestCase):
         self.assertEqual(first["tradition"], "Roman")
         self.assertEqual(first["work"], "De Exemplo")
         self.assertEqual(first["author"], "Fixturius")
-        self.assertEqual(first["date"], "c. 1 CE")
+        self.assertEqual(first["date"], "c. 1 CE")  # from the fixture's own TEI header
         self.assertEqual(first["citation"], "Fixturius, De Exemplo, 1.pr.1")
         self.assertEqual(first["language"], "lat")
         self.assertEqual(first["kind"], "original")
@@ -77,6 +77,18 @@ class CollectTests(unittest.TestCase):
         self.assertEqual(record["license_basis"], "statement by the source; quoted in SOURCES.md")
         self.assertEqual(record["work"], "Kṛṣiparāśara")
         self.assertEqual(record["citation"], "KṛṣiPar, 1, 1 (DCS)")
+
+    def test_date_comes_from_the_source_file_or_stays_empty(self):
+        manifest, report = run(self.data, self.cache, web())
+        # The TEI fixture states a creation date in its header; the DCS fixture states none.
+        self.assertIn(b"<creation><date>c. 1 CE</date></creation>", (FIXTURES / "tei_licensed.xml").read_bytes())
+        self.assertEqual({r["date"] for r in self.records("fix-tei/de-exemplo.lat.jsonl")}, {"c. 1 CE"})
+        self.assertEqual({r["date"] for r in self.records("fix-dcs/krsi.san.jsonl")}, {None})
+        self.assertIn('"date":null', (self.data / "passages/fix-dcs/krsi.san.jsonl").read_text("utf-8"))
+        path = Path(self.tmp.name) / "SOURCES.md"
+        write_sources_md(manifest, report, path)
+        rows = {line.split(" | ")[1]: line.split(" | ")[2] for line in path.read_text("utf-8").splitlines() if line.startswith("| fix-")}
+        self.assertEqual(rows, {"De Exemplo (`de-exemplo`)": "c. 1 CE", "Kṛṣiparāśara (`krsi`)": "—"})
 
     def test_unlicensed_material_is_never_written(self):
         _, report = run(self.data, self.cache, web())
@@ -172,11 +184,39 @@ class ManifestTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 load_manifest(path)
 
+    def test_a_date_typed_into_the_manifest_is_refused(self):
+        manifest = json.loads((FIXTURES / "manifest.json").read_text("utf-8"))
+        manifest["sources"][1]["works"][0]["date"] = "c. 6th century CE"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "m.json"
+            path.write_text(json.dumps(manifest), "utf-8")
+            with self.assertRaisesRegex(ValueError, "may not be typed into the manifest"):
+                load_manifest(path)
+
+    def test_committed_dates_are_only_those_a_source_file_states(self):
+        project = Path(__file__).resolve().parents[1]
+        report = json.loads((project / "data" / "collection_report.json").read_text("utf-8"))
+        stated = {
+            (source["id"], file["work_id"], file["language"]): file.get("date")
+            for source in report["sources"]
+            for file in source["files"]
+            if file.get("status") == "ok"
+        }
+        checked = 0
+        for path in sorted((project / "data" / "passages").rglob("*.jsonl")):
+            for line in path.read_text("utf-8").splitlines():
+                record = json.loads(line)
+                key = (record["source_id"], record["work_id"], record["language"])
+                self.assertEqual(record["date"], stated[key], record["id"])
+                checked += 1
+        self.assertEqual(checked, report["total_records"])
+
     def test_project_manifest_is_valid(self):
         project = Path(__file__).resolve().parents[1]
         manifest = load_manifest(project / "manifest.json")
         for source in manifest["sources"]:
             for work in source.get("works", []):
+                self.assertNotIn("date", work)
                 for file in work["files"]:
                     self.assertTrue(file.get("url") or file.get("path"))
                     self.assertIn(file["kind"], ("original", "translation"))

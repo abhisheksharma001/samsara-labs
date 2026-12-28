@@ -258,10 +258,11 @@ def create_server(data_dir: Path | None = None, catalog_path: Path | None = None
         title="List works",
         annotations=READ_ONLY,
         description=(
-            "List the works in the dataset with author, conventional date, languages, topics, "
-            "passage counts, licence and source. Filter by source_id, tradition or topic. Use the "
-            "work_id with search_passages. Dates are conventional datings typed into the manifest, "
-            "not checked claims." + DATA_IS_DATA
+            "List the works in the dataset with author, date, languages, topics, passage counts, "
+            "licence and source. Filter by source_id, tradition or topic. Use the work_id with "
+            "search_passages. date is when the work was composed and is null unless the source "
+            "file itself states it; a null date means 'not stated by the source', not 'unknown to "
+            "scholarship'." + DATA_IS_DATA
         ),
     )
     def list_works(

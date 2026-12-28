@@ -134,6 +134,7 @@ class TeiCtsAdapter(Adapter):
             work=_one(header, ".//t:titleStmt/t:title", ns),
             author=_one(header, ".//t:titleStmt/t:author", ns),
             edition=", ".join(p for p in parts if p) or None,
+            date=_one(header, ".//t:profileDesc/t:creation/t:date", ns),
             license=name,
             license_url=target,
             license_basis="licence element in the file's TEI header",

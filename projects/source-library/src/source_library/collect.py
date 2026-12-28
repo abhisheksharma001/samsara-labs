@@ -43,6 +43,12 @@ def load_manifest(path: Path) -> dict:
             raise ValueError(f"{source['id']}: enabled but lists no works")
         if not source.get("enabled") and not source.get("not_run_reason"):
             raise ValueError(f"{source['id']}: disabled sources must say why")
+        for work in source.get("works", []):
+            if "date" in work:
+                raise ValueError(
+                    f"{source['id']}/{work['work_id']}: a date may not be typed into the manifest. "
+                    "It is read from the source file's own header, or it stays empty"
+                )
     return manifest
 
 
@@ -167,7 +173,7 @@ def collect(
                             work=title,
                             work_id=work["work_id"],
                             author=author,
-                            date=work.get("date"),
+                            date=parsed.date,
                             ref=passage.ref,
                             citation=passage.citation
                             or ", ".join(p for p in (author, title, passage.ref) if p),
@@ -191,6 +197,8 @@ def collect(
                 file_entry.update(status="ok", records=count, title=title)
                 if parsed.edition:
                     file_entry["edition"] = parsed.edition
+                if parsed.date:
+                    file_entry["date"] = parsed.date
                 file_entry["license"] = license_name
                 entry["records"] += count
                 log(f"  ok      {count:6d}  {work['work_id']} [{language}]")

@@ -47,7 +47,7 @@ def write_sources_md(manifest: dict, report: dict, path: Path) -> None:
             )
             + " |"
         )
-    out += ["", "### Works", "", "| Source | Work | Language | Passages | Licence | Edition | Files |", "|---|---|---|---|---|---|---|"]
+    out += ["", "### Works", "", "| Source | Work | Date of the work | Language | Passages | Licence | Edition | Files |", "|---|---|---|---|---|---|---|---|"]
     for source in collected:
         groups: dict[tuple, dict] = {}
         for file in by_id[source["id"]]["files"]:
@@ -70,6 +70,7 @@ def write_sources_md(manifest: dict, report: dict, path: Path) -> None:
                     for v in (
                         source["id"],
                         f"{group.get('title')} (`{work_id}`)",
+                        group.get("date"),
                         language,
                         group["records"],
                         group["license"],
@@ -93,13 +94,29 @@ def write_sources_md(manifest: dict, report: dict, path: Path) -> None:
                 f"| {_cell(source['name'])} | [{_cell(file['work_id'])} ({file['language']})]({file['url']}) "
                 f"| {file['status']} | {_cell(file.get('reason'))} |"
             )
+    noted = [s for s in manifest["sources"] if s.get("date_note")]
+    if noted:
+        out += [
+            "",
+            "## Dates of the works",
+            "",
+            "No date is given for a work unless the pinned source states one. What was read",
+            "to look for one:",
+            "",
+            "| Source | Pinned revision | What the source says about dates |",
+            "|---|---|---|",
+        ]
+        for source in noted:
+            out.append(
+                f"| {_cell(source['name'])} | {_cell(source.get('commit'))} | {_cell(source['date_note'])} |"
+            )
     out += [
         "",
         "## Notes",
         "",
-        "- `date` on a record is the conventional scholarly dating of the work, typed into",
-        "  the manifest by hand. It does not come from the source file and is not a",
-        "  checked claim.",
+        "- `date` on a record is when the work was composed, and it is filled only when the",
+        "  source file's own header states it (TEI `profileDesc/creation/date`). It is never",
+        "  typed in by hand. An empty date is `null` in the data and — in this file.",
         "- `retrieved_at` is the time the bytes with the recorded hash were first fetched.",
         "- Every enabled GitHub source is pinned to one commit, named in its URLs.",
         "",

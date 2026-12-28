@@ -28,6 +28,8 @@ class Parsed:
     work: str | None = None
     author: str | None = None
     edition: str | None = None
+    # When the work was composed, only if the file itself says so. Never typed in.
+    date: str | None = None
     language: str | None = None
     license: str | None = None
     license_url: str | None = None

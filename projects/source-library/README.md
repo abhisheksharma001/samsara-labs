@@ -4,7 +4,7 @@
 - **What it builds:** a collector that gathers passages from ancient technical texts with their provenance, the collected dataset, and an MCP server so that a researcher's AI client can search and cite them.
 - **Plain modern baseline to beat:** opening each corpus by hand, and citing a passage without its edition, retrieval date or licence.
 - **How to run it:** see below.
-- **Status:** working. 17,755 passages from five corpora collected on 2026-12-27. 64 tests pass. Chinese and Mesopotamian sources are listed but not collected yet (see "What is not here").
+- **Status:** working. 17,755 passages from five corpora collected on 2026-12-27. 67 tests pass. Chinese and Mesopotamian sources are listed but not collected yet (see "What is not here").
 
 A passage shows what a text says. It is not evidence that a technique works. Verdicts live only in [`CATALOG.md`](../../CATALOG.md).
 
@@ -18,14 +18,14 @@ A passage shows what a text says. It is not evidence that a technique works. Ver
 | Digital Corpus of Sanskrit | Indian (Sanskrit) | *Suśrutasaṃhitā* Sūtrasthāna, *Rasaratnasamuccaya*, *Rasārṇava*, *Kṛṣiparāśara*, *Arthaśāstra* book 2, *Aṣṭādhyāyī*, *Nyāyasūtra*, *Sūryasiddhānta*, *Ṛgvedavedāṅgajyotiṣa* | Sanskrit | 11,965 | CC BY 4.0 |
 | SuttaCentral | Indian Buddhist (Pali) | Vinaya Khandhakas 6 (medicines), 8 and 16 | Pali | 420 | Public Domain |
 
-[`SOURCES.md`](SOURCES.md) has the licence evidence, the attribution to use, the edition of every work and everything that was left out, with the reason. It is generated; the numbers above are copied from it.
+[`SOURCES.md`](SOURCES.md) has the licence evidence, the attribution to use, the edition of every work, what each source says about dates, and everything that was left out, with the reason. It is generated; the numbers above are copied from it.
 
 Each line of `data/passages/<source>/<work>.<language>.jsonl` is one passage:
 
 | Field | Meaning |
 |---|---|
 | `id` | Stable id: source, work, language, reference |
-| `tradition`, `work`, `work_id`, `author`, `date` | What the text is. `date` is the conventional dating, typed into the manifest by hand; it is not a checked claim |
+| `tradition`, `work`, `work_id`, `author`, `date` | What the text is. `date` is when the work was composed, and it is filled only when the source file's own header states it. None of the files collected so far does, so `date` is `null` in every passage today and shown as — in `SOURCES.md`. The year of the printed edition is in `edition` |
 | `ref`, `citation` | Passage reference inside the work, and a citation string |
 | `language`, `kind` | ISO 639-3 code; `original` or `translation` |
 | `text` | The passage |
@@ -54,7 +54,7 @@ How it behaves:
 
 ### Add a source
 
-1. Add an entry to `manifest.json`: id, adapter, tradition, licence, the evidence for the licence, attribution, and the works with their files.
+1. Add an entry to `manifest.json`: id, adapter, tradition, licence, the evidence for the licence, attribution, and the works with their files. Do not type in a date for a work: the collector refuses a manifest that has one. A date is read from the source file or left empty, and `date_note` records what was read to look for one.
 2. If the format is new, add an adapter in `src/source_library/adapters/` (one `parse(body, source, work, file)` method that returns passages) and register it in `adapters/__init__.py`. Adapters never touch the network, so a fixture is enough to test one.
 3. Run the collector and read the "Not ingested" table in `SOURCES.md`.
 
@@ -96,7 +96,7 @@ Options: `--data <folder>` to serve another dataset, `--catalog <file>` to read 
 | `search_passages` | Full-text hits with a snippet. Ignores case and diacritics (`krsi` finds `kṛṣi`). All words by default; `match: "any"`; `"exact phrase"`; `word*` for a prefix. Filters: `tradition`, `language`, `topic`, `source_id`, `work_id` |
 | `get_passage` | One passage by id: full text, full provenance, a ready citation, the same reference in other languages, and its neighbours |
 | `list_sources` | Each source with licence, licence evidence, attribution, pinned revision, and what was left out and why |
-| `list_works` | Works with author, date, languages, topics and counts |
+| `list_works` | Works with author, date (when the source states one), languages, topics and counts |
 | `list_catalog_ideas` | Catalog rows with verdict and dated sources. Rows under "Ideas to research" have no verdict |
 | `get_catalog_idea` | One catalog row by key (`2`, or `r3` for a research row) |
 
@@ -113,9 +113,9 @@ cd projects/source-library
 python3 -m unittest discover -s tests -t .
 ```
 
-64 tests. None of them uses the network: the test package makes every socket connection fail. The nine server tests drive the server through a real MCP client session in-process and are skipped if the `mcp` package is missing.
+67 tests. None of them uses the network: the test package makes every socket connection fail. The nine server tests drive the server through a real MCP client session in-process and are skipped if the `mcp` package is missing.
 
-[`.github/workflows/source-library.yml`](../../.github/workflows/source-library.yml) runs the suite on every push and pull request, four ways: without the `mcp` package (55 run, 9 skipped) and with it (all 64 run), on Python 3.11 and on Python 3.14. Each job sets `SOURCE_LIBRARY_EXPECT_MCP` to `with` or `without`, and one test fails if the package is not in that state, so a job cannot pass by skipping the server tests.
+[`.github/workflows/source-library.yml`](../../.github/workflows/source-library.yml) runs the suite on every push and pull request, four ways: without the `mcp` package (58 run, 9 skipped) and with it (all 67 run), on Python 3.11 and on Python 3.14. Each job sets `SOURCE_LIBRARY_EXPECT_MCP` to `with` or `without`, and one test fails if the package is not in that state, so a job cannot pass by skipping the server tests.
 
 ## What is not here
 

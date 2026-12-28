@@ -11,6 +11,7 @@
    "license": null,
    "license_evidence": "Each file's TEI header carries a licence element; files without one are skipped. Repository licence file: license.md (CC BY-SA 4.0), read 2026-12-27",
    "attribution": "Perseus Digital Library, Tufts University (https://www.perseus.tufts.edu)",
+   "date_note": "The TEI header of every collected file was read on 2026-12-28. Each gives the year of the printed edition and of the digital release, and none has a `profileDesc/creation` date for the ancient work. `data/tlg1799/__cts__.xml` and `data/tlg1799/tlg001/__cts__.xml` (Euclid) were read the same day and give the edition year only.",
    "repo_url": "https://github.com/PerseusDL/canonical-greekLit",
    "commit": "7d430e754771db61a4ae6dc3e79965bf937623e9",
    "base_url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/",
@@ -18,7 +19,6 @@
     {
      "work_id": "euclid-elements",
      "author": "Euclid",
-     "date": "c. 300 BCE",
      "topics": [
       "mathematics"
      ],
@@ -38,7 +38,6 @@
     {
      "work_id": "hippocrates-tlg001",
      "author": "Hippocrates (Hippocratic corpus)",
-     "date": "5th–4th century BCE",
      "topics": [
       "medicine"
      ],
@@ -58,7 +57,6 @@
     {
      "work_id": "hippocrates-tlg002",
      "author": "Hippocrates (Hippocratic corpus)",
-     "date": "5th–4th century BCE",
      "topics": [
       "medicine"
      ],
@@ -78,7 +76,6 @@
     {
      "work_id": "hippocrates-tlg003",
      "author": "Hippocrates (Hippocratic corpus)",
-     "date": "5th–4th century BCE",
      "topics": [
       "medicine"
      ],
@@ -98,7 +95,6 @@
     {
      "work_id": "hippocrates-tlg004",
      "author": "Hippocrates (Hippocratic corpus)",
-     "date": "5th–4th century BCE",
      "topics": [
       "medicine"
      ],
@@ -118,7 +114,6 @@
     {
      "work_id": "hippocrates-tlg006",
      "author": "Hippocrates (Hippocratic corpus)",
-     "date": "5th–4th century BCE",
      "topics": [
       "medicine"
      ],
@@ -138,7 +133,6 @@
     {
      "work_id": "hippocrates-tlg007",
      "author": "Hippocrates (Hippocratic corpus)",
-     "date": "5th–4th century BCE",
      "topics": [
       "medicine"
      ],
@@ -158,7 +152,6 @@
     {
      "work_id": "hippocrates-tlg008",
      "author": "Hippocrates (Hippocratic corpus)",
-     "date": "5th–4th century BCE",
      "topics": [
       "medicine"
      ],
@@ -178,7 +171,6 @@
     {
      "work_id": "hippocrates-tlg009",
      "author": "Hippocrates (Hippocratic corpus)",
-     "date": "5th–4th century BCE",
      "topics": [
       "medicine"
      ],
@@ -198,7 +190,6 @@
     {
      "work_id": "hippocrates-tlg010",
      "author": "Hippocrates (Hippocratic corpus)",
-     "date": "5th–4th century BCE",
      "topics": [
       "medicine"
      ],
@@ -218,7 +209,6 @@
     {
      "work_id": "hippocrates-tlg011",
      "author": "Hippocrates (Hippocratic corpus)",
-     "date": "5th–4th century BCE",
      "topics": [
       "medicine"
      ],
@@ -238,7 +228,6 @@
     {
      "work_id": "hippocrates-tlg012",
      "author": "Hippocrates (Hippocratic corpus)",
-     "date": "5th–4th century BCE",
      "topics": [
       "medicine"
      ],
@@ -266,6 +255,7 @@
    "license": null,
    "license_evidence": "Each file's TEI header carries a licence element; files without one are skipped. Repository licence file: license.md (CC BY-SA 4.0), read 2026-12-27",
    "attribution": "Perseus Digital Library, Tufts University (https://www.perseus.tufts.edu)",
+   "date_note": "The TEI header of every collected file was read on 2026-12-28. Each gives the year of the printed edition and of the digital release, and none has a `profileDesc/creation` date for the ancient work. `data/phi1056/phi001/__cts__.xml` (Vitruvius) was read the same day and gives the edition year only.",
    "repo_url": "https://github.com/PerseusDL/canonical-latinLit",
    "commit": "b90cd90b1721c76bbf692540a9d006a2373c1e8a",
    "base_url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/b90cd90b1721c76bbf692540a9d006a2373c1e8a/",
@@ -273,7 +263,6 @@
     {
      "work_id": "vitruvius-de-architectura",
      "author": "Vitruvius",
-     "date": "c. 30–15 BCE",
      "topics": [
       "architecture",
       "hydraulics",
@@ -296,7 +285,6 @@
     {
      "work_id": "celsus-de-medicina",
      "author": "Celsus",
-     "date": "1st century CE",
      "topics": [
       "medicine"
      ],
@@ -316,7 +304,6 @@
     {
      "work_id": "columella-res-rustica",
      "author": "Columella",
-     "date": "1st century CE",
      "topics": [
       "agriculture"
      ],
@@ -336,7 +323,6 @@
     {
      "work_id": "pliny-naturalis-historia",
      "author": "Pliny the Elder",
-     "date": "c. 77 CE",
      "topics": [
       "agriculture",
       "metallurgy",
@@ -374,6 +360,7 @@
    "license": null,
    "license_evidence": "Each file's TEI header carries a licence element; files without one are skipped. Repository licence file: license.md (CC BY-SA 4.0), read 2026-12-27",
    "attribution": "Open Greek and Latin Project, Universität Leipzig / Harvard Center for Hellenic Studies (First1KGreek)",
+   "date_note": "The TEI header of every collected file was read on 2026-12-28. Each gives the year of the printed edition and of the digital file, and none has a `profileDesc/creation` date for the ancient work. `data/tlg0559/tlg001/__cts__.xml` (Hero) and `data/tlg0093/__cts__.xml` (Theophrastus) were read the same day and give the edition year only or no year.",
    "repo_url": "https://github.com/OpenGreekAndLatin/First1KGreek",
    "commit": "7d1ceb0a8849a07f79705836bd573917432bd173",
    "base_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173/",
@@ -381,7 +368,6 @@
     {
      "work_id": "hero-tlg001",
      "author": "Hero of Alexandria",
-     "date": "1st century CE",
      "topics": [
       "mechanics",
       "hydraulics"
@@ -397,7 +383,6 @@
     {
      "work_id": "hero-tlg002",
      "author": "Hero of Alexandria",
-     "date": "1st century CE",
      "topics": [
       "mechanics"
      ],
@@ -412,7 +397,6 @@
     {
      "work_id": "ptolemy-tlg001",
      "author": "Ptolemy",
-     "date": "2nd century CE",
      "topics": [
       "astronomy",
       "mathematics"
@@ -428,7 +412,6 @@
     {
      "work_id": "theophrastus-tlg001",
      "author": "Theophrastus",
-     "date": "c. 350–287 BCE",
      "topics": [
       "agriculture",
       "materials"
@@ -453,6 +436,7 @@
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_evidence": "dcs/data/readme.md in the repository: \"The data of the DCS and any data in child directories are licensed under the Creative Common BY 4.0 (CC BY 4.0) license\", read 2026-12-27",
    "attribution": "Oliver Hellwig: Digital Corpus of Sanskrit (DCS). 2010–2024.",
+   "date_note": "The header of every collected file was read on 2026-12-28: it has `text`, `text_id`, `chapter` and `chapter_id`, and no date. `dcs/data/conllu/lookup/chapter-info.xml` in the same commit gives each chapter of these works a `dcsTimeSlot`, a number from 1 to 5 (Aṣṭādhyāyī, Nyāyasūtra and Arthaśāstra 2; Suśrutasaṃhitā and Sūryasiddhānta 3; Rasaratnasamuccaya, Rasārṇava and Kṛṣiparāśara 4; Ṛgvedavedāṅgajyotiṣa 1). `dcs/data/conllu/readme.md`, `dcs/data/readme.md` and the top-level `readme.md` do not say which years a slot stands for, so a slot is not used as a date.",
    "repo_url": "https://github.com/OliverHellwig/sanskrit",
    "commit": "8aeed5a1343d0e48b64eb32af8c00e8c6eb29359",
    "base_url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/",
@@ -461,7 +445,6 @@
      "work_id": "susrutasamhita-sutrasthana",
      "work": "Suśrutasaṃhitā, Sūtrasthāna",
      "author": null,
-     "date": "disputed; present form usually placed in the early centuries CE",
      "topics": [
       "medicine"
      ],
@@ -701,7 +684,6 @@
     {
      "work_id": "rasaratnasamuccaya",
      "author": null,
-     "date": "c. 13th–14th century CE",
      "topics": [
       "metallurgy",
       "materials",
@@ -803,7 +785,6 @@
     {
      "work_id": "rasarnava",
      "author": null,
-     "date": "c. 11th–12th century CE",
      "topics": [
       "metallurgy",
       "materials"
@@ -904,7 +885,6 @@
     {
      "work_id": "krsiparasara",
      "author": null,
-     "date": "disputed; c. 6th–11th century CE",
      "topics": [
       "agriculture"
      ],
@@ -920,7 +900,6 @@
      "work_id": "arthasastra-book-2",
      "work": "Arthaśāstra, book 2",
      "author": null,
-     "date": "composite; c. 2nd century BCE–3rd century CE",
      "topics": [
       "agriculture",
       "metallurgy",
@@ -1033,7 +1012,6 @@
     {
      "work_id": "astadhyayi",
      "author": "Pāṇini",
-     "date": "c. 450–350 BCE",
      "topics": [
       "grammar"
      ],
@@ -1203,7 +1181,6 @@
     {
      "work_id": "nyayasutra",
      "author": null,
-     "date": "c. 2nd century BCE–2nd century CE",
      "topics": [
       "logic"
      ],
@@ -1263,7 +1240,6 @@
     {
      "work_id": "suryasiddhanta",
      "author": null,
-     "date": "c. 4th–5th century CE, later revised",
      "topics": [
       "astronomy"
      ],
@@ -1283,7 +1259,6 @@
     {
      "work_id": "rgvedavedangajyotisa",
      "author": null,
-     "date": "late Vedic; date disputed",
      "topics": [
       "astronomy"
      ],
@@ -1307,6 +1282,7 @@
    "license_url": "https://creativecommons.org/publicdomain/mark/1.0",
    "license_evidence": "_publication.json in the repository, entry scpub64 (Mahāsaṅgīti root text): license_type \"Public Domain\", read 2026-12-27",
    "attribution": "Mahāsaṅgīti Tipiṭaka Buddhavasse 2500 (Dhamma Society, 2005), as published by SuttaCentral",
+   "date_note": "The collected files hold text segments only. `_publication.json`, entry scpub64, read on 2026-12-28, dates the printed edition (2005) and its proofreading, not the composition of the Vinaya.",
    "repo_url": "https://github.com/suttacentral/bilara-data",
    "commit": "8851e5e80806bf9983f0da10ddb0a9cb2032d8a0",
    "base_url": "https://raw.githubusercontent.com/suttacentral/bilara-data/8851e5e80806bf9983f0da10ddb0a9cb2032d8a0/",
@@ -1315,7 +1291,6 @@
      "work_id": "vinaya-khandhaka-6",
      "work": "Vinaya Khandhaka 6: Bhesajjakkhandhaka (medicines)",
      "author": null,
-     "date": "compiled c. 4th–1st century BCE",
      "topics": [
       "medicine"
      ],
@@ -1338,7 +1313,6 @@
      "work_id": "vinaya-khandhaka-8",
      "work": "Vinaya Khandhaka 8: Cīvarakkhandhaka (robes; the physician Jīvaka)",
      "author": null,
-     "date": "compiled c. 4th–1st century BCE",
      "topics": [
       "medicine",
       "materials"
@@ -1362,7 +1336,6 @@
      "work_id": "vinaya-khandhaka-16",
      "work": "Vinaya Khandhaka 16: Senāsanakkhandhaka (lodgings and building)",
      "author": null,
-     "date": "compiled c. 4th–1st century BCE",
      "topics": [
       "architecture"
      ],
@@ -1400,7 +1373,6 @@
      "work_id": "jiuzhang-suanshu",
      "work": "九章算術",
      "author": null,
-     "date": "compiled by c. 1st century CE",
      "topics": [
       "mathematics"
      ],
@@ -1456,7 +1428,6 @@
      "work_id": "zhoubi-suanjing",
      "work": "周髀算經",
      "author": null,
-     "date": "c. 1st century BCE–1st century CE",
      "topics": [
       "astronomy",
       "mathematics"
@@ -1493,7 +1464,6 @@
      "work_id": "jiuzhang-suanshu-1",
      "work": "九章算術, 卷一",
      "author": null,
-     "date": "compiled by c. 1st century CE",
      "topics": [
       "mathematics"
      ],
