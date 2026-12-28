@@ -139,3 +139,19 @@ def source_page(source_url: str) -> str:
         return source_url
     owner, repo, revision, path = match.groups()
     return f"https://github.com/{owner}/{repo}/blob/{revision}/{path}"
+
+
+def cite_as(record: dict) -> str:
+    """One citation string for a passage, built only from the record's own fields.
+
+    The form is fixed, so the same passage always gives the same string:
+    reference, edition (when the source file states one), who to credit, the
+    pinned URL, when it was retrieved, the licence, and the passage id.
+    """
+    parts = [record["citation"]]
+    if record.get("edition"):
+        parts.append(f"Edition: {record['edition']}")
+    parts.append(record["attribution"])
+    parts.append(f"{record['source_url']} (retrieved {record['retrieved_at']}; {record['license']})")
+    parts.append(f"Passage id {record['id']}")
+    return ". ".join(part.rstrip(".") for part in parts) + "."

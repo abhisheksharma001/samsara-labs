@@ -28,10 +28,15 @@ from pathlib import Path
 from .records import FIELD_ORDER
 
 PROJECT = Path(__file__).resolve().parents[2]
-SCHEMA_VERSION = "1"
+SCHEMA_VERSION = "2"
 _WORD = re.compile(r"\w+", re.UNICODE)
 _PREFIXED = re.compile(r"(\w+)(\*?)", re.UNICODE)
 FILTERS = ("tradition", "language", "source_id", "work_id", "kind")
+
+
+class UnknownFilterValue(ValueError):
+    """A filter named something the dataset does not have. Lists what it has."""
+
 
 
 def fold(text: str) -> str:
@@ -85,10 +90,18 @@ def fts_query(query: str, match: str = "all", beginnings: bool = False) -> str |
 
 
 def snippet(text: str, terms: list[str], width: int = 240) -> str:
-    """A window of the original text around the first matching term."""
+    """A window of the original text around the first matching term.
+
+    A place where the term is a whole word is preferred to one where it only
+    begins a longer word, so the snippet shows what made the passage rank.
+    """
     folded, positions = fold_with_map(text)
-    hits = [folded.find(term) for term in terms]
-    hits = [h for h in hits if h >= 0]
+    hits: list[int] = []
+    for pattern in (r"\b{}\b", r"\b{}", r"{}"):
+        found = [re.search(pattern.format(re.escape(term)), folded) for term in terms]
+        hits = [m.start() for m in found if m]
+        if hits:
+            break
     if not hits:
         return text[:width] + ("…" if len(text) > width else "")
     centre = positions[min(hits)]
@@ -131,6 +144,9 @@ def _build_into(data_dir: Path, temporary: Path) -> int:
     )
     db.execute("CREATE TABLE topics (seq INTEGER, topic TEXT)")
     db.execute("CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT)")
+    # One row per work: what a person might type to name it, folded.
+    db.execute("CREATE TABLE works (source_id TEXT, work_id TEXT, tradition TEXT, names TEXT)")
+    names: dict[tuple, list[str]] = {}
     db.execute(
         "CREATE VIRTUAL TABLE passages_fts USING fts5("
         "text, heading, tokenize='unicode61', content='', contentless_delete=0)"
@@ -152,6 +168,12 @@ def _build_into(data_dir: Path, temporary: Path) -> int:
                 db.executemany(
                     "INSERT INTO topics VALUES (?, ?)", [(count, t) for t in record["topics"]]
                 )
+                known = names.setdefault(
+                    (record["source_id"], record["work_id"], record["tradition"]), [record["work_id"]]
+                )
+                for value in (record["work"], record["author"]):
+                    if value and value not in known:
+                        known.append(value)
                 heading = " ".join(
                     str(v) for v in (record["work"], record["author"], record["ref"]) if v
                 )
@@ -159,6 +181,10 @@ def _build_into(data_dir: Path, temporary: Path) -> int:
                     "INSERT INTO passages_fts (rowid, text, heading) VALUES (?, ?, ?)",
                     (count, fold(record["text"]), fold(heading)),
                 )
+    db.executemany(
+        "INSERT INTO works VALUES (?, ?, ?, ?)",
+        [(*key, fold(" | ".join(values))) for key, values in names.items()],
+    )
     for column in ("source_id", "work_id", "tradition", "language"):
         db.execute(f"CREATE INDEX idx_{column} ON passages ({column})")
     db.execute("CREATE INDEX idx_topic ON topics (topic)")
@@ -195,12 +221,49 @@ def row_to_record(row: sqlite3.Row) -> dict:
     return record
 
 
+def resolve_traditions(db: sqlite3.Connection, value: str) -> list[str]:
+    """Traditions a person means by `value`, ignoring case and diacritics.
+
+    "indian" names both "Indian (Sanskrit)" and "Indian Buddhist (Pali)";
+    "pali" names the second only. A word may be cut short ("rom" is Roman).
+    """
+    wanted = query_terms(value)
+    every = [row[0] for row in db.execute("SELECT DISTINCT tradition FROM works ORDER BY tradition")]
+    found = [
+        t
+        for t in every
+        if wanted and all(any(part.startswith(word) for part in query_terms(t)) for word in wanted)
+    ]
+    if not found:
+        raise UnknownFilterValue(f"No tradition matches '{value}'. The dataset has: {', '.join(every)}.")
+    return found
+
+
+def resolve_works(db: sqlite3.Connection, value: str) -> list[str]:
+    """work_ids a person means by `value`: a work_id, or words from a title or
+    an author's name, ignoring case and diacritics ("susruta", "Vitruvius")."""
+    rows = db.execute("SELECT work_id, names FROM works ORDER BY work_id").fetchall()
+    exact = [row[0] for row in rows if row[0] == value.strip()]
+    if exact:
+        return exact
+    wanted = query_terms(value)
+    found = [row[0] for row in rows if wanted and all(word in row[1] for word in wanted)]
+    if not found:
+        raise UnknownFilterValue(
+            f"No work matches '{value}'. Use list_works to see them. The work_ids are: "
+            + ", ".join(sorted({row[0] for row in rows}))
+            + "."
+        )
+    return sorted(set(found))
+
+
 def search(
     db: sqlite3.Connection,
     query: str,
     *,
     match: str = "all",
     topic: str | None = None,
+    work: str | None = None,
     limit: int = 10,
     offset: int = 0,
     **filters: str | None,
@@ -220,9 +283,19 @@ def search(
     for key, value in filters.items():
         if key not in FILTERS:
             raise ValueError(f"unknown filter {key}")
-        if value:
+        if not value:
+            continue
+        if key == "tradition":
+            names = resolve_traditions(db, value)
+            where.append(f"p.tradition IN ({', '.join('?' * len(names))})")
+            params.extend(names)
+        else:
             where.append(f"p.{key} = ?")
             params.append(value)
+    if work:
+        ids = resolve_works(db, work)
+        where.append(f"p.work_id IN ({', '.join('?' * len(ids))})")
+        params.extend(ids)
     if topic:
         where.append("p.seq IN (SELECT seq FROM topics WHERE topic = ?)")
         params.append(topic)

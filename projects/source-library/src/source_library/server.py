@@ -26,8 +26,18 @@ from mcp.types import ToolAnnotations
 
 from . import __version__
 from .catalog import VERDICTS, load_catalog
-from .index import fold, open_index, query_terms, row_to_record, search, snippet
-from .records import source_page
+from .index import (
+    UnknownFilterValue,
+    fold,
+    open_index,
+    query_terms,
+    resolve_traditions,
+    resolve_works,
+    row_to_record,
+    search,
+    snippet,
+)
+from .records import cite_as, source_page
 
 PROJECT = Path(__file__).resolve().parents[2]
 
@@ -72,6 +82,7 @@ def _summary(record: dict, terms: list[str]) -> dict:
     out = {key: record[key] for key in keys}
     out["matched"] = "whole word" if record.get("whole_word") else "word beginning"
     out["snippet"] = snippet(record["text"], terms)
+    out["cite_as"] = cite_as(record)
     out.update({key: record[key] for key in PROVENANCE})
     return out
 
@@ -130,9 +141,15 @@ def create_server(data_dir: Path | None = None, catalog_path: Path | None = None
             "finds the compound 'kṛṣikarma' and 'water' finds 'waters'; passages with the whole word "
             "come first and each hit says which it is (matched). By default every word must occur; "
             "set match='any' for either, or wrap the query in double quotes for an exact phrase of "
-            "whole words. Optional filters: tradition, language (ISO 639-3: "
-            "grc, lat, eng, san, pli), topic, source_id, work_id (see list_works). Each hit has a "
-            "snippet and full provenance: source URL, retrieval time, licence, attribution." + DATA_IS_DATA
+            "whole words. Optional filters, all ignoring case and diacritics where they take names: "
+            "tradition (the civilisation or tradition: 'greek', 'roman', 'indian', 'sanskrit', "
+            "'pali'), work (a title, an author or a work_id: 'susruta', 'Vitruvius', "
+            "'euclid-elements'), language (ISO 639-3: grc, lat, eng, san, pli), topic, source_id, "
+            "work_id (exact; see list_works). A filter that matches nothing in the dataset is an "
+            "error that lists what the dataset has. Each hit has a snippet, a ready citation "
+            "(cite_as) and full provenance: source URL, retrieval time, licence, attribution. Page "
+            "through long result lists with limit and offset; next_offset is null on the last page."
+            + DATA_IS_DATA
         ),
     )
     def search_passages(
@@ -142,32 +159,47 @@ def create_server(data_dir: Path | None = None, catalog_path: Path | None = None
         topic: str | None = None,
         source_id: str | None = None,
         work_id: str | None = None,
+        work: str | None = None,
         match: Literal["all", "any"] = "all",
         limit: int = 10,
         offset: int = 0,
     ) -> dict[str, Any]:
         limit = max(1, min(int(limit), 50))
         offset = max(0, int(offset))
-        with lock:
-            total, hits = search(
-                db,
-                query_text,
-                match=match,
-                topic=topic,
-                limit=limit,
-                offset=offset,
-                tradition=tradition,
-                language=language,
-                source_id=source_id,
-                work_id=work_id,
-            )
+        try:
+            with lock:
+                applied = {
+                    "tradition": resolve_traditions(db, tradition) if tradition else None,
+                    "work": resolve_works(db, work) if work else None,
+                    "language": language,
+                    "topic": topic,
+                    "source_id": source_id,
+                    "work_id": work_id,
+                }
+                total, hits = search(
+                    db,
+                    query_text,
+                    match=match,
+                    topic=topic,
+                    work=work,
+                    limit=limit,
+                    offset=offset,
+                    tradition=tradition,
+                    language=language,
+                    source_id=source_id,
+                    work_id=work_id,
+                )
+        except UnknownFilterValue as error:
+            raise ToolError(str(error)) from None
         terms = query_terms(query_text)
         return {
             "notice": NOTICE,
             "query": query_text,
+            "filters": {key: value for key, value in applied.items() if value},
             "total_matches": total,
             "returned": len(hits),
             "offset": offset,
+            "next_offset": offset + len(hits) if offset + len(hits) < total else None,
             "results": [_summary(record, terms) for record, _rank in hits],
         }
 
@@ -205,10 +237,7 @@ def create_server(data_dir: Path | None = None, catalog_path: Path | None = None
             "notice": NOTICE,
             "passage": record,
             "text_truncated": truncated,
-            "cite_as": (
-                f"{record['citation']}. {record['attribution']}. {record['source_url']} "
-                f"(retrieved {record['retrieved_at']}; {record['license']})."
-            ),
+            "cite_as": cite_as(record),
             "parallels": [dict(p) for p in parallels],
             "previous_id": by_seq.get(row["seq"] - 1),
             "next_id": by_seq.get(row["seq"] + 1),
@@ -273,7 +302,8 @@ def create_server(data_dir: Path | None = None, catalog_path: Path | None = None
         annotations=READ_ONLY,
         description=(
             "List the works in the dataset with author, date, languages, topics, passage counts, "
-            "licence and source. Filter by source_id, tradition or topic. Use the work_id with "
+            "licence and source. Filter by source_id, tradition (ignoring case and diacritics: "
+            "'indian' lists both the Sanskrit and the Pali works) or topic. Use the work_id with "
             "search_passages. date is when the work was composed and is null unless the source "
             "file itself states it; a null date means 'not stated by the source', not 'unknown to "
             "scholarship'." + DATA_IS_DATA
@@ -283,10 +313,17 @@ def create_server(data_dir: Path | None = None, catalog_path: Path | None = None
         source_id: str | None = None, tradition: str | None = None, topic: str | None = None
     ) -> dict[str, Any]:
         where, params = [], []
-        for column, value in (("source_id", source_id), ("tradition", tradition)):
-            if value:
-                where.append(f"{column} = ?")
-                params.append(value)
+        if source_id:
+            where.append("source_id = ?")
+            params.append(source_id)
+        if tradition:
+            try:
+                with lock:
+                    names = resolve_traditions(db, tradition)
+            except UnknownFilterValue as error:
+                raise ToolError(str(error)) from None
+            where.append(f"tradition IN ({', '.join('?' * len(names))})")
+            params.extend(names)
         if topic:
             where.append("seq IN (SELECT seq FROM topics WHERE topic = ?)")
             params.append(topic)

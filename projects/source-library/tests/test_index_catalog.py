@@ -4,7 +4,18 @@ import unittest
 from pathlib import Path
 
 from source_library.catalog import parse_catalog
-from source_library.index import build, fold, fts_query, open_index, search, snippet
+from source_library.index import (
+    UnknownFilterValue,
+    build,
+    fold,
+    fts_query,
+    open_index,
+    resolve_traditions,
+    resolve_works,
+    search,
+    snippet,
+)
+from source_library.records import cite_as
 
 from . import FIXTURES
 from .test_collect import run, web
@@ -78,6 +89,12 @@ class IndexTests(unittest.TestCase):
             self.assertEqual(total, 3)
             self.assertEqual([(r["id"], r["whole_word"]) for r, _ in hits][0], ("t:1", True))
             self.assertEqual({(r["id"], r["whole_word"]) for r, _ in hits[1:]}, {("t:0", False), ("t:2", False)})
+            # The snippet shows the whole word when there is one, not the first look-alike.
+            long = "aquatiles pisces " + "x " * 200 + "sine aqua nihil"
+            self.assertIn("sine aqua nihil", snippet(long, ["aqua"]))
+            self.assertNotIn("aquatiles", snippet(long, ["aqua"]))
+            self.assertTrue(snippet("aquatiles pisces", ["aqua"]).startswith("aquatiles"))
+            self.assertTrue(snippet("in aquaeductu", ["quaed"]).startswith("in aquaeductu"))
             # Paging keeps that order: the whole-word hit is page one.
             self.assertEqual(search(db, "aqua", limit=1)[1][0][0]["id"], "t:1")
             self.assertNotIn("t:1", [r["id"] for r, _ in search(db, "aqua", limit=2, offset=1)[1]])
@@ -98,6 +115,44 @@ class IndexTests(unittest.TestCase):
         self.assertEqual(self.ids("liber", topic="agriculture"), [])
         with self.assertRaises(ValueError):
             search(self.db, "liber", colour="red")
+
+    def test_tradition_filter_ignores_case_and_diacritics(self):
+        self.assertEqual(resolve_traditions(self.db, "indian"), ["Indian (Sanskrit)"])
+        self.assertEqual(resolve_traditions(self.db, "SANSKRIT"), ["Indian (Sanskrit)"])
+        self.assertEqual(resolve_traditions(self.db, "Indian (Sanskrit)"), ["Indian (Sanskrit)"])
+        self.assertEqual(resolve_traditions(self.db, "rom"), ["Roman"])
+        self.assertEqual(self.ids("liber", tradition="roman"), ["fix-tei:de-exemplo:lat:2.1.1"])
+        self.assertEqual(self.ids("liber", tradition="sanskrit"), [])
+        with self.assertRaisesRegex(UnknownFilterValue, "The dataset has: Indian \\(Sanskrit\\), Roman"):
+            search(self.db, "liber", tradition="martian")
+
+    def test_work_filter_takes_a_title_an_author_or_an_id(self):
+        self.assertEqual(resolve_works(self.db, "krsi"), ["krsi"])
+        self.assertEqual(resolve_works(self.db, "Kṛṣiparāśara"), ["krsi"])
+        self.assertEqual(resolve_works(self.db, "krsiparasara"), ["krsi"])
+        self.assertEqual(resolve_works(self.db, "FIXTURIUS"), ["de-exemplo"])
+        self.assertEqual(resolve_works(self.db, "de exemplo"), ["de-exemplo"])
+        # "et" occurs in both works; the work filter keeps one of them.
+        self.assertEqual(self.ids("vipra* calx", match="any", work="Fixturius"), ["fix-tei:de-exemplo:lat:1.2.1"])
+        self.assertEqual(self.ids("vipra* calx", match="any", work="kṛṣi"), ["fix-dcs:krsi:san:krsipar-1-2"])
+        with self.assertRaisesRegex(UnknownFilterValue, "The work_ids are: de-exemplo, krsi"):
+            search(self.db, "calx", work="Almagest")
+
+    def test_citation_string_is_fixed(self):
+        record = search(self.db, "plumbeis")[1][0][0]
+        self.assertEqual(
+            cite_as(record),
+            "Fixturius, De Exemplo, 1.pr.2. Edition: A. Editor, Teubner, Leipzig, 1912. Fixture Library. "
+            "https://example.org/tei/raw/licensed.xml (retrieved 2026-01-01T00:00:00Z; CC BY-SA 4.0). "
+            "Passage id fix-tei:de-exemplo:lat:1.pr.2.",
+        )
+        record = search(self.db, "caturvedantago")[1][0][0]
+        self.assertEqual(
+            cite_as(record),
+            "KṛṣiPar, 1, 2 (DCS). Fixture Corpus. "
+            "https://example.org/dcs/K%E1%B9%9B%E1%B9%A3i%20par%2C%201.conllu "
+            "(retrieved 2026-01-01T00:00:00Z; CC BY 4.0). Passage id fix-dcs:krsi:san:krsipar-1-2.",
+        )
 
     def test_two_builds_at_once_do_not_break_each_other(self):
         # Found with the real client: four servers started together on a fresh
@@ -160,6 +215,51 @@ class IndexTests(unittest.TestCase):
         finally:
             path.write_text(original, "utf-8")
             build(self.data, self.data / "index.sqlite")
+
+
+class CommittedDataSearchTests(unittest.TestCase):
+    """What a researcher types first, against the passages committed in data/."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.tmp.cleanup)
+        project = Path(__file__).resolve().parents[1]
+        # The index goes to a temporary folder, so the test writes nothing in the repository.
+        cls.db = open_index(project / "data", Path(cls.tmp.name) / "index.sqlite")
+        cls.addClassCleanup(cls.db.close)
+
+    def test_krsi_finds_krsi(self):
+        total, hits = search(self.db, "krsi")
+        self.assertGreater(total, 100)
+        for record, _ in hits:
+            self.assertIn("krsi", fold(record["text"] + " " + record["work"]))
+        self.assertIn("kṛṣi", " ".join(record["text"] for record, _ in hits))
+
+    def test_susruta_finds_susruta(self):
+        total, hits = search(self.db, "susruta", limit=5)
+        self.assertGreater(total, 2000)  # the four passages that name him, then his whole Sūtrasthāna
+        first, _ = hits[0]
+        self.assertTrue(first["whole_word"])
+        self.assertIn("suśruta", first["text"])
+        self.assertEqual({record["work"] for record, _ in hits}, {"Suśrutasaṃhitā, Sūtrasthāna"})
+
+    def test_filter_by_civilisation_and_by_work(self):
+        total_all, _ = search(self.db, "aqua")
+        total_roman, hits = search(self.db, "aqua", tradition="roman")
+        self.assertEqual({record["tradition"] for record, _ in hits}, {"Roman"})
+        self.assertEqual(total_all, total_roman)  # only the Latin text has the Latin word
+        self.assertEqual(search(self.db, "aqua", tradition="greek")[0], 0)
+        self.assertEqual(
+            resolve_traditions(self.db, "indian"), ["Indian (Sanskrit)", "Indian Buddhist (Pali)"]
+        )
+        self.assertEqual(resolve_works(self.db, "susruta"), ["susrutasamhita-sutrasthana"])
+        self.assertEqual(resolve_works(self.db, "Vitruvius"), ["vitruvius-de-architectura"])
+        self.assertEqual(len(resolve_works(self.db, "hippocrates")), 11)
+        total, hits = search(self.db, "vrana", work="Suśruta")
+        self.assertGreater(total, 0)
+        self.assertEqual({record["work_id"] for record, _ in hits}, {"susrutasamhita-sutrasthana"})
+        self.assertEqual(search(self.db, "vrana", work="Vitruvius")[0], 0)
 
 
 class CatalogTests(unittest.TestCase):

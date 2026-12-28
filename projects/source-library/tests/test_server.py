@@ -110,6 +110,57 @@ class ServerTests(unittest.IsolatedAsyncioTestCase):
         out = await self.call("search_passages", {"query_text": "plumbeis"})
         self.assertEqual(out["results"][0]["matched"], "whole word")
 
+    @with_client
+    async def test_every_hit_has_the_same_citation_as_the_passage_itself(self):
+        out = await self.call("search_passages", {"query_text": "liber calx pulvis krsi", "match": "any"})
+        self.assertEqual(out["notice"], NOTICE)
+        self.assertEqual(out["returned"], 5)
+        for hit in out["results"]:
+            full = await self.call("get_passage", {"id": hit["id"]})
+            self.assertEqual(hit["cite_as"], full["cite_as"])
+            for part in (hit["citation"], hit["source_url"], hit["retrieved_at"], hit["license"], hit["attribution"], hit["id"]):
+                self.assertIn(part, hit["cite_as"])
+        by_id = {hit["id"]: hit["cite_as"] for hit in out["results"]}
+        self.assertEqual(
+            by_id["fix-tei:de-exemplo:lat:1.2.1"],
+            "Fixturius, De Exemplo, 1.2.1. Edition: A. Editor, Teubner, Leipzig, 1912. Fixture Library. "
+            "https://example.org/tei/raw/licensed.xml (retrieved 2026-01-01T00:00:00Z; CC BY-SA 4.0). "
+            "Passage id fix-tei:de-exemplo:lat:1.2.1.",
+        )
+
+    @with_client
+    async def test_paging_walks_every_hit_once(self):
+        query = {"query_text": "liber calx pulvis krsi", "match": "any", "limit": 2}
+        seen, offset, pages = [], 0, 0
+        while offset is not None:
+            out = await self.call("search_passages", {**query, "offset": offset})
+            self.assertEqual(out["total_matches"], 5)
+            seen += [hit["id"] for hit in out["results"]]
+            offset, pages = out["next_offset"], pages + 1
+        self.assertEqual(pages, 3)
+        self.assertEqual(len(seen), 5)
+        self.assertEqual(len(set(seen)), 5)
+        out = await self.call("search_passages", {**query, "offset": 40})
+        self.assertEqual((out["returned"], out["next_offset"]), (0, None))
+
+    @with_client
+    async def test_filters_by_tradition_and_work_and_says_what_they_matched(self):
+        out = await self.call("search_passages", {"query_text": "liber", "tradition": "ROMAN", "work": "fixturius"})
+        self.assertEqual(out["filters"], {"tradition": ["Roman"], "work": ["de-exemplo"]})
+        self.assertEqual([hit["id"] for hit in out["results"]], ["fix-tei:de-exemplo:lat:2.1.1"])
+        out = await self.call("search_passages", {"query_text": "liber", "work": "Kṛṣiparāśara"})
+        self.assertEqual((out["filters"], out["total_matches"]), ({"work": ["krsi"]}, 0))
+        result = await self.client.call_tool("search_passages", {"query_text": "liber", "tradition": "martian"})
+        self.assertTrue(result.is_error)
+        self.assertIn("The dataset has: Indian (Sanskrit), Roman", result.content[0].text)
+        result = await self.client.call_tool("search_passages", {"query_text": "liber", "work": "Almagest"})
+        self.assertTrue(result.is_error)
+        self.assertIn("de-exemplo, krsi", result.content[0].text)
+        out = await self.call("list_works", {"tradition": "sanskrit"})
+        self.assertEqual([w["work_id"] for w in out["works"]], ["krsi"])
+        result = await self.client.call_tool("list_works", {"tradition": "martian"})
+        self.assertTrue(result.is_error)
+
     async def test_an_empty_data_folder_is_an_error_not_an_empty_library(self):
         # Found with the real client: after `pip install .` (not editable) the
         # server started on an empty folder inside the virtual environment and
