@@ -1,6 +1,6 @@
 {
  "version": 1,
- "user_agent": "samsara-labs-source-library/0.1 (open research text collector; obeys robots.txt; rate-limited)",
+ "user_agent": "source-library-fetcher/0.1 (open research text collector; obeys robots.txt; rate-limited)",
  "sources": [
   {
    "id": "perseus-greek",

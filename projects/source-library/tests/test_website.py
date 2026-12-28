@@ -24,7 +24,7 @@ from source_library.fetch import Fetcher, urllib_transport
 from . import LOOPBACK, loopback_only
 
 SITE = "https://library.test"
-AGENT = "samsara-labs-source-library-test/0 (local end-to-end test; obeys robots.txt)"
+AGENT = "source-library-fetcher-test/0 (local end-to-end test; obeys robots.txt)"
 CONTAINER = {"tag": "div", "attr": "id", "value": "text"}
 
 

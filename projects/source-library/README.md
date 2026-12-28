@@ -48,7 +48,7 @@ PYTHONPATH=src python3 -m source_library.collect --offline    # from the cache, 
 
 How it behaves:
 
-- **Polite.** GET only. One request per second per host. `robots.txt` is read once per host and obeyed; if it cannot be read, the host is left alone. A redirect is followed only to an https address that `robots.txt` allows, and the hop waits its turn like any other request. The User-Agent is `samsara-labs-source-library/0.1 (open research text collector; obeys robots.txt; rate-limited)`.
+- **Polite.** GET only. One request per second per host. `robots.txt` is read once per host and obeyed; if it cannot be read, the host is left alone. A redirect is followed only to an https address that `robots.txt` allows, and the hop waits its turn like any other request. The User-Agent is `source-library-fetcher/0.1 (open research text collector; obeys robots.txt; rate-limited)`.
 - **Resumable.** Fetched files are cached in `.cache/` (not committed). A stopped run continues where it left off.
 - **Deterministic.** A second run gives an empty `git diff`. `retrieved_at` changes only when the fetched bytes change.
 - **Licence gate.** A file is written only if its own header, or its source, names a licence that allows redistribution: Public Domain, CC0, CC BY or CC BY-SA. Non-commercial, no-derivatives and silent files are skipped and listed in `SOURCES.md`.

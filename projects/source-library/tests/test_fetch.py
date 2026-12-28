@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -67,6 +68,11 @@ class FetchTests(unittest.TestCase):
             self.assertEqual(headers["User-Agent"], USER_AGENT)
         self.assertIn("source-library", USER_AGENT)
         self.assertNotIn("@", USER_AGENT)
+        # What goes to other people's servers says what the program is, not whose it is,
+        # and the manifest overrides the default, so both are held to it.
+        manifest = json.loads((Path(__file__).parents[1] / "manifest.json").read_text("utf-8"))
+        for agent in (USER_AGENT, manifest["user_agent"]):
+            self.assertNotIn("samsara", agent.lower())
         self.assertNotIn("Mozilla", USER_AGENT)
 
     def test_rate_limit_between_requests_to_one_host(self):

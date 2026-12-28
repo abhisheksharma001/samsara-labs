@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Callable
 
 USER_AGENT = (
-    "samsara-labs-source-library/0.1 "
+    "source-library-fetcher/0.1 "
     "(open research text collector; obeys robots.txt; rate-limited)"
 )
 
