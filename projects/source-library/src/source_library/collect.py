@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 from .adapters import ADAPTERS, Skip
-from .fetch import USER_AGENT, FetchError, Fetcher
+from .fetch import DEFAULT_MAX_BYTES, USER_AGENT, FetchError, Fetcher
 from .records import (
     PERMITTED_LICENSES,
     Record,
@@ -43,6 +43,12 @@ def load_manifest(path: Path) -> dict:
             raise ValueError(f"{source['id']}: enabled but lists no works")
         if not source.get("enabled") and not source.get("not_run_reason"):
             raise ValueError(f"{source['id']}: disabled sources must say why")
+        limit = source.get("max_bytes", DEFAULT_MAX_BYTES)
+        if not isinstance(limit, int) or isinstance(limit, bool) or limit <= 0:
+            raise ValueError(f"{source['id']}: max_bytes must be a positive whole number")
+        for name, url in (source.get("companions") or {}).items():
+            if not isinstance(url, str) or not url.startswith("https://"):
+                raise ValueError(f"{source['id']}: companion '{name}' needs an https URL")
         for work in source.get("works", []):
             if "date" in work:
                 raise ValueError(
@@ -90,6 +96,25 @@ def collect(
     previous = json.loads(report_path.read_text("utf-8")) if report_path.exists() else {}
     previous_sources = {s["id"]: s for s in previous.get("sources", [])}
     sources_report = []
+    ceiling = fetcher.max_bytes
+
+    def fetch(url: str) -> tuple[bytes, str]:
+        """Fetch through the cache and keep the log. Returns the bytes and the
+        time the bytes with this hash were first fetched."""
+        fetched = fetcher.get(url, refresh=refresh)
+        logged = fetch_log.get(url)
+        retrieved_at = (
+            logged["retrieved_at"]
+            if logged and logged["sha256"] == fetched.sha256
+            else fetched.retrieved_at
+        )
+        fetch_log[url] = {
+            "url": url,
+            "sha256": fetched.sha256,
+            "bytes": len(fetched.body),
+            "retrieved_at": retrieved_at,
+        }
+        return fetched.body, retrieved_at
 
     for source in manifest["sources"]:
         entry = {
@@ -113,6 +138,8 @@ def collect(
         written: set[Path] = set()
         if source.get("min_interval") is not None:
             fetcher.min_interval = source["min_interval"]
+        # A source may raise the size cap for its own files; nobody else gets it.
+        fetcher.max_bytes = min(ceiling, source.get("max_bytes", DEFAULT_MAX_BYTES))
 
         for work in source["works"]:
             by_language: dict[str, list[Record]] = {}
@@ -124,26 +151,27 @@ def collect(
                 if file.get("enabled") is False:
                     file_entry.update(status="not run", reason=file["not_run_reason"])
                     continue
+                # `companions` are files the adapter needs beside the text itself,
+                # e.g. a list of titles. They are fetched and logged like any other.
+                wanted_urls = [url, *(source.get("companions") or {}).values()]
+                bodies = []
                 try:
-                    fetched = fetcher.get(url, refresh=refresh)
+                    for wanted_url in wanted_urls:
+                        bodies.append(fetch(wanted_url))
                 except FetchError as error:
-                    file_entry.update(status="failed", reason=error.reason)
-                    log(f"  FAILED  {url}: {error.reason}")
+                    failed_url = wanted_urls[len(bodies)]
+                    reason = error.reason if failed_url == url else f"companion file {failed_url}: {error.reason}"
+                    file_entry.update(status="failed", reason=reason)
+                    log(f"  FAILED  {failed_url}: {error.reason}")
                     continue
-                logged = fetch_log.get(url)
-                retrieved_at = (
-                    logged["retrieved_at"]
-                    if logged and logged["sha256"] == fetched.sha256
-                    else fetched.retrieved_at
-                )
-                fetch_log[url] = {
-                    "url": url,
-                    "sha256": fetched.sha256,
-                    "bytes": len(fetched.body),
-                    "retrieved_at": retrieved_at,
-                }
+                body, retrieved_at = bodies[0]
+                extra = {}
+                if source.get("companions"):
+                    extra["companions"] = {
+                        name: fetched[0] for name, fetched in zip(source["companions"], bodies[1:])
+                    }
                 try:
-                    parsed = adapter.parse(fetched.body, source, work, file)
+                    parsed = adapter.parse(body, source, work, file, **extra)
                     license_name = parsed.license or source.get("license")
                     if license_name not in PERMITTED_LICENSES:
                         raise Skip(f"licence '{license_name}' does not permit redistribution here")
@@ -217,6 +245,7 @@ def collect(
             entry["status"] = "nothing collected"
         sources_report.append(entry)
 
+    fetcher.max_bytes = ceiling
     _write_lines(
         log_path,
         [json.dumps(fetch_log[url], ensure_ascii=False, sort_keys=True) for url in sorted(fetch_log)],
@@ -251,6 +280,11 @@ def main(argv: list[str] | None = None) -> int:
     fetcher = Fetcher(
         args.cache,
         min_interval=args.interval,
+        # Large enough for the source that asks for most; `collect` lowers it per source.
+        max_bytes=max(
+            [DEFAULT_MAX_BYTES]
+            + [s["max_bytes"] for s in manifest["sources"] if s.get("enabled") and "max_bytes" in s]
+        ),
         user_agent=manifest.get("user_agent") or USER_AGENT,
         transport=offline_transport if args.offline else None,
         respect_robots=not args.offline,

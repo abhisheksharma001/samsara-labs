@@ -109,6 +109,88 @@ class HtmlTests(unittest.TestCase):
             parse("html_page", "page.html", file=file)
 
 
+class AesTests(unittest.TestCase):
+    """`aes_sample.json` and `aes_names.tsv` are invented, in the shape of the
+    AES subcorpus file and of the AED-TEI concordance. Nothing in them is AES text."""
+
+    SOURCE = {"passage_starts": ["k.t", "ky", "pẖr,t"], "max_sentences": 12}
+    WORK = {"select": {"corpus": "fixmed", "object": "Papyrus Fix"}}
+
+    def parse(self, layer="translation", work=None, source=None, companions="default"):
+        body = (FIXTURES / "aes_sample.json").read_bytes()
+        if companions == "default":
+            companions = {"names": (FIXTURES / "aes_names.tsv").read_bytes()}
+        return ADAPTERS["aes"].parse(
+            body, source or self.SOURCE, work or self.WORK, {"layer": layer}, companions=companions
+        )
+
+    def test_passages_follow_the_named_texts_and_the_start_words(self):
+        parsed = self.parse()
+        self.assertEqual(parsed.work, "Papyrus Fix")
+        # Text A (2,1) comes before text B (10,1) although the file has B first,
+        # and each "k.t" (another remedy) starts a passage.
+        self.assertEqual(
+            [p.ref for p in parsed.passages],
+            [
+                "2,1-2,2 = Fix 1-2: Heilmittel gegen Husten, lines 2,1-2,2",
+                "2,1-2,2 = Fix 1-2: Heilmittel gegen Husten, lines 2,2",
+                "2,1-2,2 = Fix 1-2: Heilmittel gegen Husten, lines 2,2 (2)",
+                '10,1-10,2 = Fix 3: "Heilmittel für das Auge", lines 10,1-10,2',
+            ],
+        )
+        self.assertEqual(parsed.passages[0].text, "Anfang der Heilmittel gegen Husten:\nHonig: 1, Milch: 1.")
+        self.assertEqual(parsed.passages[1].text, "Ein anderes (Heilmittel):\nDatteln: 1.")
+        self.assertEqual(
+            parsed.passages[1].citation,
+            "Papyrus Fix, 2,1-2,2 = Fix 1-2: Heilmittel gegen Husten, lines 2,2 (AES sentence S3 to S4)",
+        )
+
+    def test_both_layers_give_the_same_references(self):
+        german, egyptian = self.parse("translation"), self.parse("transliteration")
+        self.assertEqual([p.ref for p in german.passages], [p.ref for p in egyptian.passages])
+        self.assertEqual(egyptian.passages[0].text, "ḥꜣ,t-ꜥ-m pẖr,t\nbj,t jrṯ,t")
+        # A sentence without a translation is kept in the transliteration only.
+        self.assertEqual(egyptian.passages[2].text, "k.t\n[...]")
+        self.assertEqual(german.passages[2].text, "Ein anderes (Heilmittel):")
+
+    def test_editor_and_date_come_from_the_file(self):
+        parsed = self.parse()
+        self.assertEqual(
+            parsed.edition,
+            "Edited and translated by A. Editor, B. Herausgeber (the `owner` field of the file)",
+        )
+        self.assertEqual(parsed.date, "NK")
+        # An object whose sentences do not agree on one stated period gets no date.
+        mixed = self.parse(work={"select": {"corpus": "fixmed", "object": "oFix 7"}})
+        self.assertIsNone(mixed.date)
+        # Its only text is named like the object, so the reference is the lines alone.
+        self.assertEqual([p.ref for p in mixed.passages], ["lines 1", "lines 2"])
+
+    def test_sentence_cap_splits_long_runs(self):
+        parsed = self.parse(source={"passage_starts": [], "max_sentences": 2})
+        self.assertEqual([p.text.count("\n") + 1 for p in parsed.passages], [2, 2, 1, 2])
+
+    def test_what_cannot_be_read_is_skipped_with_a_reason(self):
+        cases = [
+            (dict(layer="hieroglyphs"), "layer"),
+            (dict(work={"select": {"corpus": "fixmed"}}), "select.object"),
+            (dict(companions=None), "concordance"),
+            (dict(work={"select": {"corpus": "fixmed", "object": "Papyrus Nowhere"}}), "no text of"),
+            # named in the concordance, but under another subcorpus and absent from the file
+            (dict(work={"select": {"corpus": "otherfix", "object": "Papyrus Fix"}}), "no sentence of"),
+        ]
+        for kwargs, expected in cases:
+            with self.assertRaises(Skip, msg=expected) as caught:
+                self.parse(**kwargs)
+            self.assertIn(expected, str(caught.exception))
+        for body in (b"<html>", b"[1, 2]", b'{"a": 1}'):
+            with self.assertRaises(Skip):
+                ADAPTERS["aes"].parse(
+                    body, self.SOURCE, self.WORK, {"layer": "translation"},
+                    companions={"names": (FIXTURES / "aes_names.tsv").read_bytes()},
+                )
+
+
 class RecordHelperTests(unittest.TestCase):
     def test_license_urls(self):
         self.assertEqual(license_from_url("https://creativecommons.org/publicdomain/zero/1.0/"), "CC0 1.0")

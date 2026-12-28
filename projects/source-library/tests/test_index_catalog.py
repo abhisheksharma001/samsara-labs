@@ -255,11 +255,41 @@ class CommittedDataSearchTests(unittest.TestCase):
         )
         self.assertEqual(resolve_works(self.db, "susruta"), ["susrutasamhita-sutrasthana"])
         self.assertEqual(resolve_works(self.db, "Vitruvius"), ["vitruvius-de-architectura"])
-        self.assertEqual(len(resolve_works(self.db, "hippocrates")), 11)
+        self.assertEqual(len(resolve_works(self.db, "hippocrates")), 20)
         total, hits = search(self.db, "vrana", work="Suśruta")
         self.assertGreater(total, 0)
         self.assertEqual({record["work_id"] for record, _ in hits}, {"susrutasamhita-sutrasthana"})
         self.assertEqual(search(self.db, "vrana", work="Vitruvius")[0], 0)
+
+
+    def test_egyptian_recipes_are_found_by_their_german_translation(self):
+        self.assertEqual(resolve_traditions(self.db, "egyptian"), ["Egyptian"])
+        total, hits = search(self.db, "Honig", tradition="egyptian", limit=5)
+        self.assertGreater(total, 300)
+        self.assertEqual({record["language"] for record, _ in hits}, {"deu"})
+        for record, _ in hits:
+            self.assertEqual(record["license"], "CC BY-SA 4.0")
+            self.assertIn(record["date"], {"MK & SIP", "NK", "TIP - Roman times"})  # the file's own field
+            self.assertIn("Edited and translated by", record["edition"])
+        # The name of the section is part of the reference, so a remedy that only
+        # says "another one" is still found by what its section treats.
+        total, hits = search(self.db, "Husten Honig", work="Papyrus Ebers")
+        self.assertGreater(total, 5)
+        by_title_only = [
+            record for record, _ in hits if "Husten" in record["ref"] and "Husten" not in record["text"]
+        ]
+        self.assertGreater(len(by_title_only), 3)
+        # Every German passage has its transliteration under the same reference.
+        german = self.db.execute(
+            "SELECT work_id, ref FROM passages WHERE source_id = 'aes' AND language = 'deu'"
+        ).fetchall()
+        egyptian = set(
+            self.db.execute(
+                "SELECT work_id, ref FROM passages WHERE source_id = 'aes' AND language = 'egy'"
+            ).fetchall()
+        )
+        self.assertGreater(len(german), 1400)
+        self.assertTrue(set(german) <= egyptian)
 
 
 class CatalogTests(unittest.TestCase):

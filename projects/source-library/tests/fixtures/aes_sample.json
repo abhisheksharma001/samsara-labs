@@ -1,0 +1,192 @@
+{
+ "S10": {
+  "text": "TEXTB",
+  "owner": "B. Herausgeber",
+  "corpus": "fixmed",
+  "date": "NK",
+  "findspot": "unknown",
+  "sentence_translation": "Ein Heilmittel für das Auge:",
+  "token": [
+   {
+    "written_form": "pẖr,t",
+    "mdc": "pẖr,t",
+    "lineCount": "[10,1]"
+   },
+   {
+    "written_form": "n,t",
+    "mdc": "n,t",
+    "lineCount": "[10,1]"
+   },
+   {
+    "written_form": "jr,t",
+    "mdc": "jr,t",
+    "lineCount": "[10,1]"
+   }
+  ]
+ },
+ "S11": {
+  "text": "TEXTB",
+  "owner": "B. Herausgeber",
+  "corpus": "fixmed",
+  "date": "NK",
+  "findspot": "unknown",
+  "sentence_translation": "Bleiglanz: 1, Honig: 1.",
+  "token": [
+   {
+    "written_form": "msdm,t",
+    "mdc": "msdm,t",
+    "lineCount": "[10,1]"
+   },
+   {
+    "written_form": "bj,t",
+    "mdc": "bj,t",
+    "lineCount": "[10,2]"
+   }
+  ]
+ },
+ "S1": {
+  "text": "TEXTA",
+  "owner": "A. Editor",
+  "corpus": "fixmed",
+  "date": "NK",
+  "findspot": "unknown",
+  "sentence_translation": "Anfang der Heilmittel gegen Husten:",
+  "token": [
+   {
+    "written_form": "ḥꜣ,t-ꜥ-m",
+    "mdc": "ḥꜣ,t-ꜥ-m",
+    "lineCount": "[2,1]"
+   },
+   {
+    "written_form": "pẖr,t",
+    "mdc": "pẖr,t",
+    "lineCount": "[2,1]"
+   }
+  ]
+ },
+ "S2": {
+  "text": "TEXTA",
+  "owner": "A. Editor",
+  "corpus": "fixmed",
+  "date": "NK",
+  "findspot": "unknown",
+  "sentence_translation": "Honig: 1, Milch: 1.",
+  "token": [
+   {
+    "written_form": "bj,t",
+    "mdc": "bj,t",
+    "lineCount": "[2,1]"
+   },
+   {
+    "written_form": "jrṯ,t",
+    "mdc": "jrṯ,t",
+    "lineCount": "[2,2]"
+   }
+  ]
+ },
+ "S3": {
+  "text": "TEXTA",
+  "owner": "A. Editor",
+  "corpus": "fixmed",
+  "date": "NK",
+  "findspot": "unknown",
+  "sentence_translation": "Ein anderes (Heilmittel):",
+  "token": [
+   {
+    "written_form": "k.t",
+    "mdc": "k.t",
+    "lineCount": "[2,2]"
+   }
+  ]
+ },
+ "S4": {
+  "text": "TEXTA",
+  "owner": "A. Editor",
+  "corpus": "fixmed",
+  "date": "NK",
+  "findspot": "unknown",
+  "sentence_translation": "Datteln: 1.",
+  "token": [
+   {
+    "written_form": "bnr",
+    "mdc": "bnr",
+    "lineCount": "[2,2]"
+   }
+  ]
+ },
+ "S5": {
+  "text": "TEXTA",
+  "owner": "A. Editor",
+  "corpus": "fixmed",
+  "date": "NK",
+  "findspot": "unknown",
+  "sentence_translation": "Ein anderes (Heilmittel):",
+  "token": [
+   {
+    "written_form": "k.t",
+    "mdc": "k.t",
+    "lineCount": "[2,2]"
+   }
+  ]
+ },
+ "S6": {
+  "text": "TEXTA",
+  "owner": "A. Editor",
+  "corpus": "fixmed",
+  "date": "NK",
+  "findspot": "unknown",
+  "sentence_translation": "",
+  "token": [
+   {
+    "written_form": "[...]",
+    "mdc": "[...]",
+    "lineCount": "[2,2]"
+   }
+  ]
+ },
+ "S20": {
+  "text": "TEXTC",
+  "owner": "A. Editor",
+  "corpus": "fixmed",
+  "date": "MK & SIP",
+  "findspot": "unknown",
+  "sentence_translation": "Ein Spruch.",
+  "token": [
+   {
+    "written_form": "rʾ",
+    "mdc": "rʾ",
+    "lineCount": "[1]"
+   }
+  ]
+ },
+ "S21": {
+  "text": "TEXTC",
+  "owner": "A. Editor",
+  "corpus": "fixmed",
+  "date": "unknown",
+  "findspot": "unknown",
+  "sentence_translation": "Noch ein Spruch.",
+  "token": [
+   {
+    "written_form": "ky",
+    "mdc": "ky",
+    "lineCount": "[2]"
+   }
+  ]
+ },
+ "S30": {
+  "text": "TEXTX",
+  "owner": "A. Editor",
+  "corpus": "fixmed",
+  "date": "NK",
+  "findspot": "unknown",
+  "sentence_translation": "Ohne Namen.",
+  "token": [
+   {
+    "written_form": "jw",
+    "mdc": "jw",
+    "lineCount": "[1]"
+   }
+  ]
+ }
+}

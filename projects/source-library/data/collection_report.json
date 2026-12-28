@@ -1,12 +1,12 @@
 {
  "manifest_version": 1,
- "total_records": 17755,
+ "total_records": 24301,
  "sources": [
   {
    "id": "perseus-greek",
    "name": "Perseus Digital Library, canonical Greek literature",
    "status": "collected",
-   "records": 2862,
+   "records": 4551,
    "files": [
     {
      "work_id": "euclid-elements",
@@ -247,6 +247,260 @@
      "title": "Aphorisms",
      "edition": "Francis Adams, William Wood and Company, New York, 1886",
      "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg005",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg005/tlg0627.tlg005.perseus-grc2.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 38,
+     "title": "Περὶ διαίτης ὀξέων. Νόθα",
+     "edition": "Émile Littré, Adolf M. Hakkert, Amsterdam, 1961",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg013",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg013/tlg0627.tlg013.perseus-grc2.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 1,
+     "title": "Ὅρκος",
+     "edition": "William Henry Samuel Jones, William Heinemann Ltd., London, 1923",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg013",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg013/tlg0627.tlg013.perseus-eng5.xml",
+     "language": "eng",
+     "status": "ok",
+     "records": 1,
+     "title": "Oath",
+     "edition": "William Henry Samuel Jones, William Heinemann Ltd., London, 1923",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg014",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg014/tlg0627.tlg014.perseus-eng2.xml",
+     "language": "eng",
+     "status": "ok",
+     "records": 5,
+     "title": "The Law",
+     "edition": "Francis Adams, William Wood and Company, New York, 1886",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg027",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg027/tlg0627.tlg027.perseus-grc2.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 18,
+     "title": "Περὶ ἱερῆς νούσου",
+     "edition": "Émile Littré, Adolf M. Hakkert, Amsterdam, 1961",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg027",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg027/tlg0627.tlg027.perseus-eng2.xml",
+     "language": "eng",
+     "status": "ok",
+     "records": 18,
+     "title": "On the Sacred Disease",
+     "edition": "Francis Adams, William Wood and Company, New York, 1886",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg028",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg028/tlg0627.tlg028.perseus-grc2.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 27,
+     "title": "Περὶ ἑλκῶν",
+     "edition": "Émile Littré, Adolf M. Hakkert, Amsterdam, 1961",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg028",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg028/tlg0627.tlg028.perseus-eng2.xml",
+     "language": "eng",
+     "status": "ok",
+     "records": 27,
+     "title": "On Ulcers",
+     "edition": "Francis Adams, William Wood and Company, New York, 1886",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg029",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg029/tlg0627.tlg029.perseus-grc2.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 9,
+     "title": "Περὶ αἱμοῤῥοίδων",
+     "edition": "Émile Littré, Adolf M. Hakkert, Amsterdam, 1961",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg029",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg029/tlg0627.tlg029.perseus-eng2.xml",
+     "language": "eng",
+     "status": "ok",
+     "records": 9,
+     "title": "On Hemorrhoids",
+     "edition": "Francis Adams, William Wood and Company, New York, 1886",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg030",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg030/tlg0627.tlg030.perseus-grc2.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 10,
+     "title": "Περὶ συρίγγων",
+     "edition": "Émile Littré, Adolf M. Hakkert, Amsterdam, 1961",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg030",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg030/tlg0627.tlg030.perseus-eng2.xml",
+     "language": "eng",
+     "status": "ok",
+     "records": 10,
+     "title": "On Fistulae",
+     "edition": "Francis Adams, William Wood and Company, New York, 1886",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg046",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg046/tlg0627.tlg046.perseus-grc2.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 55,
+     "title": "Περὶ τροφῆς",
+     "edition": "William Henry Samuel Jones, William Heinemann Ltd., London, 1923",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg046",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg046/tlg0627.tlg046.perseus-eng2.xml",
+     "language": "eng",
+     "status": "ok",
+     "records": 55,
+     "title": "Nutrimen",
+     "edition": "William Henry Samuel Jones, William Heinemann Ltd., London, 1923",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg051",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg051/tlg0627.tlg051.perseus-grc2.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 14,
+     "title": "Παραγγελίαι",
+     "edition": "William Henry Samuel Jones, William Heinemann Ltd., London, 1923",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hippocrates-tlg051",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0627/tlg051/tlg0627.tlg051.perseus-eng2.xml",
+     "language": "eng",
+     "status": "ok",
+     "records": 14,
+     "title": "Precepts",
+     "edition": "William Henry Samuel Jones, William Heinemann Ltd., London, 1923",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "galen-natural-faculties",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0057/tlg010/tlg0057.tlg010.perseus-grc2.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 41,
+     "title": "Περί φυσικῶν δυνάμεων",
+     "edition": "A. J. Brock, Harvard University Press, Cambridge, MA, 1916",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "galen-natural-faculties",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0057/tlg010/tlg0057.tlg010.perseus-eng2.xml",
+     "language": "eng",
+     "status": "ok",
+     "records": 41,
+     "title": "On the Natural Faculties.",
+     "edition": "Arthur John Brock, William Heinemann Ltd., London, 1916",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "xenophon-oeconomicus",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0032/tlg003/tlg0032.tlg003.perseus-grc2.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 397,
+     "title": "Οἰκονομικός",
+     "edition": "Edgar Carew Marchant, Clarendon Press, Oxford, 1921",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "xenophon-oeconomicus",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0032/tlg003/tlg0032.tlg003.perseus-eng2.xml",
+     "language": "eng",
+     "status": "ok",
+     "records": 397,
+     "title": "Economics",
+     "edition": "Edgar Carew Marchant, Harvard University Press, Cambridge, MA, 1923",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "xenophon-ways-and-means",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0032/tlg011/tlg0032.tlg011.perseus-grc2.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 97,
+     "title": "Πόροι ἢ περὶ προσόδων",
+     "edition": "Edgar Carew Marchant, Clarendon Press, Oxford, 1920",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "xenophon-ways-and-means",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0032/tlg011/tlg0032.tlg011.perseus-eng2.xml",
+     "language": "eng",
+     "status": "ok",
+     "records": 97,
+     "title": "Ways and Means",
+     "edition": "Edgar Carew Marchant, Harvard University Press, Cambridge, MA, 1925",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "xenophon-on-horsemanship",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0032/tlg013/tlg0032.tlg013.perseus-grc2.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 154,
+     "title": "Περὶ ἱππικῆς",
+     "edition": "Edgar Carew Marchant, Clarendon Press, Oxford, 1920",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "xenophon-on-horsemanship",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0032/tlg013/tlg0032.tlg013.perseus-eng2.xml",
+     "language": "eng",
+     "status": "ok",
+     "records": 154,
+     "title": "On the Art of Horsemanship",
+     "edition": "Edgar Carew Marchant, Harvard University Press, Cambridge, MA, 1925",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "hesiod-works-and-days",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0020/tlg002/tlg0020.tlg002.perseus-grc2.xml",
+     "language": "grc",
+     "status": "skipped",
+     "reason": "no <div type='textpart'> passages found (unsupported layout)"
+    },
+    {
+     "work_id": "hesiod-works-and-days",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9/data/tlg0020/tlg002/tlg0020.tlg002.perseus-eng2.xml",
+     "language": "eng",
+     "status": "skipped",
+     "reason": "no <div type='textpart'> passages found (unsupported layout)"
     }
    ]
   },
@@ -317,6 +571,34 @@
      "language": "eng",
      "status": "skipped",
      "reason": "licence in file header is not one we may redistribute: no licence statement in the header"
+    },
+    {
+     "work_id": "lucretius-de-rerum-natura",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/b90cd90b1721c76bbf692540a9d006a2373c1e8a/data/phi0550/phi001/phi0550.phi001.perseus-lat1.xml",
+     "language": "lat",
+     "status": "skipped",
+     "reason": "licence in file header is not one we may redistribute: no licence statement in the header"
+    },
+    {
+     "work_id": "lucretius-de-rerum-natura",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/b90cd90b1721c76bbf692540a9d006a2373c1e8a/data/phi0550/phi001/phi0550.phi001.perseus-eng1.xml",
+     "language": "eng",
+     "status": "skipped",
+     "reason": "licence in file header is not one we may redistribute: no licence statement in the header"
+    },
+    {
+     "work_id": "vergil-georgics",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/b90cd90b1721c76bbf692540a9d006a2373c1e8a/data/phi0690/phi002/phi0690.phi002.perseus-lat2.xml",
+     "language": "lat",
+     "status": "skipped",
+     "reason": "licence in file header is not one we may redistribute: no licence statement in the header"
+    },
+    {
+     "work_id": "vergil-georgics",
+     "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/b90cd90b1721c76bbf692540a9d006a2373c1e8a/data/phi0690/phi002/phi0690.phi002.perseus-eng2.xml",
+     "language": "eng",
+     "status": "skipped",
+     "reason": "licence in file header is not one we may redistribute: no licence statement in the header"
     }
    ]
   },
@@ -324,7 +606,7 @@
    "id": "first1kgreek",
    "name": "Open Greek and Latin, First Thousand Years of Greek",
    "status": "collected",
-   "records": 1050,
+   "records": 2557,
    "files": [
     {
      "work_id": "hero-tlg001",
@@ -365,6 +647,58 @@
      "title": "Enquiry into Plants",
      "edition": "Arthur Hort, William Heinemann, London, 1916",
      "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "dioscorides-materia-medica",
+     "url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173/data/tlg0656/tlg001/tlg0656.tlg001.1st1K-grc1.xml",
+     "language": "grc",
+     "status": "ok",
+     "records": 1507,
+     "title": "De materia medica",
+     "edition": "Max Wellmann, Weidmann, Berlin, 1907",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "archimedes-tlg001",
+     "url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173/data/tlg0552/tlg001/tlg0552.tlg001.1st1K-grc1.xml",
+     "language": "grc",
+     "status": "not run",
+     "reason": "Not collected, for the owner to decide. The file's TEI header carries a CC BY-SA 4.0 licence element, so it would pass this library's check, but the header names the edition as Charles Mugler, Les Belles Lettres, Paris, 1970-1972 (read 2026-12-28), a modern edition that may still be in copyright where the reader is. The other First1KGreek works collected here follow editions printed before 1920."
+    },
+    {
+     "work_id": "archimedes-tlg002",
+     "url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173/data/tlg0552/tlg002/tlg0552.tlg002.1st1K-grc1.xml",
+     "language": "grc",
+     "status": "not run",
+     "reason": "Not collected, for the owner to decide. The file's TEI header carries a CC BY-SA 4.0 licence element, so it would pass this library's check, but the header names the edition as Charles Mugler, Les Belles Lettres, Paris, 1970-1972 (read 2026-12-28), a modern edition that may still be in copyright where the reader is. The other First1KGreek works collected here follow editions printed before 1920."
+    },
+    {
+     "work_id": "archimedes-tlg005",
+     "url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173/data/tlg0552/tlg005/tlg0552.tlg005.1st1K-grc1.xml",
+     "language": "grc",
+     "status": "not run",
+     "reason": "Not collected, for the owner to decide. The file's TEI header carries a CC BY-SA 4.0 licence element, so it would pass this library's check, but the header names the edition as Charles Mugler, Les Belles Lettres, Paris, 1970-1972 (read 2026-12-28), a modern edition that may still be in copyright where the reader is. The other First1KGreek works collected here follow editions printed before 1920."
+    },
+    {
+     "work_id": "archimedes-tlg006",
+     "url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173/data/tlg0552/tlg006/tlg0552.tlg006.1st1K-grc1.xml",
+     "language": "grc",
+     "status": "not run",
+     "reason": "Not collected, for the owner to decide. The file's TEI header carries a CC BY-SA 4.0 licence element, so it would pass this library's check, but the header names the edition as Charles Mugler, Les Belles Lettres, Paris, 1970-1972 (read 2026-12-28), a modern edition that may still be in copyright where the reader is. The other First1KGreek works collected here follow editions printed before 1920."
+    },
+    {
+     "work_id": "archimedes-tlg008",
+     "url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173/data/tlg0552/tlg008/tlg0552.tlg008.1st1K-grc1.xml",
+     "language": "grc",
+     "status": "not run",
+     "reason": "Not collected, for the owner to decide. The file's TEI header carries a CC BY-SA 4.0 licence element, so it would pass this library's check, but the header names the edition as Charles Mugler, Les Belles Lettres, Paris, 1970-1972 (read 2026-12-28), a modern edition that may still be in copyright where the reader is. The other First1KGreek works collected here follow editions printed before 1920."
+    },
+    {
+     "work_id": "archimedes-tlg010",
+     "url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173/data/tlg0552/tlg010/tlg0552.tlg010.1st1K-grc1.xml",
+     "language": "grc",
+     "status": "not run",
+     "reason": "Not collected, for the owner to decide. The file's TEI header carries a CC BY-SA 4.0 licence element, so it would pass this library's check, but the header names the edition as Charles Mugler, Les Belles Lettres, Paris, 1970-1972 (read 2026-12-28), a modern edition that may still be in copyright where the reader is. The other First1KGreek works collected here follow editions printed before 1920."
     }
    ]
   },
@@ -372,7 +706,7 @@
    "id": "dcs",
    "name": "Digital Corpus of Sanskrit (DCS)",
    "status": "collected",
-   "records": 11965,
+   "records": 12348,
    "files": [
     {
      "work_id": "susrutasamhita-sutrasthana",
@@ -1705,6 +2039,159 @@
      "records": 12,
      "title": "Ṛgvedavedāṅgajyotiṣa",
      "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "vaisesikasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra-0000-Vai%C5%9BS%C5%AB%2C%201%2C%201-5966.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 29,
+     "title": "Vaiśeṣikasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "vaisesikasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra-0001-Vai%C5%9BS%C5%AB%2C%201%2C%202-5967.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 18,
+     "title": "Vaiśeṣikasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "vaisesikasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra-0002-Vai%C5%9BS%C5%AB%2C%202%2C%201-6743.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 28,
+     "title": "Vaiśeṣikasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "vaisesikasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra-0003-Vai%C5%9BS%C5%AB%2C%202%2C%202-6791.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 43,
+     "title": "Vaiśeṣikasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "vaisesikasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra-0004-Vai%C5%9BS%C5%AB%2C%203%2C%201-5970.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 14,
+     "title": "Vaiśeṣikasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "vaisesikasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra-0005-Vai%C5%9BS%C5%AB%2C%203%2C%202-5971.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 17,
+     "title": "Vaiśeṣikasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "vaisesikasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra-0006-Vai%C5%9BS%C5%AB%2C%204%2C%201-6862.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 14,
+     "title": "Vaiśeṣikasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "vaisesikasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra-0007-Vai%C5%9BS%C5%AB%2C%204%2C%202-6877.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 9,
+     "title": "Vaiśeṣikasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "vaisesikasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra-0008-Vai%C5%9BS%C5%AB%2C%205%2C%201-6888.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 18,
+     "title": "Vaiśeṣikasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "vaisesikasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra-0009-Vai%C5%9BS%C5%AB%2C%205%2C%202-6907.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 28,
+     "title": "Vaiśeṣikasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "vaisesikasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra-0010-Vai%C5%9BS%C5%AB%2C%206%2C%201-6937.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 18,
+     "title": "Vaiśeṣikasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "vaisesikasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra-0011-Vai%C5%9BS%C5%AB%2C%206%2C%202-6956.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 19,
+     "title": "Vaiśeṣikasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "vaisesikasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra-0012-Vai%C5%9BS%C5%AB%2C%207%2C%201-6978.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 32,
+     "title": "Vaiśeṣikasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "vaisesikasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra-0013-Vai%C5%9BS%C5%AB%2C%207%2C%202-7012.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 31,
+     "title": "Vaiśeṣikasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "vaisesikasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra-0014-Vai%C5%9BS%C5%AB%2C%208%2C%201-7049.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 17,
+     "title": "Vaiśeṣikasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "vaisesikasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra-0015-Vai%C5%9BS%C5%AB%2C%209-7067.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 27,
+     "title": "Vaiśeṣikasūtra",
+     "license": "CC BY 4.0"
+    },
+    {
+     "work_id": "vaisesikasutra",
+     "url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/dcs/data/conllu/files/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra/Vai%C5%9Be%E1%B9%A3ikas%C5%ABtra-0016-Vai%C5%9BS%C5%AB%2C%2010-7096.conllu",
+     "language": "san",
+     "status": "ok",
+     "records": 21,
+     "title": "Vaiśeṣikasūtra",
+     "license": "CC BY 4.0"
     }
    ]
   },
@@ -1765,6 +2252,630 @@
    ]
   },
   {
+   "id": "aes",
+   "name": "Ancient Egyptian Sentences (AES), medical texts",
+   "status": "collected",
+   "records": 2967,
+   "files": [
+    {
+     "work_id": "papyrus-ebers",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 854,
+     "title": "Papyrus Ebers",
+     "edition": "Edited and translated by Lutz Popko (the `owner` field of the file)",
+     "date": "MK & SIP",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-ebers",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 849,
+     "title": "Papyrus Ebers",
+     "edition": "Edited and translated by Lutz Popko (the `owner` field of the file)",
+     "date": "MK & SIP",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-edwin-smith",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 77,
+     "title": "Papyrus Edwin Smith",
+     "edition": "Edited and translated by Peter Dils (the `owner` field of the file)",
+     "date": "MK & SIP",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-edwin-smith",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 62,
+     "title": "Papyrus Edwin Smith",
+     "edition": "Edited and translated by Peter Dils (the `owner` field of the file)",
+     "date": "MK & SIP",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-kahun-vi-1",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 29,
+     "title": "Papyrus Kahun VI.1 (London UC 32057)",
+     "edition": "Edited and translated by Ines Köhler (the `owner` field of the file)",
+     "date": "MK & SIP",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-kahun-vi-1",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 29,
+     "title": "Papyrus Kahun VI.1 (London UC 32057)",
+     "edition": "Edited and translated by Ines Köhler (the `owner` field of the file)",
+     "date": "MK & SIP",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-kahun-lv-2-veterinary",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 6,
+     "title": "Veterinärmedizinischer Papyrus Kahun LV.2 (London UC 32036)",
+     "edition": "Edited and translated by Peter Dils (the `owner` field of the file)",
+     "date": "MK & SIP",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-kahun-lv-2-veterinary",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 6,
+     "title": "Veterinärmedizinischer Papyrus Kahun LV.2 (London UC 32036)",
+     "edition": "Edited and translated by Peter Dils (the `owner` field of the file)",
+     "date": "MK & SIP",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-ramesseum-3",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 93,
+     "title": "pRam III (recto)",
+     "edition": "Edited and translated by Gunnar Sperveslage (the `owner` field of the file)",
+     "date": "MK & SIP",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-ramesseum-3",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 90,
+     "title": "pRam III (recto)",
+     "edition": "Edited and translated by Gunnar Sperveslage (the `owner` field of the file)",
+     "date": "MK & SIP",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-ramesseum-4",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 20,
+     "title": "pRam IV (recto)",
+     "edition": "Edited and translated by Gunnar Sperveslage (the `owner` field of the file)",
+     "date": "MK & SIP",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-ramesseum-4",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 20,
+     "title": "pRam IV (recto)",
+     "edition": "Edited and translated by Gunnar Sperveslage (the `owner` field of the file)",
+     "date": "MK & SIP",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-ramesseum-5",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 17,
+     "title": "pRam V (recto)",
+     "edition": "Edited and translated by Gunnar Sperveslage (the `owner` field of the file)",
+     "date": "MK & SIP",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-ramesseum-5",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 17,
+     "title": "pRam V (recto)",
+     "edition": "Edited and translated by Gunnar Sperveslage (the `owner` field of the file)",
+     "date": "MK & SIP",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-berlin-p-3038",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 187,
+     "title": "Papyrus Berlin P. 3038",
+     "edition": "Edited and translated by Marc Brose (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-berlin-p-3038",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 187,
+     "title": "Papyrus Berlin P. 3038",
+     "edition": "Edited and translated by Marc Brose (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "london-medical-papyrus",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 60,
+     "title": "London Medical Papyrus (BM EA 10059)",
+     "edition": "Edited and translated by Ines Köhler (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "london-medical-papyrus",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 60,
+     "title": "London Medical Papyrus (BM EA 10059)",
+     "edition": "Edited and translated by Ines Köhler (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-leiden-i-343-345",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 43,
+     "title": "Papyrus Leiden I 343 + I 345",
+     "edition": "Edited and translated by Marc Brose (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-leiden-i-343-345",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 43,
+     "title": "Papyrus Leiden I 343 + I 345",
+     "edition": "Edited and translated by Marc Brose (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-chester-beatty-6",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 18,
+     "title": "Papyrus Chester Beatty 6 (BM EA 10686)",
+     "edition": "Edited and translated by Marc Brose, Peter Dils (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-chester-beatty-6",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 18,
+     "title": "Papyrus Chester Beatty 6 (BM EA 10686)",
+     "edition": "Edited and translated by Marc Brose, Peter Dils (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-chester-beatty-8",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 33,
+     "title": "Papyrus Chester Beatty 8 (BM EA 10688)",
+     "edition": "Edited and translated by Marc Brose (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-chester-beatty-8",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 33,
+     "title": "Papyrus Chester Beatty 8 (BM EA 10688)",
+     "edition": "Edited and translated by Marc Brose (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-deir-el-medineh-1",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 6,
+     "title": "Papyrus Deir el-Medineh 1",
+     "edition": "Edited and translated by Marc Brose (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-deir-el-medineh-1",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 6,
+     "title": "Papyrus Deir el-Medineh 1",
+     "edition": "Edited and translated by Marc Brose (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-bm-ea-10085-10105",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 3,
+     "title": "Papyrus BM EA 10085 + 10105",
+     "edition": "Edited and translated by Marc Brose (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-bm-ea-10085-10105",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 3,
+     "title": "Papyrus BM EA 10085 + 10105",
+     "edition": "Edited and translated by Marc Brose (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-carlsberg-8",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 4,
+     "title": "Papyrus Carlsberg 8",
+     "edition": "Edited and translated by Anne Herzberg (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-carlsberg-8",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 4,
+     "title": "Papyrus Carlsberg 8",
+     "edition": "Edited and translated by Anne Herzberg (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-zagreb-e-597-3",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 2,
+     "title": "Papyrus Zagreb E-597-3",
+     "edition": "Edited and translated by Peter Dils (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-zagreb-e-597-3",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 2,
+     "title": "Papyrus Zagreb E-597-3",
+     "edition": "Edited and translated by Peter Dils (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-brooklyn-47-218-2",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 16,
+     "title": "Papyrus Brooklyn 47.218.2",
+     "edition": "Edited and translated by Peter Dils (the `owner` field of the file)",
+     "date": "TIP - Roman times",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-brooklyn-47-218-2",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 16,
+     "title": "Papyrus Brooklyn 47.218.2",
+     "edition": "Edited and translated by Peter Dils (the `owner` field of the file)",
+     "date": "TIP - Roman times",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-berlin-p-10456",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 11,
+     "title": "Papyrus Berlin P 10456 = pRubensohn",
+     "edition": "Edited and translated by Peter Dils (the `owner` field of the file)",
+     "date": "TIP - Roman times",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "papyrus-berlin-p-10456",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 11,
+     "title": "Papyrus Berlin P 10456 = pRubensohn",
+     "edition": "Edited and translated by Peter Dils (the `owner` field of the file)",
+     "date": "TIP - Roman times",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "ostracon-leipzig-amul-1906",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 2,
+     "title": "oLeipzig ÄMUL 1906",
+     "edition": "Edited and translated by Marc Brose (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "ostracon-leipzig-amul-1906",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 2,
+     "title": "oLeipzig ÄMUL 1906",
+     "edition": "Edited and translated by Marc Brose (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "ostracon-strasbourg-h-115",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 1,
+     "title": "oStrasbourg H. 115",
+     "edition": "Edited and translated by Marc Brose (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "ostracon-strasbourg-h-115",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 1,
+     "title": "oStrasbourg H. 115",
+     "edition": "Edited and translated by Marc Brose (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "ostracon-berlin-p-5570",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 2,
+     "title": "oBerlin P 5570",
+     "edition": "Edited and translated by Ines Köhler (the `owner` field of the file)",
+     "date": "TIP - Roman times",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "ostracon-berlin-p-5570",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 2,
+     "title": "oBerlin P 5570",
+     "edition": "Edited and translated by Ines Köhler (the `owner` field of the file)",
+     "date": "TIP - Roman times",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "ostracon-berlin-p-9898",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 1,
+     "title": "oBerlin P 9898",
+     "edition": "Edited and translated by Ines Köhler (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "ostracon-berlin-p-9898",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 1,
+     "title": "oBerlin P 9898",
+     "edition": "Edited and translated by Ines Köhler (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "ostracon-turin-cgt-57104",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 1,
+     "title": "oTurin CGT 57104",
+     "edition": "Edited and translated by Ines Köhler (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "ostracon-turin-cgt-57104",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 1,
+     "title": "oTurin CGT 57104",
+     "edition": "Edited and translated by Ines Köhler (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "ostracon-dem-1062",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 4,
+     "title": "oDeM 1062",
+     "edition": "Edited and translated by Peter Dils, Ines Köhler (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "ostracon-dem-1062",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 4,
+     "title": "oDeM 1062",
+     "edition": "Edited and translated by Peter Dils, Ines Köhler (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "ostracon-dem-1091",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 2,
+     "title": "oDeM 1091",
+     "edition": "Edited and translated by Ines Köhler (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "ostracon-dem-1091",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 2,
+     "title": "oDeM 1091",
+     "edition": "Edited and translated by Ines Köhler (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "ostracon-dem-1216",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 1,
+     "title": "oDeM 1216",
+     "edition": "Edited and translated by Ines Köhler (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "ostracon-dem-1216",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 1,
+     "title": "oDeM 1216",
+     "edition": "Edited and translated by Ines Köhler (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "ostracon-dem-1242",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 1,
+     "title": "oDeM 1242",
+     "edition": "Edited and translated by Ines Köhler (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "ostracon-dem-1242",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 1,
+     "title": "oDeM 1242",
+     "edition": "Edited and translated by Ines Köhler (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "ostracon-dem-1414",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "egy",
+     "status": "ok",
+     "records": 1,
+     "title": "oDeM 1414",
+     "edition": "Edited and translated by Ines Köhler (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "work_id": "ostracon-dem-1414",
+     "url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/files/aes/_aes_sawmedizin.json",
+     "language": "deu",
+     "status": "ok",
+     "records": 1,
+     "title": "oDeM 1414",
+     "edition": "Edited and translated by Ines Köhler (the `owner` field of the file)",
+     "date": "NK",
+     "license": "CC BY-SA 4.0"
+    }
+   ]
+  },
+  {
    "id": "kanripo",
    "name": "Kanseki Repository (Kanripo)",
    "status": "not run",
@@ -1781,12 +2892,28 @@
    "reason": "Not run here: host not reachable from the build environment (zh.wikisource.org is outside the network allowlist). The page URL and the licence have not been checked from here. The licence in this entry is what Wikisource is expected to state; confirm it in the page footer before the first run."
   },
   {
+   "id": "gitenberg",
+   "name": "Project Gutenberg texts as mirrored by GITenberg",
+   "status": "not run",
+   "records": 0,
+   "files": [],
+   "reason": "Reachable from the build environment, and not collected: a decision for the owner. Read on 2026-12-28: `metadata.yaml` in github.com/GITenberg/----_23864 (孫子兵法), ----_25273 (天工開物) and ----_27292 (夢溪筆談) each says `rights: Public domain in the USA.` with `rights_url: http://creativecommons.org/about/pdm`. That is a statement about the United States only. The Project Gutenberg licence that the GITenberg tool puts into each book repository (`gitenberg/templates/LICENSE` in github.com/gitenberg-dev/gitberg, read the same day) says in section 1.D that \"The Foundation makes no representations concerning the copyright status of any work in any country outside the United States\", and sections 1.E.1 to 1.E.8 set conditions on copies that keep the Project Gutenberg name. The licences this library accepts allow redistribution with attribution without such limits, so nothing was taken. These repositories would give the library its first Chinese texts; no adapter for their plain-text files has been written."
+  },
+  {
    "id": "oracc",
    "name": "Open Richly Annotated Cuneiform Corpus (ORACC)",
    "status": "not run",
    "records": 0,
    "files": [],
    "reason": "Not run here: host not reachable from the build environment (oracc.museum.upenn.edu is outside the network allowlist; no text-data repository was found under github.com/oracc on 2026-12-27). The licence has not been read; read each project's terms before adding files. No works listed yet."
+  },
+  {
+   "id": "cdli",
+   "name": "Cuneiform Digital Library Initiative (CDLI), bulk data",
+   "status": "not run",
+   "records": 0,
+   "files": [],
+   "reason": "Reachable from the build environment, and not collected: no licence found. README.md of github.com/cdli-gh/data (read 2026-12-28, commit d66b12b0) describes the dump and its formats and states no licence, and the repository has no licence file. The transliteration and catalogue files are Git LFS objects, which the collector does not fetch. cdli.ucla.edu, where terms of use may be published, was not opened from here."
   },
   {
    "id": "gretil",

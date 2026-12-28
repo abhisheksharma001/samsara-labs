@@ -35,7 +35,7 @@ An idea passes each step in order.
 
 Early. The catalog has its first entries.
 
-One project exists: the [source library](projects/source-library/). On 2026-12-27 it collected 17,755 passages from five open corpora: Greek, Latin, Sanskrit and Pali texts on medicine, mathematics, architecture, hydraulics, agriculture, metallurgy, astronomy, grammar and logic. It has no Chinese, Mesopotamian, Persian or Inca material yet. An MCP server lets an AI client search the passages and the catalog and cite each result.
+One project exists: the [source library](projects/source-library/). On 2026-12-27 and 2026-12-28 it collected 24,301 passages from six open corpora: Greek, Latin, Sanskrit, Pali and Egyptian texts on medicine, mathematics, architecture, hydraulics, agriculture, metallurgy, astronomy, grammar and logic. It has no Chinese, Mesopotamian, Persian or Inca material yet. An MCP server lets an AI client search the passages and the catalog and cite each result.
 
 A passage in the library shows what a text says. It is not a verdict.
 

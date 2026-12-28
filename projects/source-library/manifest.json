@@ -243,6 +243,263 @@
        "kind": "translation"
       }
      ]
+    },
+    {
+     "work_id": "hippocrates-tlg005",
+     "author": "Hippocrates (Hippocratic corpus)",
+     "topics": [
+      "medicine"
+     ],
+     "files": [
+      {
+       "path": "data/tlg0627/tlg005/tlg0627.tlg005.perseus-grc2.xml",
+       "language": "grc",
+       "kind": "original"
+      }
+     ]
+    },
+    {
+     "work_id": "hippocrates-tlg013",
+     "author": "Hippocrates (Hippocratic corpus)",
+     "topics": [
+      "medicine"
+     ],
+     "files": [
+      {
+       "path": "data/tlg0627/tlg013/tlg0627.tlg013.perseus-grc2.xml",
+       "language": "grc",
+       "kind": "original"
+      },
+      {
+       "path": "data/tlg0627/tlg013/tlg0627.tlg013.perseus-eng5.xml",
+       "language": "eng",
+       "kind": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "hippocrates-tlg014",
+     "author": "Hippocrates (Hippocratic corpus)",
+     "topics": [
+      "medicine"
+     ],
+     "files": [
+      {
+       "path": "data/tlg0627/tlg014/tlg0627.tlg014.perseus-eng2.xml",
+       "language": "eng",
+       "kind": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "hippocrates-tlg027",
+     "author": "Hippocrates (Hippocratic corpus)",
+     "topics": [
+      "medicine"
+     ],
+     "files": [
+      {
+       "path": "data/tlg0627/tlg027/tlg0627.tlg027.perseus-grc2.xml",
+       "language": "grc",
+       "kind": "original"
+      },
+      {
+       "path": "data/tlg0627/tlg027/tlg0627.tlg027.perseus-eng2.xml",
+       "language": "eng",
+       "kind": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "hippocrates-tlg028",
+     "author": "Hippocrates (Hippocratic corpus)",
+     "topics": [
+      "medicine"
+     ],
+     "files": [
+      {
+       "path": "data/tlg0627/tlg028/tlg0627.tlg028.perseus-grc2.xml",
+       "language": "grc",
+       "kind": "original"
+      },
+      {
+       "path": "data/tlg0627/tlg028/tlg0627.tlg028.perseus-eng2.xml",
+       "language": "eng",
+       "kind": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "hippocrates-tlg029",
+     "author": "Hippocrates (Hippocratic corpus)",
+     "topics": [
+      "medicine"
+     ],
+     "files": [
+      {
+       "path": "data/tlg0627/tlg029/tlg0627.tlg029.perseus-grc2.xml",
+       "language": "grc",
+       "kind": "original"
+      },
+      {
+       "path": "data/tlg0627/tlg029/tlg0627.tlg029.perseus-eng2.xml",
+       "language": "eng",
+       "kind": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "hippocrates-tlg030",
+     "author": "Hippocrates (Hippocratic corpus)",
+     "topics": [
+      "medicine"
+     ],
+     "files": [
+      {
+       "path": "data/tlg0627/tlg030/tlg0627.tlg030.perseus-grc2.xml",
+       "language": "grc",
+       "kind": "original"
+      },
+      {
+       "path": "data/tlg0627/tlg030/tlg0627.tlg030.perseus-eng2.xml",
+       "language": "eng",
+       "kind": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "hippocrates-tlg046",
+     "author": "Hippocrates (Hippocratic corpus)",
+     "topics": [
+      "medicine"
+     ],
+     "files": [
+      {
+       "path": "data/tlg0627/tlg046/tlg0627.tlg046.perseus-grc2.xml",
+       "language": "grc",
+       "kind": "original"
+      },
+      {
+       "path": "data/tlg0627/tlg046/tlg0627.tlg046.perseus-eng2.xml",
+       "language": "eng",
+       "kind": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "hippocrates-tlg051",
+     "author": "Hippocrates (Hippocratic corpus)",
+     "topics": [
+      "medicine"
+     ],
+     "files": [
+      {
+       "path": "data/tlg0627/tlg051/tlg0627.tlg051.perseus-grc2.xml",
+       "language": "grc",
+       "kind": "original"
+      },
+      {
+       "path": "data/tlg0627/tlg051/tlg0627.tlg051.perseus-eng2.xml",
+       "language": "eng",
+       "kind": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "galen-natural-faculties",
+     "author": "Galen",
+     "topics": [
+      "medicine"
+     ],
+     "files": [
+      {
+       "path": "data/tlg0057/tlg010/tlg0057.tlg010.perseus-grc2.xml",
+       "language": "grc",
+       "kind": "original"
+      },
+      {
+       "path": "data/tlg0057/tlg010/tlg0057.tlg010.perseus-eng2.xml",
+       "language": "eng",
+       "kind": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "xenophon-oeconomicus",
+     "author": "Xenophon",
+     "topics": [
+      "agriculture"
+     ],
+     "files": [
+      {
+       "path": "data/tlg0032/tlg003/tlg0032.tlg003.perseus-grc2.xml",
+       "language": "grc",
+       "kind": "original"
+      },
+      {
+       "path": "data/tlg0032/tlg003/tlg0032.tlg003.perseus-eng2.xml",
+       "language": "eng",
+       "kind": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "xenophon-ways-and-means",
+     "author": "Xenophon",
+     "topics": [
+      "mining"
+     ],
+     "files": [
+      {
+       "path": "data/tlg0032/tlg011/tlg0032.tlg011.perseus-grc2.xml",
+       "language": "grc",
+       "kind": "original"
+      },
+      {
+       "path": "data/tlg0032/tlg011/tlg0032.tlg011.perseus-eng2.xml",
+       "language": "eng",
+       "kind": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "xenophon-on-horsemanship",
+     "author": "Xenophon",
+     "topics": [
+      "animal husbandry"
+     ],
+     "files": [
+      {
+       "path": "data/tlg0032/tlg013/tlg0032.tlg013.perseus-grc2.xml",
+       "language": "grc",
+       "kind": "original"
+      },
+      {
+       "path": "data/tlg0032/tlg013/tlg0032.tlg013.perseus-eng2.xml",
+       "language": "eng",
+       "kind": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "hesiod-works-and-days",
+     "author": "Hesiod",
+     "topics": [
+      "agriculture",
+      "astronomy"
+     ],
+     "files": [
+      {
+       "path": "data/tlg0020/tlg002/tlg0020.tlg002.perseus-grc2.xml",
+       "language": "grc",
+       "kind": "original"
+      },
+      {
+       "path": "data/tlg0020/tlg002/tlg0020.tlg002.perseus-eng2.xml",
+       "language": "eng",
+       "kind": "translation"
+      }
+     ]
     }
    ]
   },
@@ -348,6 +605,44 @@
        "kind": "translation"
       }
      ]
+    },
+    {
+     "work_id": "lucretius-de-rerum-natura",
+     "author": "Lucretius",
+     "topics": [
+      "natural philosophy"
+     ],
+     "files": [
+      {
+       "path": "data/phi0550/phi001/phi0550.phi001.perseus-lat1.xml",
+       "language": "lat",
+       "kind": "original"
+      },
+      {
+       "path": "data/phi0550/phi001/phi0550.phi001.perseus-eng1.xml",
+       "language": "eng",
+       "kind": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "vergil-georgics",
+     "author": "Vergil",
+     "topics": [
+      "agriculture"
+     ],
+     "files": [
+      {
+       "path": "data/phi0690/phi002/phi0690.phi002.perseus-lat2.xml",
+       "language": "lat",
+       "kind": "original"
+      },
+      {
+       "path": "data/phi0690/phi002/phi0690.phi002.perseus-eng2.xml",
+       "language": "eng",
+       "kind": "translation"
+      }
+     ]
     }
    ]
   },
@@ -423,6 +718,129 @@
        "kind": "original"
       }
      ]
+    },
+    {
+     "work_id": "dioscorides-materia-medica",
+     "author": "Dioscorides",
+     "topics": [
+      "medicine",
+      "pharmacology"
+     ],
+     "files": [
+      {
+       "path": "data/tlg0656/tlg001/tlg0656.tlg001.1st1K-grc1.xml",
+       "language": "grc",
+       "kind": "original"
+      }
+     ]
+    },
+    {
+     "work_id": "archimedes-tlg001",
+     "work": "De sphaera et cylindro",
+     "author": "Archimedes",
+     "topics": [
+      "mathematics",
+      "mechanics"
+     ],
+     "files": [
+      {
+       "path": "data/tlg0552/tlg001/tlg0552.tlg001.1st1K-grc1.xml",
+       "language": "grc",
+       "kind": "original",
+       "enabled": false,
+       "not_run_reason": "Not collected, for the owner to decide. The file's TEI header carries a CC BY-SA 4.0 licence element, so it would pass this library's check, but the header names the edition as Charles Mugler, Les Belles Lettres, Paris, 1970-1972 (read 2026-12-28), a modern edition that may still be in copyright where the reader is. The other First1KGreek works collected here follow editions printed before 1920."
+      }
+     ]
+    },
+    {
+     "work_id": "archimedes-tlg002",
+     "work": "Dimensio circuli",
+     "author": "Archimedes",
+     "topics": [
+      "mathematics",
+      "mechanics"
+     ],
+     "files": [
+      {
+       "path": "data/tlg0552/tlg002/tlg0552.tlg002.1st1K-grc1.xml",
+       "language": "grc",
+       "kind": "original",
+       "enabled": false,
+       "not_run_reason": "Not collected, for the owner to decide. The file's TEI header carries a CC BY-SA 4.0 licence element, so it would pass this library's check, but the header names the edition as Charles Mugler, Les Belles Lettres, Paris, 1970-1972 (read 2026-12-28), a modern edition that may still be in copyright where the reader is. The other First1KGreek works collected here follow editions printed before 1920."
+      }
+     ]
+    },
+    {
+     "work_id": "archimedes-tlg005",
+     "work": "De planorum aequilibriis",
+     "author": "Archimedes",
+     "topics": [
+      "mathematics",
+      "mechanics"
+     ],
+     "files": [
+      {
+       "path": "data/tlg0552/tlg005/tlg0552.tlg005.1st1K-grc1.xml",
+       "language": "grc",
+       "kind": "original",
+       "enabled": false,
+       "not_run_reason": "Not collected, for the owner to decide. The file's TEI header carries a CC BY-SA 4.0 licence element, so it would pass this library's check, but the header names the edition as Charles Mugler, Les Belles Lettres, Paris, 1970-1972 (read 2026-12-28), a modern edition that may still be in copyright where the reader is. The other First1KGreek works collected here follow editions printed before 1920."
+      }
+     ]
+    },
+    {
+     "work_id": "archimedes-tlg006",
+     "work": "Arenarius",
+     "author": "Archimedes",
+     "topics": [
+      "mathematics",
+      "mechanics"
+     ],
+     "files": [
+      {
+       "path": "data/tlg0552/tlg006/tlg0552.tlg006.1st1K-grc1.xml",
+       "language": "grc",
+       "kind": "original",
+       "enabled": false,
+       "not_run_reason": "Not collected, for the owner to decide. The file's TEI header carries a CC BY-SA 4.0 licence element, so it would pass this library's check, but the header names the edition as Charles Mugler, Les Belles Lettres, Paris, 1970-1972 (read 2026-12-28), a modern edition that may still be in copyright where the reader is. The other First1KGreek works collected here follow editions printed before 1920."
+      }
+     ]
+    },
+    {
+     "work_id": "archimedes-tlg008",
+     "work": "De corporibus fluitantibus",
+     "author": "Archimedes",
+     "topics": [
+      "mathematics",
+      "mechanics"
+     ],
+     "files": [
+      {
+       "path": "data/tlg0552/tlg008/tlg0552.tlg008.1st1K-grc1.xml",
+       "language": "grc",
+       "kind": "original",
+       "enabled": false,
+       "not_run_reason": "Not collected, for the owner to decide. The file's TEI header carries a CC BY-SA 4.0 licence element, so it would pass this library's check, but the header names the edition as Charles Mugler, Les Belles Lettres, Paris, 1970-1972 (read 2026-12-28), a modern edition that may still be in copyright where the reader is. The other First1KGreek works collected here follow editions printed before 1920."
+      }
+     ]
+    },
+    {
+     "work_id": "archimedes-tlg010",
+     "work": "Ad Eratosthenem methodus",
+     "author": "Archimedes",
+     "topics": [
+      "mathematics",
+      "mechanics"
+     ],
+     "files": [
+      {
+       "path": "data/tlg0552/tlg010/tlg0552.tlg010.1st1K-grc1.xml",
+       "language": "grc",
+       "kind": "original",
+       "enabled": false,
+       "not_run_reason": "Not collected, for the owner to decide. The file's TEI header carries a CC BY-SA 4.0 licence element, so it would pass this library's check, but the header names the edition as Charles Mugler, Les Belles Lettres, Paris, 1970-1972 (read 2026-12-28), a modern edition that may still be in copyright where the reader is. The other First1KGreek works collected here follow editions printed before 1920."
+      }
+     ]
     }
    ]
   },
@@ -436,7 +854,7 @@
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_evidence": "dcs/data/readme.md in the repository: \"The data of the DCS and any data in child directories are licensed under the Creative Common BY 4.0 (CC BY 4.0) license\", read 2026-12-27",
    "attribution": "Oliver Hellwig: Digital Corpus of Sanskrit (DCS). 2010–2024.",
-   "date_note": "The header of every collected file was read on 2026-12-28: it has `text`, `text_id`, `chapter` and `chapter_id`, and no date. `dcs/data/conllu/lookup/chapter-info.xml` in the same commit gives each chapter of these works a `dcsTimeSlot`, a number from 1 to 5 (Aṣṭādhyāyī, Nyāyasūtra and Arthaśāstra 2; Suśrutasaṃhitā and Sūryasiddhānta 3; Rasaratnasamuccaya, Rasārṇava and Kṛṣiparāśara 4; Ṛgvedavedāṅgajyotiṣa 1). `dcs/data/conllu/readme.md`, `dcs/data/readme.md` and the top-level `readme.md` do not say which years a slot stands for, so a slot is not used as a date.",
+   "date_note": "The header of every collected file was read on 2026-12-28: it has `text`, `text_id`, `chapter` and `chapter_id`, and no date. `dcs/data/conllu/lookup/chapter-info.xml` in the same commit gives each chapter of these works a `dcsTimeSlot`, a number from 1 to 5 (Aṣṭādhyāyī, Nyāyasūtra, Arthaśāstra and Vaiśeṣikasūtra 2; Suśrutasaṃhitā and Sūryasiddhānta 3; Rasaratnasamuccaya, Rasārṇava and Kṛṣiparāśara 4; Ṛgvedavedāṅgajyotiṣa 1). `dcs/data/conllu/readme.md`, `dcs/data/readme.md` and the top-level `readme.md` do not say which years a slot stands for, so a slot is not used as a date.",
    "repo_url": "https://github.com/OliverHellwig/sanskrit",
    "commit": "8aeed5a1343d0e48b64eb32af8c00e8c6eb29359",
    "base_url": "https://raw.githubusercontent.com/OliverHellwig/sanskrit/8aeed5a1343d0e48b64eb32af8c00e8c6eb29359/",
@@ -1269,6 +1687,100 @@
        "kind": "original"
       }
      ]
+    },
+    {
+     "work_id": "vaisesikasutra",
+     "author": null,
+     "topics": [
+      "natural philosophy"
+     ],
+     "files": [
+      {
+       "path": "dcs/data/conllu/files/Vaiśeṣikasūtra/Vaiśeṣikasūtra-0000-VaiśSū, 1, 1-5966.conllu",
+       "language": "san",
+       "kind": "original"
+      },
+      {
+       "path": "dcs/data/conllu/files/Vaiśeṣikasūtra/Vaiśeṣikasūtra-0001-VaiśSū, 1, 2-5967.conllu",
+       "language": "san",
+       "kind": "original"
+      },
+      {
+       "path": "dcs/data/conllu/files/Vaiśeṣikasūtra/Vaiśeṣikasūtra-0002-VaiśSū, 2, 1-6743.conllu",
+       "language": "san",
+       "kind": "original"
+      },
+      {
+       "path": "dcs/data/conllu/files/Vaiśeṣikasūtra/Vaiśeṣikasūtra-0003-VaiśSū, 2, 2-6791.conllu",
+       "language": "san",
+       "kind": "original"
+      },
+      {
+       "path": "dcs/data/conllu/files/Vaiśeṣikasūtra/Vaiśeṣikasūtra-0004-VaiśSū, 3, 1-5970.conllu",
+       "language": "san",
+       "kind": "original"
+      },
+      {
+       "path": "dcs/data/conllu/files/Vaiśeṣikasūtra/Vaiśeṣikasūtra-0005-VaiśSū, 3, 2-5971.conllu",
+       "language": "san",
+       "kind": "original"
+      },
+      {
+       "path": "dcs/data/conllu/files/Vaiśeṣikasūtra/Vaiśeṣikasūtra-0006-VaiśSū, 4, 1-6862.conllu",
+       "language": "san",
+       "kind": "original"
+      },
+      {
+       "path": "dcs/data/conllu/files/Vaiśeṣikasūtra/Vaiśeṣikasūtra-0007-VaiśSū, 4, 2-6877.conllu",
+       "language": "san",
+       "kind": "original"
+      },
+      {
+       "path": "dcs/data/conllu/files/Vaiśeṣikasūtra/Vaiśeṣikasūtra-0008-VaiśSū, 5, 1-6888.conllu",
+       "language": "san",
+       "kind": "original"
+      },
+      {
+       "path": "dcs/data/conllu/files/Vaiśeṣikasūtra/Vaiśeṣikasūtra-0009-VaiśSū, 5, 2-6907.conllu",
+       "language": "san",
+       "kind": "original"
+      },
+      {
+       "path": "dcs/data/conllu/files/Vaiśeṣikasūtra/Vaiśeṣikasūtra-0010-VaiśSū, 6, 1-6937.conllu",
+       "language": "san",
+       "kind": "original"
+      },
+      {
+       "path": "dcs/data/conllu/files/Vaiśeṣikasūtra/Vaiśeṣikasūtra-0011-VaiśSū, 6, 2-6956.conllu",
+       "language": "san",
+       "kind": "original"
+      },
+      {
+       "path": "dcs/data/conllu/files/Vaiśeṣikasūtra/Vaiśeṣikasūtra-0012-VaiśSū, 7, 1-6978.conllu",
+       "language": "san",
+       "kind": "original"
+      },
+      {
+       "path": "dcs/data/conllu/files/Vaiśeṣikasūtra/Vaiśeṣikasūtra-0013-VaiśSū, 7, 2-7012.conllu",
+       "language": "san",
+       "kind": "original"
+      },
+      {
+       "path": "dcs/data/conllu/files/Vaiśeṣikasūtra/Vaiśeṣikasūtra-0014-VaiśSū, 8, 1-7049.conllu",
+       "language": "san",
+       "kind": "original"
+      },
+      {
+       "path": "dcs/data/conllu/files/Vaiśeṣikasūtra/Vaiśeṣikasūtra-0015-VaiśSū, 9-7067.conllu",
+       "language": "san",
+       "kind": "original"
+      },
+      {
+       "path": "dcs/data/conllu/files/Vaiśeṣikasūtra/Vaiśeṣikasūtra-0016-VaiśSū, 10-7096.conllu",
+       "language": "san",
+       "kind": "original"
+      }
+     ]
     }
    ]
   },
@@ -1351,6 +1863,749 @@
        "kind": "translation",
        "enabled": false,
        "not_run_reason": "Legally CC0 (_publication.json, scpub8), but the translator asks that it not be used in AI datasets or AI-derived technologies. This dataset is served to AI clients, so the request is honoured and the translation is left out."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aes",
+   "name": "Ancient Egyptian Sentences (AES), medical texts",
+   "adapter": "aes",
+   "enabled": true,
+   "tradition": "Egyptian",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "license_evidence": "README.md of the repository at the pinned commit, section \"licence\": \"All files: CC-BY-SA 4.0\", with a link to creativecommons.org/licenses/by-sa/4.0 (https://github.com/simondschweitzer/aes/blob/35276d2527cca1a055e31ed5f6683e777717170f/README.md), read 2026-12-28. The names of the texts are taken from `concordance_name_text_id.csv` in the companion repository AED-TEI, whose README.md has the same sentence and whose CITATION.cff says `license: CC-BY-SA-4.0` (https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/README.md), read 2026-12-28",
+   "attribution": "AES - Ancient Egyptian Sentences (Simon D. Schweitzer, 2020-2021, https://github.com/simondschweitzer/aes), from AED-TEI and the January 2018 database extract of the project \"Strukturen und Transformationen des Wortschatzes der ägyptischen Sprache\"; editor and translator named under `edition`",
+   "date_note": "The file `files/aes/_aes_sawmedizin.json` was read on 2026-12-28. Every sentence in it has a `date` field, which the repository's README.md describes as \"date of the text; for the possible values cf. http://doi.org/10.5281/zenodo.3581069\". In this file the field holds one of four values: `MK & SIP`, `NK`, `TIP - Roman times` and `unknown`. A work gets a date only when all its sentences state the same value other than `unknown`, and the value is copied as written. The list of values at that DOI could not be opened from the build environment, so the abbreviations are not expanded in the data; in Egyptology they usually stand for Middle Kingdom, Second Intermediate Period, New Kingdom and Third Intermediate Period, and that reading is not taken from the source. The value dates the text as AES records it, which need not be when the work was first composed.",
+   "repo_url": "https://github.com/simondschweitzer/aes",
+   "commit": "35276d2527cca1a055e31ed5f6683e777717170f",
+   "base_url": "https://raw.githubusercontent.com/simondschweitzer/aes/35276d2527cca1a055e31ed5f6683e777717170f/",
+   "companions": {
+    "names": "https://raw.githubusercontent.com/simondschweitzer/aed-tei/462c722e0323e05641aea2eee8cdf1e27303d939/concordance_name_text_id.csv"
+   },
+   "max_bytes": 41943040,
+   "passage_starts": [
+    "k.t",
+    "ky",
+    "kt",
+    "šsꜣ,w",
+    "ḥꜣ,t-ꜥ-m",
+    "pẖr,t"
+   ],
+   "max_sentences": 12,
+   "works": [
+    {
+     "work_id": "papyrus-ebers",
+     "author": null,
+     "topics": [
+      "medicine",
+      "pharmacology"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "Papyrus Ebers"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "papyrus-edwin-smith",
+     "author": null,
+     "topics": [
+      "medicine",
+      "surgery"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "Papyrus Edwin Smith"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "papyrus-kahun-vi-1",
+     "author": null,
+     "topics": [
+      "medicine",
+      "gynaecology"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "Papyrus Kahun VI.1 (London UC 32057)"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "papyrus-kahun-lv-2-veterinary",
+     "author": null,
+     "topics": [
+      "medicine",
+      "veterinary"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "Veterinärmedizinischer Papyrus Kahun LV.2 (London UC 32036)"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "papyrus-ramesseum-3",
+     "author": null,
+     "topics": [
+      "medicine"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "pRam III (recto)"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "papyrus-ramesseum-4",
+     "author": null,
+     "topics": [
+      "medicine"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "pRam IV (recto)"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "papyrus-ramesseum-5",
+     "author": null,
+     "topics": [
+      "medicine"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "pRam V (recto)"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "papyrus-berlin-p-3038",
+     "author": null,
+     "topics": [
+      "medicine",
+      "pharmacology"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "Papyrus Berlin P. 3038"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "london-medical-papyrus",
+     "author": null,
+     "topics": [
+      "medicine",
+      "magic"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "London Medical Papyrus (BM EA 10059)"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "papyrus-leiden-i-343-345",
+     "author": null,
+     "topics": [
+      "medicine",
+      "magic"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "Papyrus Leiden I 343 + I 345"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "papyrus-chester-beatty-6",
+     "author": null,
+     "topics": [
+      "medicine",
+      "magic"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "Papyrus Chester Beatty 6 (BM EA 10686)"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "papyrus-chester-beatty-8",
+     "author": null,
+     "topics": [
+      "medicine",
+      "magic"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "Papyrus Chester Beatty 8 (BM EA 10688)"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "papyrus-deir-el-medineh-1",
+     "author": null,
+     "topics": [
+      "medicine",
+      "magic"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "Papyrus Deir el-Medineh 1"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "papyrus-bm-ea-10085-10105",
+     "author": null,
+     "topics": [
+      "medicine",
+      "magic"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "Papyrus BM EA 10085 + 10105"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "papyrus-carlsberg-8",
+     "author": null,
+     "topics": [
+      "medicine",
+      "gynaecology"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "Papyrus Carlsberg 8"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "papyrus-zagreb-e-597-3",
+     "author": null,
+     "topics": [
+      "medicine"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "Papyrus Zagreb E-597-3"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "papyrus-brooklyn-47-218-2",
+     "author": null,
+     "topics": [
+      "medicine",
+      "gynaecology"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "Papyrus Brooklyn 47.218.2"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "papyrus-berlin-p-10456",
+     "author": null,
+     "topics": [
+      "medicine"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "Papyrus Berlin P 10456 = pRubensohn"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "ostracon-leipzig-amul-1906",
+     "author": null,
+     "topics": [
+      "medicine"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "oLeipzig ÄMUL 1906"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "ostracon-strasbourg-h-115",
+     "author": null,
+     "topics": [
+      "medicine"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "oStrasbourg H. 115"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "ostracon-berlin-p-5570",
+     "author": null,
+     "topics": [
+      "medicine"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "oBerlin P 5570"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "ostracon-berlin-p-9898",
+     "author": null,
+     "topics": [
+      "medicine"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "oBerlin P 9898"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "ostracon-turin-cgt-57104",
+     "author": null,
+     "topics": [
+      "medicine"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "oTurin CGT 57104"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "ostracon-dem-1062",
+     "author": null,
+     "topics": [
+      "medicine"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "oDeM 1062"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "ostracon-dem-1091",
+     "author": null,
+     "topics": [
+      "medicine"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "oDeM 1091"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "ostracon-dem-1216",
+     "author": null,
+     "topics": [
+      "medicine"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "oDeM 1216"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "ostracon-dem-1242",
+     "author": null,
+     "topics": [
+      "medicine"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "oDeM 1242"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
+      }
+     ]
+    },
+    {
+     "work_id": "ostracon-dem-1414",
+     "author": null,
+     "topics": [
+      "medicine"
+     ],
+     "select": {
+      "corpus": "sawmedizin",
+      "object": "oDeM 1414"
+     },
+     "files": [
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "egy",
+       "kind": "original",
+       "layer": "transliteration"
+      },
+      {
+       "path": "files/aes/_aes_sawmedizin.json",
+       "language": "deu",
+       "kind": "translation",
+       "layer": "translation"
       }
      ]
     }
@@ -1486,6 +2741,18 @@
    ]
   },
   {
+   "id": "gitenberg",
+   "name": "Project Gutenberg texts as mirrored by GITenberg",
+   "adapter": "html_page",
+   "enabled": false,
+   "not_run_reason": "Reachable from the build environment, and not collected: a decision for the owner. Read on 2026-12-28: `metadata.yaml` in github.com/GITenberg/----_23864 (孫子兵法), ----_25273 (天工開物) and ----_27292 (夢溪筆談) each says `rights: Public domain in the USA.` with `rights_url: http://creativecommons.org/about/pdm`. That is a statement about the United States only. The Project Gutenberg licence that the GITenberg tool puts into each book repository (`gitenberg/templates/LICENSE` in github.com/gitenberg-dev/gitberg, read the same day) says in section 1.D that \"The Foundation makes no representations concerning the copyright status of any work in any country outside the United States\", and sections 1.E.1 to 1.E.8 set conditions on copies that keep the Project Gutenberg name. The licences this library accepts allow redistribution with attribution without such limits, so nothing was taken. These repositories would give the library its first Chinese texts; no adapter for their plain-text files has been written.",
+   "tradition": "Chinese",
+   "license": null,
+   "license_evidence": "Public domain in the USA only, by the repository's own metadata; see the reason it was not run",
+   "attribution": "Project Gutenberg (gutenberg.org), as mirrored by GITenberg",
+   "repo_url": "https://github.com/GITenberg"
+  },
+  {
    "id": "oracc",
    "name": "Open Richly Annotated Cuneiform Corpus (ORACC)",
    "adapter": "html_page",
@@ -1497,6 +2764,18 @@
    "attribution": "ORACC and the individual project",
    "repo_url": "https://oracc.museum.upenn.edu",
    "works": []
+  },
+  {
+   "id": "cdli",
+   "name": "Cuneiform Digital Library Initiative (CDLI), bulk data",
+   "adapter": "html_page",
+   "enabled": false,
+   "not_run_reason": "Reachable from the build environment, and not collected: no licence found. README.md of github.com/cdli-gh/data (read 2026-12-28, commit d66b12b0) describes the dump and its formats and states no licence, and the repository has no licence file. The transliteration and catalogue files are Git LFS objects, which the collector does not fetch. cdli.ucla.edu, where terms of use may be published, was not opened from here.",
+   "tradition": "Mesopotamian",
+   "license": null,
+   "license_evidence": "none found",
+   "attribution": "Cuneiform Digital Library Initiative",
+   "repo_url": "https://github.com/cdli-gh/data"
   },
   {
    "id": "gretil",

@@ -63,6 +63,7 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 
 REDIRECTS = (301, 302, 303, 307, 308)
 MAX_REDIRECTS = 5
+DEFAULT_MAX_BYTES = 20 * 1024 * 1024  # per file; a source may ask for more in the manifest
 
 
 def urllib_transport(max_bytes: int, timeout: float = 60.0) -> Transport:
@@ -97,7 +98,7 @@ class Fetcher:
         transport: Transport | None = None,
         user_agent: str = USER_AGENT,
         min_interval: float = 1.0,
-        max_bytes: int = 20 * 1024 * 1024,
+        max_bytes: int = DEFAULT_MAX_BYTES,
         max_retries: int = 3,
         respect_robots: bool = True,
         sleep: Callable[[float], None] = time.sleep,

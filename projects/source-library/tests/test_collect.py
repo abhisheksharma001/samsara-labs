@@ -5,7 +5,7 @@ from pathlib import Path
 
 from source_library.collect import collect, load_manifest, offline_transport
 from source_library.fetch import Fetcher
-from source_library.records import FIELD_ORDER, content_hash
+from source_library.records import FIELD_ORDER, PERMITTED_LICENSES, content_hash
 from source_library.sources_md import write_sources_md
 
 from . import FIXTURES
@@ -174,6 +174,111 @@ class CollectTests(unittest.TestCase):
         self.assertIn("translator's request", text)
 
 
+AES_MANIFEST = {
+    "version": 1,
+    "sources": [
+        {
+            "id": "fix-aes", "name": "Fixture AES", "adapter": "aes", "enabled": True,
+            "tradition": "Egyptian", "license": "CC BY-SA 4.0",
+            "license_evidence": "readme", "attribution": "Fixture Sentences",
+            "repo_url": "https://example.org/aes", "base_url": "https://example.org/aes/",
+            "companions": {"names": "https://example.org/aed/names.tsv"},
+            "passage_starts": ["k.t"], "max_sentences": 12,
+            "works": [
+                {
+                    "work_id": "papyrus-fix", "author": None, "topics": ["medicine"],
+                    "select": {"corpus": "fixmed", "object": "Papyrus Fix"},
+                    "files": [
+                        {"path": "med.json", "language": "egy", "kind": "original", "layer": "transliteration"},
+                        {"path": "med.json", "language": "deu", "kind": "translation", "layer": "translation"},
+                    ],
+                }
+            ],
+        }
+    ],
+}
+AES_PAGES = {
+    "https://example.org/aes/med.json": "aes_sample.json",
+    "https://example.org/aed/names.tsv": "aes_names.tsv",
+}
+
+
+class CompanionAndSizeTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.data = Path(self.tmp.name) / "data"
+
+    def run_aes(self, pages=AES_PAGES, manifest=AES_MANIFEST, **fetcher_kw):
+        site = FakeWeb({url: (FIXTURES / name).read_bytes() for url, name in pages.items()})
+        fetcher = Fetcher(
+            None, transport=site, min_interval=0, sleep=lambda s: None,
+            now=lambda: "2026-01-01T00:00:00Z", **fetcher_kw,
+        )
+        return site, fetcher, collect(manifest, self.data, fetcher)
+
+    def records(self, relative):
+        path = self.data / "passages" / relative
+        return [json.loads(line) for line in path.read_text("utf-8").splitlines()]
+
+    def test_companion_file_is_fetched_logged_and_used(self):
+        _, _, report = self.run_aes()
+        german = self.records("fix-aes/papyrus-fix.deu.jsonl")
+        egyptian = self.records("fix-aes/papyrus-fix.egy.jsonl")
+        self.assertEqual(report["total_records"], 8)
+        self.assertEqual(german[0]["work"], "Papyrus Fix")
+        self.assertEqual(german[0]["ref"], "2,1-2,2 = Fix 1-2: Heilmittel gegen Husten, lines 2,1-2,2")
+        self.assertEqual(german[0]["date"], "NK")  # the file's own `date` field
+        self.assertEqual(german[0]["kind"], "translation")
+        self.assertEqual(egyptian[0]["kind"], "original")
+        # The two languages of one passage share everything in the id but the language.
+        self.assertEqual(
+            [r["id"].replace(":deu:", ":egy:") for r in german], [r["id"] for r in egyptian]
+        )
+        for record in german + egyptian:
+            self.assertEqual(record["source_url"], "https://example.org/aes/med.json")
+            self.assertEqual(record["license"], "CC BY-SA 4.0")
+            for key in ("retrieved_at", "content_hash", "license_url", "attribution", "edition"):
+                self.assertTrue(record[key], key)
+        logged = [json.loads(line)["url"] for line in (self.data / "fetch_log.jsonl").read_text("utf-8").splitlines()]
+        self.assertEqual(logged, sorted(AES_PAGES))
+
+    def test_missing_companion_fails_the_file_and_writes_nothing(self):
+        pages = {"https://example.org/aes/med.json": "aes_sample.json"}
+        _, _, report = self.run_aes(pages=pages)
+        files = report["sources"][0]["files"]
+        self.assertEqual({f["status"] for f in files}, {"failed"})
+        self.assertIn("companion file https://example.org/aed/names.tsv", files[0]["reason"])
+        self.assertEqual(report["total_records"], 0)
+        self.assertFalse((self.data / "passages" / "fix-aes").exists())
+
+    def test_size_cap_is_per_source_and_never_above_what_the_fetcher_allows(self):
+        size = len((FIXTURES / "aes_sample.json").read_bytes())
+        small = {**AES_MANIFEST["sources"][0], "max_bytes": size - 1}
+        _, fetcher, report = self.run_aes(manifest={"version": 1, "sources": [small]})
+        self.assertEqual({f["status"] for f in report["sources"][0]["files"]}, {"failed"})
+        self.assertIn("larger than", report["sources"][0]["files"][0]["reason"])
+        self.assertEqual(fetcher.max_bytes, 20 * 1024 * 1024)  # put back after the run
+
+        exact = {**AES_MANIFEST["sources"][0], "max_bytes": size}
+        _, _, report = self.run_aes(manifest={"version": 1, "sources": [exact]})
+        self.assertEqual(report["total_records"], 8)
+
+        # A source cannot raise the cap above the one the fetcher was built with.
+        greedy = {**AES_MANIFEST["sources"][0], "max_bytes": 10**9}
+        _, _, report = self.run_aes(manifest={"version": 1, "sources": [greedy]}, max_bytes=size - 1)
+        self.assertEqual(report["total_records"], 0)
+
+    def test_manifest_refuses_bad_size_caps_and_companions(self):
+        base = AES_MANIFEST["sources"][0]
+        for change in ({"max_bytes": 0}, {"max_bytes": "big"}, {"max_bytes": True},
+                       {"companions": {"names": "http://example.org/plain"}}):
+            path = Path(self.tmp.name) / "m.json"
+            path.write_text(json.dumps({"version": 1, "sources": [{**base, **change}]}), "utf-8")
+            with self.assertRaises(ValueError, msg=str(change)):
+                load_manifest(path)
+
+
 class ManifestTests(unittest.TestCase):
     def test_disabled_source_must_give_a_reason(self):
         manifest = json.loads((FIXTURES / "manifest.json").read_text("utf-8"))
@@ -210,6 +315,29 @@ class ManifestTests(unittest.TestCase):
                 self.assertEqual(record["date"], stated[key], record["id"])
                 checked += 1
         self.assertEqual(checked, report["total_records"])
+
+    def test_every_committed_passage_has_its_provenance(self):
+        project = Path(__file__).resolve().parents[1]
+        report = json.loads((project / "data" / "collection_report.json").read_text("utf-8"))
+        logged = {
+            json.loads(line)["url"]
+            for line in (project / "data" / "fetch_log.jsonl").read_text("utf-8").splitlines()
+        }
+        required = [key for key in FIELD_ORDER if key not in ("author", "date", "edition", "topics")]
+        ids = set()
+        for path in sorted((project / "data" / "passages").rglob("*.jsonl")):
+            for line in path.read_text("utf-8").splitlines():
+                record = json.loads(line)
+                self.assertEqual(list(record), FIELD_ORDER, path.name)
+                for key in required:
+                    self.assertTrue(record[key], f"{record['id']}: {key}")
+                self.assertIn(record["license"], PERMITTED_LICENSES, record["id"])
+                self.assertEqual(record["content_hash"], content_hash(record["text"]), record["id"])
+                self.assertIn(record["source_url"], logged, record["id"])  # the fetch is on record
+                self.assertRegex(record["retrieved_at"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
+                self.assertNotIn(record["id"], ids)
+                ids.add(record["id"])
+        self.assertEqual(len(ids), report["total_records"])
 
     def test_project_manifest_is_valid(self):
         project = Path(__file__).resolve().parents[1]
