@@ -5,8 +5,10 @@ from pathlib import Path
 
 from source_library.catalog import parse_catalog
 from source_library.index import (
+    STOP_WORDS,
     UnknownFilterValue,
     build,
+    counted_words,
     fold,
     fts_query,
     open_index,
@@ -14,6 +16,7 @@ from source_library.index import (
     resolve_works,
     search,
     snippet,
+    words_nowhere,
 )
 from source_library.records import cite_as
 
@@ -61,7 +64,7 @@ class IndexTests(unittest.TestCase):
         # because Sanskrit writes "kṛṣikarmavivecanam" as one word.
         self.assertEqual(self.ids("krsikarma"), ["fix-dcs:krsi:san:krsipar-1-1"])
         self.assertEqual(self.ids("kṛṣikarma*"), ["fix-dcs:krsi:san:krsipar-1-1"])
-        self.assertEqual(self.ids("krsi hitarthaya"), ["fix-dcs:krsi:san:krsipar-1-1"])
+        self.assertEqual(self.ids("krsi hitarthaya", match="all"), ["fix-dcs:krsi:san:krsipar-1-1"])
         # A phrase in quotes is whole words only.
         self.assertEqual(self.ids('"krsikarma"'), [])
         # Words under three letters are whole words only: "et" is not "etiam", "ca" is not "calx".
@@ -99,8 +102,69 @@ class IndexTests(unittest.TestCase):
             self.assertEqual(search(db, "aqua", limit=1)[1][0][0]["id"], "t:1")
             self.assertNotIn("t:1", [r["id"] for r, _ in search(db, "aqua", limit=2, offset=1)[1]])
 
+    def test_best_puts_every_word_first_then_most_words(self):
+        # The passage with both words is first, as with match="all"; the passage
+        # with one of them follows and says which.
+        hits = search(self.db, "krsi hitarthaya")[1]
+        self.assertEqual(
+            [(r["id"], r["every_word"], r["words_missing"]) for r, _ in hits],
+            [("fix-dcs:krsi:san:krsipar-1-1", True, []), ("fix-dcs:krsi:san:krsipar-1-2", False, ["hitarthaya"])],
+        )
+        self.assertEqual(hits[1][0]["words_found"], ["krsi"])
+        # No passage holds both words: "all" finds nothing, "best" shows the two that hold one.
+        self.assertEqual(search(self.db, "pulvis harena", match="all"), (0, []))
+        total, hits = search(self.db, "pulvis harena")
+        self.assertEqual(total, 2)
+        self.assertEqual(
+            {(r["id"], r["every_word"], tuple(r["words_found"])) for r, _ in hits},
+            {("fix-tei:de-exemplo:lat:1.2.10", False, ("pulvis",)), ("fix-tei:de-exemplo:lat:1.2.1", False, ("harena",))},
+        )
+        # More of the words comes before fewer.
+        self.assertEqual(
+            self.ids("pulvis calx harena"), ["fix-tei:de-exemplo:lat:1.2.1", "fix-tei:de-exemplo:lat:1.2.10"]
+        )
+        # Also where relevance alone says otherwise: the verse holds the rarest
+        # word, the Latin passage two of the three (one of them in its title).
+        hits = search(self.db, "altera exemplo hitarthaya")[1]
+        self.assertEqual(
+            [(r["id"], r["words_found"]) for r, _ in hits[:2]],
+            [
+                ("fix-tei:de-exemplo:lat:1.pr.2", ["altera", "exemplo"]),
+                ("fix-dcs:krsi:san:krsipar-1-1", ["hitarthaya"]),
+            ],
+        )
+        self.assertLess(hits[1][1], hits[0][1])  # lower rank is the better match on relevance alone
+        # One word, or a phrase in quotes, is the same search as "all".
+        self.assertEqual(self.ids("krsi"), self.ids("krsi", match="all"))
+        self.assertEqual(self.ids('"pulvis harena"'), [])
+        self.assertEqual(self.ids('"plumbeis aut tubulis"'), ["fix-tei:de-exemplo:lat:1.pr.2"])
+        # Filters and paging apply to the whole list.
+        self.assertEqual(self.ids("pulvis calx harena", limit=1, offset=1), ["fix-tei:de-exemplo:lat:1.2.10"])
+        self.assertEqual(search(self.db, "pulvis calx harena", language="san"), (0, []))
+        with self.assertRaisesRegex(ValueError, "best, all, any"):
+            search(self.db, "pulvis", match="fuzzy")
+
+    def test_best_does_not_count_function_words(self):
+        question = "What is the pulvis of the harena?"
+        self.assertEqual(counted_words(question), (["pulvis", "harena"], ["what", "is", "the", "of"]))
+        self.assertEqual(self.ids(question), self.ids("pulvis harena"))
+        self.assertEqual(search(self.db, question, match="all")[0], 0)
+        # Nothing but function words: then they all count.
+        self.assertEqual(counted_words("to be or not to be"), (["to", "be", "or", "not"], []))
+        # A word that no passage holds is reported, and does not empty the result.
+        self.assertEqual(words_nowhere(self.db, ["pulvis", "pozzolana", "ca", "krsi"]), ["pozzolana", "ca"])
+        self.assertEqual(self.ids("pulvis pozzolana"), ["fix-tei:de-exemplo:lat:1.2.10"])
+        self.assertEqual(search(self.db, "pozzolana zeolite"), (0, []))
+        # The list is folded like every query, and keeps the words that are
+        # function words in German but ordinary words in English, and the reverse.
+        self.assertEqual({word for word in STOP_WORDS if fold(word) != word}, set())
+        for word in ("the", "which", "der", "uber", "fur", "welche"):
+            self.assertIn(word, STOP_WORDS)
+        for word in ("die", "man", "war", "after"):
+            self.assertNotIn(word, STOP_WORDS)
+
     def test_all_any_and_phrase(self):
-        self.assertEqual(self.ids("pulvis harena"), [])
+        self.assertEqual(self.ids("pulvis harena", match="all"), [])
         self.assertEqual(
             sorted(self.ids("pulvis harena", match="any")),
             ["fix-tei:de-exemplo:lat:1.2.1", "fix-tei:de-exemplo:lat:1.2.10"],
@@ -261,6 +325,22 @@ class CommittedDataSearchTests(unittest.TestCase):
         self.assertEqual({record["work_id"] for record, _ in hits}, {"susrutasamhita-sutrasthana"})
         self.assertEqual(search(self.db, "vrana", work="Vitruvius")[0], 0)
 
+
+    def test_a_question_typed_as_a_sentence_finds_its_passage(self):
+        # Found with eval/questions.json: with match="all" no question asked as a
+        # sentence found anything, because no passage holds "in", "what" and "should".
+        question = "In what proportion should sand and lime be mixed for mortar?"
+        self.assertEqual(search(self.db, question, match="all")[0], 0)
+        total, hits = search(self.db, question, limit=5)
+        self.assertGreater(total, 100)
+        self.assertIn("perseus-latin:vitruvius-de-architectura:eng:2.5.1", [record["id"] for record, _ in hits])
+        for record, _ in hits:
+            self.assertFalse(record["every_word"])
+            self.assertTrue(record["words_found"])
+            self.assertEqual(
+                sorted(record["words_found"] + record["words_missing"]),
+                sorted(["proportion", "sand", "lime", "mixed", "mortar"]),
+            )
 
     def test_egyptian_recipes_are_found_by_their_german_translation(self):
         self.assertEqual(resolve_traditions(self.db, "egyptian"), ["Egyptian"])

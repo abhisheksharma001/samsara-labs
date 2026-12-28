@@ -28,7 +28,9 @@ from . import __version__
 from .catalog import VERDICTS, load_catalog
 from .index import (
     UnknownFilterValue,
+    counted_words,
     fold,
+    is_phrase,
     open_index,
     query_terms,
     resolve_traditions,
@@ -36,6 +38,7 @@ from .index import (
     row_to_record,
     search,
     snippet,
+    words_nowhere,
 )
 from .records import cite_as, source_page
 
@@ -80,8 +83,13 @@ def _summary(record: dict, terms: list[str]) -> dict:
     record = _with_page(record)
     keys = ("id", "citation", "work", "author", "date", "tradition", "language", "kind", "ref", "topics")
     out = {key: record[key] for key in keys}
-    out["matched"] = "whole word" if record.get("whole_word") else "word beginning"
-    out["snippet"] = snippet(record["text"], terms)
+    if record.get("every_word", True):
+        out["matched"] = "whole word" if record.get("whole_word") else "word beginning"
+    else:
+        out["matched"] = "some words"
+        out["words_found"] = record["words_found"]
+        out["words_missing"] = record["words_missing"]
+    out["snippet"] = snippet(record["text"], record.get("words_found") or terms)
     out["cite_as"] = cite_as(record)
     out.update({key: record[key] for key in PROVENANCE})
     return out
@@ -136,12 +144,21 @@ def create_server(data_dir: Path | None = None, catalog_path: Path | None = None
         description=(
             "Full-text search over the collected passages. Case and diacritics are ignored in every "
             "script, so 'krsi' finds 'kṛṣi'. Words are matched in the language of the text: search "
-            "English translations in English, originals in Greek, Latin, Sanskrit (IAST) or Pali. "
-            "A word of three or more letters also matches the beginning of a longer word, so 'krsi' "
-            "finds the compound 'kṛṣikarma' and 'water' finds 'waters'; passages with the whole word "
-            "come first and each hit says which it is (matched). By default every word must occur; "
-            "set match='any' for either, or wrap the query in double quotes for an exact phrase of "
-            "whole words. Optional filters, all ignoring case and diacritics where they take names: "
+            "English translations in English, the German translations of the Egyptian texts in "
+            "German, originals in Greek, Latin, Sanskrit (IAST) or Pali. A text held only in its "
+            "original language is not found by English words: put the term of that language in the "
+            "query ('jalauka', not 'leech'). A word of three or more letters also matches the "
+            "beginning of a longer word, so 'krsi' finds the compound 'kṛṣikarma' and 'water' finds "
+            "'waters'. match='best' (the default) puts the passages that hold every word first, "
+            "then passages that hold only some of the words, most words first; words such as "
+            "'what', 'the' or 'der' are not counted, so a question may be typed as a sentence. "
+            "Each hit says what it matched (matched): 'whole word' or 'word beginning' when it "
+            "holds every word, 'some words' otherwise, with words_found and words_missing. "
+            "matches_with_every_word counts the passages that hold every word, words_not_counted "
+            "lists the words left out, and words_found_nowhere the words no passage holds. "
+            "match='all' returns only passages that hold every word; match='any' ranks passages "
+            "that hold at least one word by relevance alone; a query in double quotes is an exact "
+            "phrase of whole words. Optional filters, all ignoring case and diacritics where they take names: "
             "tradition (the civilisation or tradition: 'greek', 'roman', 'indian', 'sanskrit', "
             "'pali'), work (a title, an author or a work_id: 'susruta', 'Vitruvius', "
             "'euclid-elements'), language (ISO 639-3: grc, lat, eng, san, pli), topic, source_id, "
@@ -160,12 +177,19 @@ def create_server(data_dir: Path | None = None, catalog_path: Path | None = None
         source_id: str | None = None,
         work_id: str | None = None,
         work: str | None = None,
-        match: Literal["all", "any"] = "all",
+        match: Literal["best", "all", "any"] = "best",
         limit: int = 10,
         offset: int = 0,
     ) -> dict[str, Any]:
         limit = max(1, min(int(limit), 50))
         offset = max(0, int(offset))
+        terms = query_terms(query_text)
+        phrase = is_phrase(query_text)
+        # "best" only differs from "all" when there is more than one word to relax.
+        relaxed = match == "best" and not phrase and len(set(terms)) > 1
+        counted, not_counted = counted_words(query_text) if relaxed else (list(dict.fromkeys(terms)), [])
+        where = {"topic": topic, "work": work, "tradition": tradition, "language": language}
+        where.update(source_id=source_id, work_id=work_id)
         try:
             with lock:
                 applied = {
@@ -176,32 +200,33 @@ def create_server(data_dir: Path | None = None, catalog_path: Path | None = None
                     "source_id": source_id,
                     "work_id": work_id,
                 }
-                total, hits = search(
-                    db,
-                    query_text,
-                    match=match,
-                    topic=topic,
-                    work=work,
-                    limit=limit,
-                    offset=offset,
-                    tradition=tradition,
-                    language=language,
-                    source_id=source_id,
-                    work_id=work_id,
-                )
+                total, hits = search(db, query_text, match=match, limit=limit, offset=offset, **where)
+                every = total
+                if relaxed or match == "any":
+                    every = search(db, query_text, match="all", limit=1, **where)[0]
+                nowhere = [] if phrase else words_nowhere(db, counted, query_text)
         except UnknownFilterValue as error:
             raise ToolError(str(error)) from None
-        terms = query_terms(query_text)
-        return {
+        out = {
             "notice": NOTICE,
             "query": query_text,
+            "match": match,
             "filters": {key: value for key, value in applied.items() if value},
             "total_matches": total,
+            "matches_with_every_word": every,
+            "words_not_counted": not_counted,
+            "words_found_nowhere": nowhere,
             "returned": len(hits),
             "offset": offset,
             "next_offset": offset + len(hits) if offset + len(hits) < total else None,
             "results": [_summary(record, terms) for record, _rank in hits],
         }
+        if relaxed and total and not every:
+            out["note"] = (
+                "No passage holds every word of the query. The results hold some of the words; "
+                "each says which in words_found and words_missing."
+            )
+        return out
 
     @server.tool(
         title="Get a passage",

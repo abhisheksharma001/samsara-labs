@@ -4,7 +4,7 @@
 - **What it builds:** a collector that gathers passages from ancient technical texts with their provenance, the collected dataset, and an MCP server so that a researcher's AI client can search and cite them.
 - **Plain modern baseline to beat:** opening each corpus by hand, and citing a passage without its edition, retrieval date or licence.
 - **How to run it:** see below.
-- **Status:** working. 24,301 passages from six corpora, collected on 2026-12-27 and 2026-12-28. 96 tests pass. Chinese and Mesopotamian sources are listed but not collected yet (see "What is not here").
+- **Status:** working. 24,301 passages from six corpora, collected on 2026-12-27 and 2026-12-28. 110 tests pass. Chinese and Mesopotamian sources are listed but not collected yet (see "What is not here").
 
 A passage shows what a text says. It is not evidence that a technique works. Verdicts live only in [`CATALOG.md`](../../CATALOG.md).
 
@@ -102,7 +102,7 @@ Options: `--data <folder>` to serve another dataset, `--catalog <file>` to read 
 
 | Tool | What it returns |
 |---|---|
-| `search_passages` | Full-text hits with a snippet. Ignores case and diacritics (`krsi` finds `kṛṣi`). A word of three or more letters also matches the beginning of a longer word (`krsi` finds `kṛṣikarma`); whole-word hits come first and each hit says which it is. All words by default; `match: "any"`; `"exact phrase"` for whole words only. Filters: `tradition` (the civilisation: `greek`, `roman`, `egyptian`, `indian`, `sanskrit`, `pali`), `work` (a title, an author or a work id: `susruta`, `Vitruvius`), `language`, `topic`, `source_id`, `work_id`. `tradition` and `work` ignore case and diacritics, and a value that matches nothing is an error that lists what the dataset has. Every hit has `cite_as`. Pages with `limit` and `offset`; `next_offset` is null on the last page |
+| `search_passages` | Full-text hits with a snippet. Ignores case and diacritics (`krsi` finds `kṛṣi`). A word of three or more letters also matches the beginning of a longer word (`krsi` finds `kṛṣikarma`). `match: "best"` (the default) puts passages that hold every word first, then passages that hold some of the words, most words first; words such as `what`, `the` or `der` are not counted, so a question can be typed as a sentence. Each hit says what it matched: `whole word` or `word beginning` when it holds every word, `some words` otherwise, with `words_found` and `words_missing`. The result also says how many passages hold every word (`matches_with_every_word`), which words were not counted and which words no passage holds. `match: "all"`: every word must occur. `match: "any"`: one is enough. `"exact phrase"` for whole words only. Filters: `tradition` (the civilisation: `greek`, `roman`, `egyptian`, `indian`, `sanskrit`, `pali`), `work` (a title, an author or a work id: `susruta`, `Vitruvius`), `language`, `topic`, `source_id`, `work_id`. `tradition` and `work` ignore case and diacritics, and a value that matches nothing is an error that lists what the dataset has. Every hit has `cite_as`. Pages with `limit` and `offset`; `next_offset` is null on the last page |
 | `get_passage` | One passage by id: full text, full provenance, the same `cite_as` as in search, the same reference in other languages, and its neighbours |
 | `list_sources` | Each source with licence, licence evidence, attribution, pinned revision, and what was left out and why |
 | `list_works` | Works with author, date (when the source states one), languages, topics and counts. Filters: `source_id`, `tradition`, `topic` |
@@ -117,9 +117,47 @@ Every result carries the source URL, the retrieval time and the licence. Every t
 Vitruvius, The Ten Books on Architecture, 2.6.1. Edition: Morris Hicky Morgan, Harvard University Press, Cambridge, 1914. Perseus Digital Library, Tufts University (https://www.perseus.tufts.edu). https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/b90cd90b1721c76bbf692540a9d006a2373c1e8a/data/phi1056/phi001/phi1056.phi001.perseus-eng2.xml (retrieved 2026-12-27T23:51:07Z; CC BY-SA 4.0). Passage id perseus-latin:vitruvius-de-architectura:eng:2.6.1.
 ```
 
-Search matches words as they are written in the text. Search the English translations in English and the originals in their own language. Euclid, Hippocrates, Galen, Xenophon and Vitruvius have an English translation here. The Egyptian texts have a German one, so search them in German (`Honig`, `Husten`); the name of the section is part of each passage's reference, so a remedy is also found by what its section treats.
+Search matches words as they are written in the text. Search the English translations in English and the originals in their own language. Euclid, Hippocrates, Galen, Xenophon and Vitruvius have an English translation here. The Egyptian texts have a German one, so search them in German (`Honig`, `Husten`); the name of the section is part of each passage's reference, so a remedy is also found by what its section treats. A text held only in its original language is found by words of that language: `jalauka` finds Suśruta's leeches, `leech` does not.
+
+A question may be typed as a sentence. Until 2026-12-28 every word had to occur, and none of the 98 test questions below found its passage when typed as a sentence. Now the passages that hold every word still come first, and after them the passages that hold most of the words, each marked `some words` with the words it holds and the words it lacks. [How well the search finds things](#how-well-the-search-finds-things) has the numbers.
 
 The first start builds `data/index.sqlite` (about 46 MB, two seconds, not committed). It is rebuilt when the JSONL changes. Several clients may start the server at the same moment; each builds its own copy and the last one finished is kept.
+
+## How well the search finds things
+
+[`eval/questions.json`](eval/questions.json) holds 98 research questions, each with the passages that should come back. The set is hand-made: the questions were written on 2026-12-28 by reading the passages, nothing was generated, and no model judged relevance. Every question is asked twice, as a sentence ("Why did Vitruvius consider water carried in lead pipes to be bad for health?") and as keywords ("Vitruvius lead pipes health"), with no filter. A hit at 5 means that one of the listed passages is among the first five results.
+
+```bash
+cd projects/source-library
+PYTHONPATH=src python3 -m source_library.evaluate            # the table below, and the four groups
+PYTHONPATH=src python3 -m source_library.evaluate --misses   # also the questions that found nothing
+```
+
+| Half | Asked | `all`, hit at 5 | `all`, hit at 10 | `best`, hit at 5 | `best`, hit at 10 |
+|---|---|---|---|---|---|
+| Development half | As a sentence | 0/49 | 0/49 | 31/49 | 38/49 |
+| Development half | As keywords | 14/49 | 14/49 | 41/49 | 42/49 |
+| Development half | Both | 14/98 | 14/98 | 72/98 | 80/98 |
+| Held-out half | As a sentence | 0/49 | 0/49 | 37/49 | 38/49 |
+| Held-out half | As keywords | 26/49 | 26/49 | 38/49 | 43/49 |
+| Held-out half | Both | 26/98 | 26/98 | 75/98 | 81/98 |
+
+`all` is the search as it was until 2026-12-28: every word must occur. `best` is the default since then. Each half has 49 questions, so "Both" is 98 tries.
+
+How the numbers were made:
+
+- The split was fixed before anything was measured: odd question numbers are the development half, even numbers the held-out half. The questions were written in pairs of the same kind, so the halves are alike.
+- Ways of relaxing the search were tried on the development half only: any word instead of every word, ranking by how many of the words a passage holds, giving rare words more weight, with and without a list of function words. On that half the variants with such a list scored 68 to 76 of 98 at 5, and those without one 59 to 66. The one kept scores 72. It was chosen because it is the plainest to explain (every word first, then most words, function words not counted), not because it scored highest: differences that small mean nothing on 49 questions.
+- The held-out half was run once, on 2026-12-28, after that choice. The questions were not edited afterwards. The numbers went up on it, from 26 to 75 of 98 at 5 and from 26 to 81 of 98 at 10, so the change was kept.
+- `match: "any"`, which the search already had, scores 61/98 at 5 and 72/98 at 10 on the held-out half. It counts function words, and it does not put the passages with every word first.
+
+What the numbers do not show:
+
+- One person wrote the questions, chose the expected passages and built the change. The held-out half guards against fitting single questions. It does not guard against that person's way of asking.
+- The lists of expected passages are not complete. A passage that answers the question and is not listed counts as a miss.
+- The set is small. A difference of two or three questions between two ways of matching means nothing.
+- By group, on the held-out half with `best`, hit at 10: English questions on works held in English 43/48, German questions on the Egyptian texts 14/16, questions that name a Sanskrit, Pali, Greek or Latin term 24/30. English questions about a text held only in the original, with no word of that language, 0/4: a word search cannot answer those.
+- A word must still be written as the text writes it. `sīsābhitāpa` does not find `sīsābhitāpo`, because the ending differs; cut the word short (`sīsābhitāp`). `Sushruta` does not find `Suśruta`; type `Susruta`. The result names such words under `words_found_nowhere`.
 
 ## Test
 
@@ -128,11 +166,11 @@ cd projects/source-library
 python3 -m unittest discover -s tests -t .
 ```
 
-96 tests. None of them uses the network: the test package makes every socket connection fail. The fourteen server tests drive the server through a real MCP client session in-process and are skipped if the `mcp` package is missing.
+110 tests. None of them uses the network: the test package makes every socket connection fail. The fifteen server tests drive the server through a real MCP client session in-process and are skipped if the `mcp` package is missing.
 
 One file, `tests/test_website.py`, is allowed to connect to `127.0.0.1` and nowhere else. It starts a small web server inside the test and runs the real collector against it: the allowed pages are collected, the page that `robots.txt` disallows is never requested (also not through a redirect), requests arrive no closer together than the rate limit, and a run stopped half way picks up from the cache.
 
-[`.github/workflows/source-library.yml`](../../.github/workflows/source-library.yml) runs the suite on every push and pull request, four ways: without the `mcp` package (82 run, 14 skipped) and with it (all 96 run), on Python 3.11 and on Python 3.14. Each job sets `SOURCE_LIBRARY_EXPECT_MCP` to `with` or `without`, and one test fails if the package is not in that state, so a job cannot pass by skipping the server tests.
+[`.github/workflows/source-library.yml`](../../.github/workflows/source-library.yml) runs the suite on every push and pull request, four ways: without the `mcp` package (95 run, 15 skipped) and with it (all 110 run), on Python 3.11 and on Python 3.14. Each job sets `SOURCE_LIBRARY_EXPECT_MCP` to `with` or `without`, and one test fails if the package is not in that state, so a job cannot pass by skipping the server tests.
 
 ## What is not here
 

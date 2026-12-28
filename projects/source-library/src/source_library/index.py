@@ -11,6 +11,16 @@ A word of three or more letters also matches the beginning of a longer word,
 because Sanskrit writes compounds as one word ("kṛṣikarmavivecanam") and every
 language here inflects. Whole-word matches are ranked first. A query in double
 quotes is an exact phrase of whole words.
+
+Three ways to match (`match`):
+
+  best  passages that hold every word come first, exactly as with "all"; after
+        them come passages that hold some of the words, most words first.
+        Function words ("what", "the", "der") do not count. The default,
+        because a question typed as a sentence finds nothing with "all".
+        eval/questions.json and evaluate.py measure the difference.
+  all   every word must occur.
+  any   one word is enough; ranked by relevance alone.
 """
 
 from __future__ import annotations
@@ -32,6 +42,8 @@ SCHEMA_VERSION = "2"
 _WORD = re.compile(r"\w+", re.UNICODE)
 _PREFIXED = re.compile(r"(\w+)(\*?)", re.UNICODE)
 FILTERS = ("tradition", "language", "source_id", "work_id", "kind")
+MATCH_MODES = ("best", "all", "any")
+BEST_WORDS = 24  # match="best" ranks by the first this many different words of a query
 
 
 class UnknownFilterValue(ValueError):
@@ -63,6 +75,79 @@ def query_terms(query: str) -> list[str]:
 
 MIN_PREFIX = 3  # shorter words match whole words only: "a*" would match almost everything
 
+# Words that name no subject: the articles, pronouns, prepositions, conjunctions,
+# auxiliary verbs and question words of English and German, the two languages
+# the translations here are in and questions are asked in. match="best" does
+# not rank by them. A word that is a function word in one language and an
+# ordinary word of the other in this dataset is not listed, so it always
+# counts: German "die", "man", "war" (English: die, man, war) and English
+# "after" (German "After", the anus, in the medical papyri).
+STOP_WORDS = frozenset(
+    """
+    a about above again against all also am an and any are as at be because been before being
+    below between both but by can could did do does doing down during each few for from further
+    had has have having he her here hers herself him himself his how i if in into is it its
+    itself just may me might more most must my myself no nor not of off on once only or other
+    our ours ourselves out over own same shall she should so some such than that the their
+    theirs them themselves then there these they this those through to too under until up upon
+    very was we were what when where whether which while who whom whose why will with within
+    without would you your yours yourself yourselves
+
+    aber alle allem allen aller alles als am an auch auf aus bei beim bis bist da damit dann das
+    dass dein deine dem den denn der deren des dessen dich dir doch dort du durch ein eine einem
+    einen einer eines er es etwas euch euer fur gegen gewesen habe haben hat hatte hatten hier
+    hinter ich ihm ihn ihnen ihr ihre ihrem ihren ihrer ihres im indem ins ist jede jedem jeden
+    jeder jedes jene jenem jenen jener jenes kann kein keine keinem keinen keiner keines konnen
+    konnte mein meine mich mir mit muss musste nach nicht nichts noch nur ob oder ohne sehr sein
+    seine seinem seinen seiner seines selbst sich sie sind solche soll sollen sollte sondern
+    sonst uber um und uns unser unter viel vom von vor wahrend waren warum weil welche welchem
+    welchen welcher welches wem wen wenn wer werde werden wie wieder wir wird wo wobei wodurch
+    womit woraus wurde wurden zu zum zur zwar zwischen
+    """.split()
+)
+
+
+def is_phrase(query: str) -> bool:
+    """A query wrapped in double quotes: an exact phrase of whole words."""
+    query = query.strip()
+    return len(query) > 1 and query[0] == query[-1] == '"'
+
+
+def counted_words(query: str) -> tuple[list[str], list[str]]:
+    """(the words match="best" ranks by, the words it leaves out), folded.
+
+    Left out are function words, single letters and whatever follows the
+    first BEST_WORDS different words. A query made only of such words is
+    ranked by all of them.
+    """
+    words = list(dict.fromkeys(query_terms(query)))
+    counted = [word for word in words if word not in STOP_WORDS and len(word) > 1] or words
+    counted = counted[:BEST_WORDS]
+    return counted, [word for word in words if word not in counted]
+
+
+def _word_expressions(query: str) -> dict[str, str]:
+    """Each different word of a query as its own FTS5 expression, beginnings included."""
+    out: dict[str, str] = {}
+    for found in _PREFIXED.finditer(fold(query)):
+        word, star = found.group(1), found.group(2)
+        prefix = bool(star) or len(word) >= MIN_PREFIX or out.get(word, "").endswith("*")
+        out[word] = f'"{word}"' + ("*" if prefix else "")
+    return out
+
+
+def words_nowhere(db: sqlite3.Connection, words: list[str], query: str = "") -> list[str]:
+    """Those of `words` that no passage holds, not even as the beginning of a word."""
+    expressions = _word_expressions(query or " ".join(words))
+    return [
+        word
+        for word in words
+        if not db.execute(
+            "SELECT 1 FROM passages_fts WHERE passages_fts MATCH ? LIMIT 1",
+            (expressions.get(word, f'"{word}"'),),
+        ).fetchone()
+    ]
+
 
 def _fts_terms(query: str, beginnings: bool) -> list[str]:
     """Each word quoted for FTS5. A trailing '*' makes it a prefix match, and so
@@ -79,8 +164,7 @@ def fts_query(query: str, match: str = "all", beginnings: bool = False) -> str |
 
     With `beginnings`, each word also matches the start of a longer word.
     """
-    query = query.strip()
-    if len(query) > 1 and query[0] == query[-1] == '"':
+    if is_phrase(query):
         terms = query_terms(query)
         return '"' + " ".join(terms) + '"' if terms else None
     terms = _fts_terms(query, beginnings)
@@ -261,7 +345,7 @@ def search(
     db: sqlite3.Connection,
     query: str,
     *,
-    match: str = "all",
+    match: str = "best",
     topic: str | None = None,
     work: str | None = None,
     limit: int = 10,
@@ -273,9 +357,31 @@ def search(
     Passages that hold the query's words as whole words come first; passages
     where a word only begins a longer word follow. Each record gets a
     `whole_word` flag saying which of the two it is.
+
+    With match="best" passages that hold every word come first, in the order
+    match="all" gives them, and passages that hold only some of the words
+    follow, those with more of the counted words first (see counted_words).
+    Each record then also gets `every_word`, `words_found` and
+    `words_missing`. The total counts every passage with at least one counted
+    word. One word alone, or a phrase in quotes, is the same search as "all".
     """
-    whole = fts_query(query, match)
-    expression = fts_query(query, match, beginnings=True)
+    if match not in MATCH_MODES:
+        raise ValueError(f"match must be one of: {', '.join(MATCH_MODES)}")
+    counted: list[str] = []
+    held: list[str] = []
+    if match == "best":
+        counted, _left_out = counted_words(query)
+        if is_phrase(query) or len(set(query_terms(query))) < 2:
+            match, counted = "all", []
+    if match == "best":
+        each = _word_expressions(query)
+        nowhere = words_nowhere(db, counted, query)
+        held = [word for word in counted if word not in nowhere]
+        expression = " OR ".join(each[word] for word in held) or None
+        whole = fts_query(query, "all")
+    else:
+        expression = fts_query(query, match, beginnings=True)
+        whole = fts_query(query, match)
     if expression is None:
         return 0, []
     where = ["passages_fts MATCH ?"]
@@ -301,30 +407,51 @@ def search(
         params.append(topic)
     base = "FROM passages_fts JOIN passages p ON p.seq = passages_fts.rowid WHERE " + " AND ".join(where)
     total = db.execute("SELECT count(*) " + base, params).fetchone()[0]
+    holds = "p.seq IN (SELECT rowid FROM passages_fts WHERE passages_fts MATCH ?)"
+    columns = f"SELECT p.*, bm25(passages_fts, 1.0, 4.0) AS rank, {holds} AS whole_word"
+    first: list = [whole]
+    order = "whole_word DESC, rank, p.seq"
+    if match == "best":
+        columns += f", {holds} AS every_word" + "".join(f", {holds} AS w{n}" for n in range(len(held)))
+        first += [fts_query(query, "all", beginnings=True)] + [each[word] for word in held]
+        order = (
+            "every_word DESC, whole_word DESC, "
+            + " + ".join(f"w{n}" for n in range(len(held)))
+            + " DESC, rank, p.seq"
+        )
     rows = db.execute(
-        "SELECT p.*, bm25(passages_fts, 1.0, 4.0) AS rank, "
-        "p.seq IN (SELECT rowid FROM passages_fts WHERE passages_fts MATCH ?) AS whole_word "
-        + base
-        + " ORDER BY whole_word DESC, rank, p.seq LIMIT ? OFFSET ?",
-        [whole] + params + [limit, offset],
+        f"{columns} {base} ORDER BY {order} LIMIT ? OFFSET ?", first + params + [limit, offset]
     ).fetchall()
-    return total, [({**row_to_record(row), "whole_word": bool(row["whole_word"])}, row["rank"]) for row in rows]
+    hits = []
+    for row in rows:
+        record = {**row_to_record(row), "whole_word": bool(row["whole_word"])}
+        if match == "best":
+            found = [word for n, word in enumerate(held) if row[f"w{n}"]]
+            record["every_word"] = bool(row["every_word"])
+            record["words_found"] = found
+            record["words_missing"] = [word for word in counted if word not in found]
+        elif match == "all":
+            record["every_word"] = True
+        hits.append((record, row["rank"]))
+    return total, hits
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build the full-text index, or search it.")
     parser.add_argument("--data", type=Path, default=PROJECT / "data")
     parser.add_argument("query", nargs="*", help="search words; omit to only build")
+    parser.add_argument("--match", choices=MATCH_MODES, default="best", help="default: best")
     args = parser.parse_args(argv)
     count = build(args.data, args.data / "index.sqlite")
     print(f"indexed {count} passages into {args.data / 'index.sqlite'}")
     if args.query:
         db = open_index(args.data)
         terms = query_terms(" ".join(args.query))
-        total, hits = search(db, " ".join(args.query))
+        total, hits = search(db, " ".join(args.query), match=args.match)
         print(f"{total} matches")
         for record, _rank in hits:
-            print(f"\n{record['id']}\n  {snippet(record['text'], terms)!r}")
+            some = "" if record.get("every_word", True) else f"  (holds: {' '.join(record['words_found'])})"
+            print(f"\n{record['id']}{some}\n  {snippet(record['text'], terms)!r}")
     return 0
 
 

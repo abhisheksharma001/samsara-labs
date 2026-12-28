@@ -111,6 +111,42 @@ class ServerTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(out["results"][0]["matched"], "whole word")
 
     @with_client
+    async def test_best_match_says_which_words_each_hit_holds(self):
+        out = await self.call("search_passages", {"query_text": "krsi hitarthaya"})
+        self.assertEqual((out["match"], out["total_matches"], out["matches_with_every_word"]), ("best", 2, 1))
+        self.assertNotIn("note", out)
+        first, second = out["results"]
+        self.assertEqual((first["id"], first["matched"]), ("fix-dcs:krsi:san:krsipar-1-1", "word beginning"))
+        self.assertNotIn("words_missing", first)
+        self.assertEqual(
+            (second["id"], second["matched"], second["words_found"], second["words_missing"]),
+            ("fix-dcs:krsi:san:krsipar-1-2", "some words", ["krsi"], ["hitarthaya"]),
+        )
+        for hit in out["results"]:
+            for key in PROVENANCE:
+                self.assertTrue(hit[key], key)
+        # A question typed as a sentence: function words are not counted, a word
+        # the library does not hold is named, and no hit claims to hold every word.
+        out = await self.call("search_passages", {"query_text": "What is the pulvis of the harena or pozzolana?"})
+        self.assertEqual((out["total_matches"], out["matches_with_every_word"]), (2, 0))
+        self.assertEqual(out["words_not_counted"], ["what", "is", "the", "of", "or"])
+        self.assertEqual(out["words_found_nowhere"], ["pozzolana"])
+        self.assertIn("No passage holds every word", out["note"])
+        self.assertEqual({hit["matched"] for hit in out["results"]}, {"some words"})
+        self.assertEqual(
+            {hit["id"]: hit["words_found"] for hit in out["results"]},
+            {"fix-tei:de-exemplo:lat:1.2.10": ["pulvis"], "fix-tei:de-exemplo:lat:1.2.1": ["harena"]},
+        )
+        # match="all" is the search as it was: every word or nothing.
+        out = await self.call("search_passages", {"query_text": "pulvis harena", "match": "all"})
+        self.assertEqual((out["match"], out["total_matches"], out["matches_with_every_word"]), ("all", 0, 0))
+        self.assertEqual((out["results"], out["words_not_counted"], out["words_found_nowhere"]), ([], [], []))
+        out = await self.call("search_passages", {"query_text": "liber calx pulvis", "match": "any"})
+        self.assertEqual((out["match"], out["total_matches"], out["matches_with_every_word"]), ("any", 3, 0))
+        result = await self.client.call_tool("search_passages", {"query_text": "pulvis", "match": "fuzzy"})
+        self.assertTrue(result.is_error)
+
+    @with_client
     async def test_every_hit_has_the_same_citation_as_the_passage_itself(self):
         out = await self.call("search_passages", {"query_text": "liber calx pulvis krsi", "match": "any"})
         self.assertEqual(out["notice"], NOTICE)
