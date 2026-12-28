@@ -13,6 +13,7 @@ from pathlib import Path
 
 VERDICTS = ("supported", "failed", "disputed", "untested", "not a claim")
 _LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
+_NOTE = re.compile(r"\s*\(([^)]*)\)")
 _VERDICT = re.compile(r"^\s*`([^`]+)`\s*:?\s*(.*)$", re.S)
 
 
@@ -44,8 +45,10 @@ def _sources(cell: str) -> list[dict]:
     matches = list(_LINK.finditer(cell))
     for index, match in enumerate(matches):
         end = matches[index + 1].start() if index + 1 < len(matches) else len(cell)
-        note = cell[match.end():end].strip(" ;,")
-        found.append({"title": match.group(1), "url": match.group(2), "read": note.strip("()") or None})
+        note = _NOTE.match(cell[match.end():end])
+        found.append(
+            {"title": _plain(match.group(1)), "url": match.group(2), "read": note.group(1).strip() if note else None}
+        )
     return found
 
 

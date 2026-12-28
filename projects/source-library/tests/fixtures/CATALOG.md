@@ -23,4 +23,4 @@ Nothing here is checked.
 
 | Ancient side | Passage in the source library | Possible modern partner |
 |---|---|---|
-| Clay pipes over lead pipes | [Vitruvius 8.6.10](https://example.org/v) (collected 2026-12-27) | Pipe materials |
+| Clay pipes over lead pipes | [Vitruvius 8.6.10](https://example.org/v) (collected 2026-12-27); id `x:y` | Pipe materials |

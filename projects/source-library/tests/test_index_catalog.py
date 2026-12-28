@@ -119,7 +119,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_extra_columns_and_their_links_are_kept(self):
         last = self.ideas[-1]
-        self.assertEqual(last["passage_in_the_source_library"], "Vitruvius 8.6.10 (collected 2026-12-27)")
+        self.assertEqual(last["passage_in_the_source_library"], "Vitruvius 8.6.10 (collected 2026-12-27); id x:y")
         self.assertEqual(last["sources"][0]["url"], "https://example.org/v")
         self.assertEqual(last["sources"][0]["read"], "collected 2026-12-27")
 
