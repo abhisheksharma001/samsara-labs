@@ -4,7 +4,7 @@
 - **What it builds:** a collector that gathers passages from ancient technical texts with their provenance, the collected dataset, and an MCP server so that a researcher's AI client can search and cite them.
 - **Plain modern baseline to beat:** opening each corpus by hand, and citing a passage without its edition, retrieval date or licence.
 - **How to run it:** see below.
-- **Status:** working. 17,755 passages from five corpora collected on 2026-12-27. 80 tests pass. Chinese and Mesopotamian sources are listed but not collected yet (see "What is not here").
+- **Status:** working. 17,755 passages from five corpora collected on 2026-12-27. 85 tests pass. Chinese and Mesopotamian sources are listed but not collected yet (see "What is not here").
 
 A passage shows what a text says. It is not evidence that a technique works. Verdicts live only in [`CATALOG.md`](../../CATALOG.md).
 
@@ -47,7 +47,7 @@ PYTHONPATH=src python3 -m source_library.collect --offline    # from the cache, 
 
 How it behaves:
 
-- **Polite.** GET only. One request per second per host. `robots.txt` is read once per host and obeyed; if it cannot be read, the host is left alone. The User-Agent is `samsara-labs-source-library/0.1 (open research text collector; obeys robots.txt; rate-limited)`.
+- **Polite.** GET only. One request per second per host. `robots.txt` is read once per host and obeyed; if it cannot be read, the host is left alone. A redirect is followed only to an https address that `robots.txt` allows, and the hop waits its turn like any other request. The User-Agent is `samsara-labs-source-library/0.1 (open research text collector; obeys robots.txt; rate-limited)`.
 - **Resumable.** Fetched files are cached in `.cache/` (not committed). A stopped run continues where it left off.
 - **Deterministic.** A second run gives an empty `git diff`. `retrieved_at` changes only when the fetched bytes change.
 - **Licence gate.** A file is written only if its own header, or its source, names a licence that allows redistribution: Public Domain, CC0, CC BY or CC BY-SA. Non-commercial, no-derivatives and silent files are skipped and listed in `SOURCES.md`.
@@ -125,9 +125,11 @@ cd projects/source-library
 python3 -m unittest discover -s tests -t .
 ```
 
-80 tests. None of them uses the network: the test package makes every socket connection fail. The fourteen server tests drive the server through a real MCP client session in-process and are skipped if the `mcp` package is missing.
+85 tests. None of them uses the network: the test package makes every socket connection fail. The fourteen server tests drive the server through a real MCP client session in-process and are skipped if the `mcp` package is missing.
 
-[`.github/workflows/source-library.yml`](../../.github/workflows/source-library.yml) runs the suite on every push and pull request, four ways: without the `mcp` package (66 run, 14 skipped) and with it (all 80 run), on Python 3.11 and on Python 3.14. Each job sets `SOURCE_LIBRARY_EXPECT_MCP` to `with` or `without`, and one test fails if the package is not in that state, so a job cannot pass by skipping the server tests.
+One file, `tests/test_website.py`, is allowed to connect to `127.0.0.1` and nowhere else. It starts a small web server inside the test and runs the real collector against it: the allowed pages are collected, the page that `robots.txt` disallows is never requested (also not through a redirect), requests arrive no closer together than the rate limit, and a run stopped half way picks up from the cache.
+
+[`.github/workflows/source-library.yml`](../../.github/workflows/source-library.yml) runs the suite on every push and pull request, four ways: without the `mcp` package (71 run, 14 skipped) and with it (all 85 run), on Python 3.11 and on Python 3.14. Each job sets `SOURCE_LIBRARY_EXPECT_MCP` to `with` or `without`, and one test fails if the package is not in that state, so a job cannot pass by skipping the server tests.
 
 ## What is not here
 

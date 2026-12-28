@@ -28,6 +28,8 @@ class FakeWeb:
             answer = answer.pop(0)
         if isinstance(answer, int):
             return answer, {}, b""
+        if isinstance(answer, tuple):  # (status, headers), e.g. a redirect
+            return answer[0], answer[1], b""
         return 200, {}, answer
 
     def page_requests(self):
@@ -155,6 +157,37 @@ class FetchTests(unittest.TestCase):
         with self.assertRaises(FetchError):
             fetcher.get("https://a.example/big")
         self.assertNotIn("http://a.example/1", [u for u, _ in web.requests])
+
+    def test_redirect_is_followed_only_where_robots_allows(self):
+        web = FakeWeb(
+            {
+                "https://a.example/old": (301, {"Location": "/new"}),
+                "https://a.example/new": b"moved here",
+                "https://a.example/sneaky": (302, {"location": "https://a.example/private/x"}),
+                "https://a.example/private/x": b"secret",
+                "https://a.example/down": (302, {"Location": "http://a.example/plain"}),
+                "https://a.example/loop": (302, {"Location": "/loop"}),
+                "https://a.example/nowhere": (302, {}),
+            },
+            robots="User-agent: *\nDisallow: /private/\n",
+        )
+        fetcher, clock = make(web, min_interval=1.0)
+        result = fetcher.get("https://a.example/old")
+        self.assertEqual((result.url, result.body), ("https://a.example/old", b"moved here"))
+        self.assertEqual(clock.sleeps, [1.0, 1.0])  # robots, /old, /new: the hop waits its turn too
+        with self.assertRaises(RobotsDisallowed) as caught:
+            fetcher.get("https://a.example/sneaky")
+        self.assertEqual(caught.exception.reason, "redirects to a page disallowed by robots.txt")
+        self.assertNotIn("https://a.example/private/x", web.page_requests())
+        for path, reason in (
+            ("down", "redirects to a URL that is not https"),
+            ("loop", "more than 5 redirects"),
+            ("nowhere", "HTTP 302 without a Location header"),
+        ):
+            with self.assertRaises(FetchError) as caught:
+                fetcher.get(f"https://a.example/{path}")
+            self.assertEqual(caught.exception.reason, reason)
+        self.assertNotIn("http://a.example/plain", web.page_requests())
 
     def test_non_ascii_urls_are_percent_encoded(self):
         web = FakeWeb({"https://a.example/%E4%B9%9D": b"ok"})

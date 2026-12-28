@@ -2,7 +2,7 @@
 
 - one descriptive User-Agent, no personal details
 - a minimum interval between requests to the same host
-- robots.txt is read once per host and obeyed
+- robots.txt is read once per host and obeyed, also for the target of a redirect
 - bodies are cached on disk, so an interrupted run resumes where it stopped
 - GET only; nothing is ever sent except the request line and headers
 
@@ -53,13 +53,27 @@ class FetchResult:
     from_cache: bool
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Hand a redirect back to the Fetcher instead of following it unseen, so
+    that robots.txt and the rate limit also apply to where it points."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+REDIRECTS = (301, 302, 303, 307, 308)
+MAX_REDIRECTS = 5
+
+
 def urllib_transport(max_bytes: int, timeout: float = 60.0) -> Transport:
-    """The real transport. Honours HTTPS_PROXY and the system CA settings."""
+    """The real transport. Honours HTTPS_PROXY and the system CA settings.
+    It does not follow redirects: it returns the 3xx status and its headers."""
+    opener = urllib.request.build_opener(_NoRedirect)
 
     def transport(url: str, headers: dict) -> tuple[int, dict, bytes]:
         request = urllib.request.Request(url, headers=headers, method="GET")
         try:
-            with urllib.request.urlopen(request, timeout=timeout) as response:
+            with opener.open(request, timeout=timeout) as response:
                 body = response.read(max_bytes + 1)
                 return response.status, dict(response.headers), body
         except urllib.error.HTTPError as error:
@@ -189,8 +203,24 @@ class Fetcher:
             raise RobotsDisallowed(url, "disallowed by robots.txt")
 
         delay = 2.0
-        for attempt in range(1, self.max_retries + 1):
-            status, headers, body = self._request(url)
+        target, hops, attempt = url, 0, 0
+        while attempt < self.max_retries:
+            attempt += 1
+            status, headers, body = self._request(target)
+            if status in REDIRECTS:
+                location = {k.lower(): v for k, v in headers.items()}.get("location")
+                if not location:
+                    raise FetchError(url, f"HTTP {status} without a Location header")
+                hops += 1
+                if hops > MAX_REDIRECTS:
+                    raise FetchError(url, f"more than {MAX_REDIRECTS} redirects")
+                target = urllib.parse.urljoin(target, location)
+                if not target.startswith("https://"):
+                    raise FetchError(url, "redirects to a URL that is not https")
+                if not self.allowed_by_robots(target):
+                    raise RobotsDisallowed(url, "redirects to a page disallowed by robots.txt")
+                attempt -= 1  # a redirect is not a failed attempt
+                continue
             if status == 200:
                 if len(body) > self.max_bytes:
                     raise FetchError(url, f"larger than {self.max_bytes} bytes")
