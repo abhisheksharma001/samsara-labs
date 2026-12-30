@@ -29,11 +29,20 @@ An idea passes each step in order.
 | [`CATALOG.md`](CATALOG.md) | One row per idea. Start here. |
 | [`ideas/_TEMPLATE.md`](ideas/_TEMPLATE.md) | Copy this when an idea gets real work. |
 | [`projects/`](projects/) | One folder per project. |
+| [`projects/source-library/`](projects/source-library/) | Passages from ancient technical texts with source, date and licence, the collector that gathers them, and an MCP server to search and cite them. |
 
 ## Status
 
-Early. The catalog has its first entries and there are no projects yet.
+Early. The catalog has its first entries.
+
+One project exists: the [source library](projects/source-library/). On 2026-12-27 and 2026-12-28 it collected 24,301 passages from six open corpora: Greek, Latin, Sanskrit, Pali and Egyptian texts on medicine, mathematics, architecture, hydraulics, agriculture, metallurgy, astronomy, grammar and logic. It has no Chinese, Mesopotamian, Persian or Inca material yet. An MCP server lets an AI client search the passages and the catalog and cite each result.
+
+A passage in the library shows what a text says. It is not a verdict.
 
 ## Name and license
 
-Not affiliated with any company that uses the name Samsara. No license has been chosen yet.
+Not affiliated with any company that uses the name Samsara.
+
+No license has been chosen yet for this repository's own work: the catalog, the documents and the code.
+
+The texts in `projects/source-library/data/passages/` are different. They come from other publishers and keep their own licences (Public Domain, CC BY 4.0, CC BY-SA 4.0), listed with the required credit in [`projects/source-library/SOURCES.md`](projects/source-library/SOURCES.md). CC BY-SA text must stay under CC BY-SA when it is copied or adapted, whatever license this repository later chooses for its code.

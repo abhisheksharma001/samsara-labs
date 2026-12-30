@@ -1,0 +1,13 @@
+# -*- mode: mandoku-view; -*-
+#+TITLE: 九章算術
+#+DATE: 2015-09-11 03:53:44.633432
+#+PROPERTY: ID KR3f0032
+#+PROPERTY: BASEEDITION SBCK
+#+PROPERTY: JUAN 1
+<pb:KR3f0032_SBCK_001-1a>¶
+九章算術卷第一(算經十書/之二)¶
+方田(以御田/疇界域)¶
+今有田廣十五步從十六步問爲田幾何¶
+　　　　荅曰一畝¶
+<pb:KR3f0032_SBCK_001-1b>¶
+　　術曰廣從步數相乘得積步¶

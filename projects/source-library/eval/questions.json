@@ -1,0 +1,1189 @@
+{
+ "about": {
+  "what": "Research questions with the passages that should come back, for measuring the search. Hand-made: every question, keyword line and expected passage was written by the author of the evaluation after reading the passage in data/passages/. No model judged relevance and nothing was generated from the passages automatically.",
+  "made": "2026-12-28, against the dataset of that day (24,301 passages).",
+  "how": [
+   "A passage was picked by reading the JSONL files or by trying words in the search as it then was (every word must occur). It was read in full, then the question was written the way a researcher might ask it, and a second line with the keywords the same researcher might type instead.",
+   "expected lists the passages that answer the question: the passage read, its neighbours when the answer runs across them, and the same reference in another language where the library holds one. The lists are not complete. A passage that answers the question and is not listed counts as a miss.",
+   "The questions were written before the search was changed and were not edited afterwards."
+  ],
+  "split": "Odd n is the development half, even n the held-out half. Questions were written in pairs of the same kind, so the halves are alike. The split was fixed before anything was measured. Ways of matching were tried on the development half only; the held-out half was run once, after the choice was made.",
+  "groups": {
+   "english": "A work the library holds in English translation, asked in English.",
+   "german": "An Egyptian text, which the library holds in transliteration and in German, asked in German.",
+   "original": "A work held only in Sanskrit, Pali, Greek or Latin. The sentence is English and names the term it is after; the keywords are in the language of the text.",
+   "cross-language": "An English question about a text held only in the original, with no word of that language in it. A word search cannot answer these. They are here so that the numbers show that limit."
+  },
+  "limits": [
+   "One person wrote the questions, chose the expected passages and built the change that was measured. The held-out half guards against fitting particular questions, not against that person's way of asking.",
+   "98 questions is a small set: a difference of two or three questions between two ways of matching means nothing.",
+   "The questions lean towards what the author found while reading: well-known passages of Vitruvius, Euclid, the Hippocratic corpus, Suśruta and the Ebers papyrus."
+  ]
+ },
+ "questions": [
+  {
+   "n": 1,
+   "half": "development",
+   "group": "english",
+   "question": "Which passage of Vitruvius describes the volcanic ash (pozzolana) that makes Roman concrete harden under sea water?",
+   "keywords": "Vitruvius pozzolana concrete sea water",
+   "expected": [
+    "perseus-latin:vitruvius-de-architectura:eng:2.6.1",
+    "perseus-latin:vitruvius-de-architectura:lat:2.6.1"
+   ],
+   "passage_says": "A powder found near Baiae and Vesuvius which, mixed with lime and rubble, sets hard under water."
+  },
+  {
+   "n": 2,
+   "half": "held-out",
+   "group": "english",
+   "question": "Why did Vitruvius consider water carried in lead pipes to be bad for health?",
+   "keywords": "Vitruvius lead pipes health",
+   "expected": [
+    "perseus-latin:vitruvius-de-architectura:eng:8.6.10",
+    "perseus-latin:vitruvius-de-architectura:eng:8.6.11",
+    "perseus-latin:vitruvius-de-architectura:lat:8.6.10",
+    "perseus-latin:vitruvius-de-architectura:lat:8.6.11"
+   ],
+   "passage_says": "Clay pipes are more wholesome than lead; white lead comes from lead and harms the body; the pallor of plumbers."
+  },
+  {
+   "n": 3,
+   "half": "development",
+   "group": "english",
+   "question": "How did the Romans measure the distance travelled by a carriage on the road?",
+   "keywords": "odometer carriage wheel miles",
+   "expected": [
+    "perseus-latin:vitruvius-de-architectura:eng:10.9.1",
+    "perseus-latin:vitruvius-de-architectura:eng:10.9.2",
+    "perseus-latin:vitruvius-de-architectura:eng:10.9.3",
+    "perseus-latin:vitruvius-de-architectura:eng:10.9.4"
+   ],
+   "passage_says": "A carriage wheel of known size drives toothed drums that drop a pebble for every mile."
+  },
+  {
+   "n": 4,
+   "half": "held-out",
+   "group": "english",
+   "question": "How is the screw for raising water constructed according to Vitruvius?",
+   "keywords": "Archimedes screw raising water",
+   "expected": [
+    "perseus-latin:vitruvius-de-architectura:eng:10.6.1",
+    "perseus-latin:vitruvius-de-architectura:eng:10.6.2",
+    "perseus-latin:vitruvius-de-architectura:eng:10.6.3",
+    "perseus-latin:vitruvius-de-architectura:eng:10.6.4"
+   ],
+   "passage_says": "The water screw: a beam wound with withes into a spiral, cased with boards, set at the slope of the Pythagorean triangle."
+  },
+  {
+   "n": 5,
+   "half": "development",
+   "group": "english",
+   "question": "In what proportion should sand and lime be mixed for mortar?",
+   "keywords": "mortar lime sand ratio",
+   "expected": [
+    "perseus-latin:vitruvius-de-architectura:eng:2.5.1"
+   ],
+   "passage_says": "Three parts of pit sand to one of lime, or two of river or sea sand to one."
+  },
+  {
+   "n": 6,
+   "half": "held-out",
+   "group": "english",
+   "question": "In which season should sun-dried bricks be made, and how long should they dry before use?",
+   "keywords": "bricks season drying two years",
+   "expected": [
+    "perseus-latin:vitruvius-de-architectura:eng:2.3.2"
+   ],
+   "passage_says": "Bricks should be made in spring or autumn and are best when made two years before use."
+  },
+  {
+   "n": 7,
+   "half": "development",
+   "group": "english",
+   "question": "Where does Vitruvius describe a man with arms and legs stretched out who fits into a circle and a square?",
+   "keywords": "Vitruvian man circle square navel",
+   "expected": [
+    "perseus-latin:vitruvius-de-architectura:eng:3.1.3"
+   ],
+   "passage_says": "A man lying on his back with hands and feet extended touches a circle centred on his navel; his height equals his arm span, as in a square."
+  },
+  {
+   "n": 8,
+   "half": "held-out",
+   "group": "english",
+   "question": "How did Archimedes find out that silver had been mixed into the king's golden crown?",
+   "keywords": "Archimedes crown gold silver",
+   "expected": [
+    "perseus-latin:vitruvius-de-architectura:eng:9.pr.9",
+    "perseus-latin:vitruvius-de-architectura:eng:9.pr.10",
+    "perseus-latin:vitruvius-de-architectura:eng:9.pr.11",
+    "perseus-latin:vitruvius-de-architectura:eng:9.pr.12"
+   ],
+   "passage_says": "Hiero's crown: Archimedes in the bath, then the water displaced by equal weights of gold, silver and the crown."
+  },
+  {
+   "n": 9,
+   "half": "development",
+   "group": "english",
+   "question": "How can one tell whether the water of a spring is wholesome before building an aqueduct?",
+   "keywords": "testing water quality spring",
+   "expected": [
+    "perseus-latin:vitruvius-de-architectura:eng:8.4.1",
+    "perseus-latin:vitruvius-de-architectura:eng:8.4.2"
+   ],
+   "passage_says": "Look at the people who live near the spring; sprinkle the water on a bronze vessel; boil it; see whether vegetables cook quickly in it."
+  },
+  {
+   "n": 10,
+   "half": "held-out",
+   "group": "english",
+   "question": "At what time of year should timber be felled?",
+   "keywords": "timber felling season",
+   "expected": [
+    "perseus-latin:vitruvius-de-architectura:eng:2.9.1"
+   ],
+   "passage_says": "Timber should be felled between early autumn and the time when Favonius begins to blow."
+  },
+  {
+   "n": 11,
+   "half": "development",
+   "group": "english",
+   "question": "What were the bronze vessels placed in ancient theatres meant to do?",
+   "keywords": "theatre acoustics bronze vessels",
+   "expected": [
+    "perseus-latin:vitruvius-de-architectura:eng:5.5.1",
+    "perseus-latin:vitruvius-de-architectura:eng:5.5.3"
+   ],
+   "passage_says": "Bronze vessels tuned to the fourth, the fifth and so on are set in niches, so that the voice gains in clearness."
+  },
+  {
+   "n": 12,
+   "half": "held-out",
+   "group": "english",
+   "question": "How does a water mill for grinding grain work in Vitruvius?",
+   "keywords": "water mill grinding grain",
+   "expected": [
+    "perseus-latin:vitruvius-de-architectura:eng:10.5.2"
+   ],
+   "passage_says": "Water mills: a toothed drum on the axle of the wheel turns a horizontal one that drives the millstone."
+  },
+  {
+   "n": 13,
+   "half": "development",
+   "group": "english",
+   "question": "How was quicksilver obtained from cinnabar, and what was it used for?",
+   "keywords": "mercury cinnabar gilding",
+   "expected": [
+    "perseus-latin:vitruvius-de-architectura:eng:7.8.1",
+    "perseus-latin:vitruvius-de-architectura:eng:7.8.2",
+    "perseus-latin:vitruvius-de-architectura:eng:7.8.3",
+    "perseus-latin:vitruvius-de-architectura:eng:7.8.4"
+   ],
+   "passage_says": "The ore of cinnabar is heated and the fumes settle as quicksilver; without it silver and copper cannot be gilded."
+  },
+  {
+   "n": 14,
+   "half": "held-out",
+   "group": "english",
+   "question": "How was the blue pigment made that was first produced in Alexandria?",
+   "keywords": "Egyptian blue pigment recipe",
+   "expected": [
+    "perseus-latin:vitruvius-de-architectura:eng:7.11.1"
+   ],
+   "passage_says": "Blue: sand and flowers of natron ground with copper filings, made into balls and burnt in a furnace."
+  },
+  {
+   "n": 15,
+   "half": "development",
+   "group": "english",
+   "question": "How did earlier generations test whether the site for a new town was healthy?",
+   "keywords": "healthy site town livers cattle",
+   "expected": [
+    "perseus-latin:vitruvius-de-architectura:eng:1.4.9",
+    "perseus-latin:vitruvius-de-architectura:eng:1.4.10"
+   ],
+   "passage_says": "They sacrificed cattle that had grazed on the site and inspected their livers."
+  },
+  {
+   "n": 16,
+   "half": "held-out",
+   "group": "english",
+   "question": "Which three qualities does Vitruvius require of every building?",
+   "keywords": "Vitruvius durability utility beauty",
+   "expected": [
+    "perseus-latin:vitruvius-de-architectura:eng:1.3.2",
+    "perseus-latin:vitruvius-de-architectura:lat:1.3.2"
+   ],
+   "passage_says": "All must be built with due reference to durability, convenience and beauty (firmitas, utilitas, venustas)."
+  },
+  {
+   "n": 17,
+   "half": "development",
+   "group": "english",
+   "question": "Which instrument does Vitruvius recommend for levelling the course of an aqueduct?",
+   "keywords": "chorobates levelling aqueduct",
+   "expected": [
+    "perseus-latin:vitruvius-de-architectura:eng:8.5.1",
+    "perseus-latin:vitruvius-de-architectura:eng:8.5.2",
+    "perseus-latin:vitruvius-de-architectura:lat:8.5.1"
+   ],
+   "passage_says": "Levelling is done most accurately with the chorobates, a straightedge twenty feet long with plumb lines and a water groove."
+  },
+  {
+   "n": 18,
+   "half": "held-out",
+   "group": "english",
+   "question": "Who first devised water clocks according to Vitruvius?",
+   "keywords": "Ctesibius water clock",
+   "expected": [
+    "perseus-latin:vitruvius-de-architectura:eng:9.8.2",
+    "perseus-latin:vitruvius-de-architectura:eng:9.8.4"
+   ],
+   "passage_says": "Ctesibius of Alexandria, son of a barber, who discovered the pressure of air and made the first water clocks."
+  },
+  {
+   "n": 19,
+   "half": "development",
+   "group": "english",
+   "question": "Did the Hippocratic author believe that epilepsy is sent by the gods?",
+   "keywords": "epilepsy sacred disease divine",
+   "expected": [
+    "perseus-greek:hippocrates-tlg027:eng:1",
+    "perseus-greek:hippocrates-tlg027:eng:2",
+    "perseus-greek:hippocrates-tlg027:eng:18"
+   ],
+   "passage_says": "The disease called sacred is no more divine than other diseases and has a natural cause."
+  },
+  {
+   "n": 20,
+   "half": "held-out",
+   "group": "english",
+   "question": "What effect does drinking stagnant marsh water have on health according to Airs, Waters, Places?",
+   "keywords": "stagnant marsh water spleen",
+   "expected": [
+    "perseus-greek:hippocrates-tlg002:eng:7"
+   ],
+   "passage_says": "Marshy, stagnant waters are bad: those who drink them have large, obstructed spleens and hard bellies."
+  },
+  {
+   "n": 21,
+   "half": "development",
+   "group": "english",
+   "question": "Which changes in a patient's face are signs of approaching death?",
+   "keywords": "Hippocratic facies signs of death face",
+   "expected": [
+    "perseus-greek:hippocrates-tlg003:eng:2"
+   ],
+   "passage_says": "A sharp nose, hollow eyes, collapsed temples, cold contracted ears: the worst appearance of the face."
+  },
+  {
+   "n": 22,
+   "half": "held-out",
+   "group": "english",
+   "question": "Where is the saying that life is short and the art is long?",
+   "keywords": "life is short art is long",
+   "expected": [
+    "perseus-greek:hippocrates-tlg012:eng:1.1"
+   ],
+   "passage_says": "Aphorisms 1.1: Life is short, and Art long; the crisis fleeting; experience perilous, and decision difficult."
+  },
+  {
+   "n": 23,
+   "half": "development",
+   "group": "english",
+   "question": "What does the Hippocratic Oath say about giving a deadly drug or a pessary to cause abortion?",
+   "keywords": "Hippocratic oath poison abortion",
+   "expected": [
+    "perseus-greek:hippocrates-tlg013:eng:1"
+   ],
+   "passage_says": "Neither will I administer a poison to anybody when asked to do so, nor give a woman a pessary to cause abortion."
+  },
+  {
+   "n": 24,
+   "half": "held-out",
+   "group": "english",
+   "question": "How should a physician trepan the skull without injuring the membrane underneath?",
+   "keywords": "trepanation skull technique",
+   "expected": [
+    "perseus-greek:hippocrates-tlg007:eng:21"
+   ],
+   "passage_says": "On trepanning: do not saw the bone down to the membrane at once; cool the trepan in water; examine the track often."
+  },
+  {
+   "n": 25,
+   "half": "development",
+   "group": "english",
+   "question": "How were haemorrhoids burnt with a hot iron?",
+   "keywords": "haemorrhoids cautery hot iron",
+   "expected": [
+    "perseus-greek:hippocrates-tlg029:eng:2",
+    "perseus-greek:hippocrates-tlg029:eng:6"
+   ],
+   "passage_says": "Seven or eight small irons heated red and applied; or a tube put into the anus and a red-hot iron passed down it."
+  },
+  {
+   "n": 26,
+   "half": "held-out",
+   "group": "english",
+   "question": "How should barley gruel be prepared for patients with acute diseases?",
+   "keywords": "barley gruel ptisan preparation",
+   "expected": [
+    "perseus-greek:hippocrates-tlg004:eng:5"
+   ],
+   "passage_says": "Ptisans are to be made of the very best barley and well boiled."
+  },
+  {
+   "n": 27,
+   "half": "development",
+   "group": "english",
+   "question": "How is a dislocated shoulder reduced with the heel placed in the armpit?",
+   "keywords": "shoulder dislocation reduction heel armpit",
+   "expected": [
+    "perseus-greek:hippocrates-tlg010:eng:3"
+   ],
+   "passage_says": "The patient lies on his back; the operator sits beside him, pulls the arm and pushes with his heel in the armpit."
+  },
+  {
+   "n": 28,
+   "half": "held-out",
+   "group": "english",
+   "question": "Which aphorism says that what drugs do not cure the knife cures, and what the knife does not cure fire cures?",
+   "keywords": "medicines iron fire cures incurable",
+   "expected": [
+    "perseus-greek:hippocrates-tlg012:eng:7.87"
+   ],
+   "passage_says": "Aphorisms 7.87: what medicines do not cure, iron cures; what iron cannot cure, fire cures; the rest is incurable."
+  },
+  {
+   "n": 29,
+   "half": "development",
+   "group": "english",
+   "question": "Does Hippocrates say that very fat people die sooner than thin people?",
+   "keywords": "fat persons die earlier",
+   "expected": [
+    "perseus-greek:hippocrates-tlg012:eng:2.44"
+   ],
+   "passage_says": "Aphorisms 2.44: persons who are naturally very fat are apt to die earlier than those who are slender."
+  },
+  {
+   "n": 30,
+   "half": "held-out",
+   "group": "english",
+   "question": "Which Hippocratic text compares learning medicine to sowing seed in good soil?",
+   "keywords": "learning medicine seed soil comparison",
+   "expected": [
+    "perseus-greek:hippocrates-tlg014:eng:3"
+   ],
+   "passage_says": "The Law 3: instruction in medicine is like the culture of the productions of the earth; natural disposition is the soil, the teacher's tenets the seed."
+  },
+  {
+   "n": 31,
+   "half": "development",
+   "group": "english",
+   "question": "What do the Hippocratic Precepts advise about fees when the patient is poor or a stranger?",
+   "keywords": "physician fee poor stranger free treatment",
+   "expected": [
+    "perseus-greek:hippocrates-tlg051:eng:6"
+   ],
+   "passage_says": "Precepts 6: sometimes give your services for nothing; help a stranger in financial straits."
+  },
+  {
+   "n": 32,
+   "half": "held-out",
+   "group": "english",
+   "question": "How does Airs, Waters, Places explain the infertility and impotence of the Scythians?",
+   "keywords": "Scythians impotence horse riding",
+   "expected": [
+    "perseus-greek:hippocrates-tlg002:eng:21",
+    "perseus-greek:hippocrates-tlg002:eng:22"
+   ],
+   "passage_says": "Their constitution and constant riding: from continued exercise on horseback they get defluxions in the joints and become impotent."
+  },
+  {
+   "n": 33,
+   "half": "development",
+   "group": "english",
+   "question": "How does Galen show by experiment that urine reaches the bladder through the ureters?",
+   "keywords": "Galen ureters ligature bladder experiment",
+   "expected": [
+    "perseus-greek:galen-natural-faculties:eng:1.13"
+   ],
+   "passage_says": "Natural Faculties 1.13: tying the ureters of a living animal and watching the bladder stay empty."
+  },
+  {
+   "n": 34,
+   "half": "held-out",
+   "group": "english",
+   "question": "How does Galen use the lodestone attracting iron as an argument about attraction in the body?",
+   "keywords": "Galen magnet iron attraction",
+   "expected": [
+    "perseus-greek:galen-natural-faculties:eng:1.14",
+    "perseus-greek:galen-natural-faculties:eng:2.7",
+    "perseus-greek:galen-natural-faculties:eng:3.15"
+   ],
+   "passage_says": "The stone that draws iron (the lodestone) shows that bodies have faculties attracting what is proper to them."
+  },
+  {
+   "n": 35,
+   "half": "development",
+   "group": "english",
+   "question": "What should be examined first when buying a horse?",
+   "keywords": "buying a horse feet hoofs",
+   "expected": [
+    "perseus-greek:xenophon-on-horsemanship:eng:1.2",
+    "perseus-greek:xenophon-on-horsemanship:eng:1.3"
+   ],
+   "passage_says": "Look first at the feet: a war-horse with bad feet is useless; then at the hoofs, thick rather than thin."
+  },
+  {
+   "n": 36,
+   "half": "held-out",
+   "group": "english",
+   "question": "What does Xenophon say about dealing with a horse when one is angry?",
+   "keywords": "horse anger never approach",
+   "expected": [
+    "perseus-greek:xenophon-on-horsemanship:eng:6.13"
+   ],
+   "passage_says": "The one best rule is never to approach a horse in anger."
+  },
+  {
+   "n": 37,
+   "half": "development",
+   "group": "english",
+   "question": "How does Ischomachus compare the duties of his wife to those of the queen bee?",
+   "keywords": "queen bee wife duties household",
+   "expected": [
+    "perseus-greek:xenophon-oeconomicus:eng:7.17",
+    "perseus-greek:xenophon-oeconomicus:eng:7.32",
+    "perseus-greek:xenophon-oeconomicus:eng:7.33",
+    "perseus-greek:xenophon-oeconomicus:eng:7.34",
+    "perseus-greek:xenophon-oeconomicus:eng:7.35"
+   ],
+   "passage_says": "The queen bee stays in the hive, sends the bees out, receives and keeps what they bring; so must the wife."
+  },
+  {
+   "n": 38,
+   "half": "held-out",
+   "group": "english",
+   "question": "Which passage praises the orderly stowage of gear on a Phoenician merchant ship?",
+   "keywords": "Phoenician ship order tackle",
+   "expected": [
+    "perseus-greek:xenophon-oeconomicus:eng:8.11",
+    "perseus-greek:xenophon-oeconomicus:eng:8.12",
+    "perseus-greek:xenophon-oeconomicus:eng:8.13",
+    "perseus-greek:xenophon-oeconomicus:eng:8.14"
+   ],
+   "passage_says": "The great Phoenician merchantman: so much tackle stowed separately in so small a space, and the mate knows where each thing is."
+  },
+  {
+   "n": 39,
+   "half": "development",
+   "group": "english",
+   "question": "Where does Cyrus tell Lysander that he planted part of his garden with his own hands?",
+   "keywords": "Cyrus Lysander garden planted",
+   "expected": [
+    "perseus-greek:xenophon-oeconomicus:eng:4.20",
+    "perseus-greek:xenophon-oeconomicus:eng:4.21",
+    "perseus-greek:xenophon-oeconomicus:eng:4.22",
+    "perseus-greek:xenophon-oeconomicus:eng:4.23",
+    "perseus-greek:xenophon-oeconomicus:eng:4.24"
+   ],
+   "passage_says": "Lysander admires the trees; Cyrus says the arrangement is his own work and that he did some of the planting himself."
+  },
+  {
+   "n": 40,
+   "half": "held-out",
+   "group": "english",
+   "question": "What does Xenophon say about farmers who neglect to collect manure?",
+   "keywords": "manure neglect farming",
+   "expected": [
+    "perseus-greek:xenophon-oeconomicus:eng:20.10",
+    "perseus-greek:xenophon-oeconomicus:eng:20.11"
+   ],
+   "passage_says": "Everyone says nothing is so good as manure and it is easy to get, yet some take care to have it collected and others neglect it."
+  },
+  {
+   "n": 41,
+   "half": "development",
+   "group": "english",
+   "question": "Where does Euclid prove the Pythagorean theorem?",
+   "keywords": "Pythagorean theorem right-angled triangle squares",
+   "expected": [
+    "perseus-greek:euclid-elements:eng:1.prop.47"
+   ],
+   "passage_says": "Elements 1.47: in right-angled triangles the square on the side subtending the right angle equals the squares on the sides containing it."
+  },
+  {
+   "n": 42,
+   "half": "held-out",
+   "group": "english",
+   "question": "How does Euclid prove that there are infinitely many prime numbers?",
+   "keywords": "infinitely many prime numbers proof",
+   "expected": [
+    "perseus-greek:euclid-elements:eng:9.prop.20"
+   ],
+   "passage_says": "Elements 9.20: prime numbers are more than any assigned multitude of prime numbers."
+  },
+  {
+   "n": 43,
+   "half": "development",
+   "group": "english",
+   "question": "What is Euclid's method for finding the greatest common divisor of two numbers?",
+   "keywords": "greatest common divisor two numbers",
+   "expected": [
+    "perseus-greek:euclid-elements:eng:7.prop.2",
+    "perseus-greek:euclid-elements:eng:7.prop.1"
+   ],
+   "passage_says": "Elements 7.2: given two numbers not prime to one another, to find their greatest common measure (by repeated subtraction, 7.1)."
+  },
+  {
+   "n": 44,
+   "half": "held-out",
+   "group": "english",
+   "question": "What is Euclid's fifth postulate about lines that meet when the interior angles are less than two right angles?",
+   "keywords": "parallel postulate interior angles",
+   "expected": [
+    "perseus-greek:euclid-elements:eng:1.post.5"
+   ],
+   "passage_says": "Postulate 5: if a straight line falling on two straight lines makes the interior angles on one side less than two right angles, the lines meet on that side."
+  },
+  {
+   "n": 45,
+   "half": "development",
+   "group": "english",
+   "question": "Where does Euclid show that the three angles of a triangle are equal to two right angles?",
+   "keywords": "angles of a triangle sum two right angles",
+   "expected": [
+    "perseus-greek:euclid-elements:eng:1.prop.32"
+   ],
+   "passage_says": "Elements 1.32: the three interior angles of a triangle are equal to two right angles."
+  },
+  {
+   "n": 46,
+   "half": "held-out",
+   "group": "english",
+   "question": "Which proposition says that the angle in a semicircle is a right angle?",
+   "keywords": "angle in a semicircle right angle",
+   "expected": [
+    "perseus-greek:euclid-elements:eng:3.prop.31"
+   ],
+   "passage_says": "Elements 3.31: in a circle the angle in the semicircle is right."
+  },
+  {
+   "n": 47,
+   "half": "development",
+   "group": "english",
+   "question": "Which proposition states that circles are to one another as the squares on their diameters?",
+   "keywords": "circles ratio squares diameters",
+   "expected": [
+    "perseus-greek:euclid-elements:eng:12.prop.2"
+   ],
+   "passage_says": "Elements 12.2: circles are to one another as the squares on the diameters."
+  },
+  {
+   "n": 48,
+   "half": "held-out",
+   "group": "english",
+   "question": "How does Euclid define magnitudes that are in the same ratio?",
+   "keywords": "same ratio definition equimultiples",
+   "expected": [
+    "perseus-greek:euclid-elements:eng:5.def.5"
+   ],
+   "passage_says": "Elements 5 def. 5: magnitudes are in the same ratio when any equimultiples alike exceed, equal or fall short."
+  },
+  {
+   "n": 49,
+   "half": "development",
+   "group": "german",
+   "question": "Welcher Text beschreibt die Probe mit Gerste und Emmer, die eine Frau mit ihrem Urin befeuchtet, um zu erfahren, ob sie gebären wird?",
+   "keywords": "Gerste Emmer Urin Schwangerschaft",
+   "expected": [
+    "aes:papyrus-berlin-p-3038:deu:verso-medizinischer-text-lines-23-2-vso.-2-2-23-5-vso.-2-5",
+    "aes:papyrus-berlin-p-3038:egy:verso-medizinischer-text-lines-23-2-vso.-2-2-23-5-vso.-2-5"
+   ],
+   "passage_says": "Papyrus Berlin 3038: barley and emmer moistened daily with the woman's urine; if both grow she will give birth."
+  },
+  {
+   "n": 50,
+   "half": "held-out",
+   "group": "german",
+   "question": "Wo wird Krokodilkot als Mittel genannt, damit eine Frau nicht schwanger wird?",
+   "keywords": "Krokodilkot Verhütungsmittel",
+   "expected": [
+    "aes:papyrus-kahun-vi-1:deu:pkahun-vi.1-london-uc-32057-lines-3.6",
+    "aes:papyrus-kahun-vi-1:egy:pkahun-vi.1-london-uc-32057-lines-3.6"
+   ],
+   "passage_says": "Papyrus Kahun VI.1, 3.6: not letting a woman become pregnant; dung of a crocodile crushed in fermented plant mucilage."
+  },
+  {
+   "n": 51,
+   "half": "development",
+   "group": "german",
+   "question": "Womit soll man das Haus besprengen, um Flöhe zu vertreiben?",
+   "keywords": "Flöhe Haus Natron",
+   "expected": [
+    "aes:papyrus-ebers:deu:97-15-98-18-eb-840-853-mittel-gegen-schadlingsbefall-lines-97-15-97-16",
+    "aes:papyrus-ebers:egy:97-15-98-18-eb-840-853-mittel-gegen-schadlingsbefall-lines-97-15-97-16"
+   ],
+   "passage_says": "Papyrus Ebers 97,15-16: sprinkle the house with natron water to get rid of fleas."
+  },
+  {
+   "n": 52,
+   "half": "held-out",
+   "group": "german",
+   "question": "Wie verhindert man, dass eine Schlange aus ihrem Loch herauskommt?",
+   "keywords": "Schlange Loch Fisch",
+   "expected": [
+    "aes:papyrus-ebers:deu:97-15-98-18-eb-840-853-mittel-gegen-schadlingsbefall-lines-97-17-97-19",
+    "aes:papyrus-ebers:egy:97-15-98-18-eb-840-853-mittel-gegen-schadlingsbefall-lines-97-17-97-19"
+   ],
+   "passage_says": "Papyrus Ebers 97,17-19: a dried bulti fish laid at the mouth of the hole keeps the snake in."
+  },
+  {
+   "n": 53,
+   "half": "development",
+   "group": "german",
+   "question": "Welches Mittel gegen graue Haare verwendet das Blut eines schwarzen Kalbes?",
+   "keywords": "graue Haare Blut schwarzes Kalb",
+   "expected": [
+    "aes:papyrus-ebers:deu:65-8-66-7-eb-451-463-heilmittel-gegen-ergrauen-des-haares-lines-65-8-65-9",
+    "aes:papyrus-ebers:egy:65-8-66-7-eb-451-463-heilmittel-gegen-ergrauen-des-haares-lines-65-8-65-9"
+   ],
+   "passage_says": "Papyrus Ebers 65,8-9: against greying, blood of a black calf boiled with oil and rubbed on the head."
+  },
+  {
+   "n": 54,
+   "half": "held-out",
+   "group": "german",
+   "question": "Welches Mittel gegen den Bandwurm wird aus der Wurzel des Granatapfelbaums bereitet?",
+   "keywords": "Bandwurm Granatapfel Wurzel",
+   "expected": [
+    "aes:papyrus-ebers:deu:2-7-25-11-eb-4-103-sammelhandschrift-fur-bauchbeschwerden-lines-16-13-16-18",
+    "aes:papyrus-ebers:egy:2-7-25-11-eb-4-103-sammelhandschrift-fur-bauchbeschwerden-lines-16-13-16-18"
+   ],
+   "passage_says": "Papyrus Ebers 16,13-18: to kill the tapeworm, root of the pomegranate tree in water, left in the dew overnight, strained and drunk."
+  },
+  {
+   "n": 55,
+   "half": "development",
+   "group": "german",
+   "question": "Welcher Fall des Papyrus Edwin Smith beschreibt eine Kopfwunde, bei der der Schädel zertrümmert ist und das Gehirn freiliegt?",
+   "keywords": "Edwin Smith Schädel zertrümmert Gehirn",
+   "expected": [
+    "aes:papyrus-edwin-smith:deu:1.1-9.18-wundenbuch-kopfverletzungen-fall-1-27-lines-2.17-2.24",
+    "aes:papyrus-edwin-smith:egy:1.1-9.18-wundenbuch-kopfverletzungen-fall-1-27-lines-2.17-2.24",
+    "aes:papyrus-edwin-smith:deu:1.1-9.18-wundenbuch-kopfverletzungen-fall-1-27-lines-2.24-3.1",
+    "aes:papyrus-edwin-smith:egy:1.1-9.18-wundenbuch-kopfverletzungen-fall-1-27-lines-2.24-3.1"
+   ],
+   "passage_says": "Papyrus Edwin Smith, case 6: a gaping head wound, the skull smashed and the brain laid open; something throbs under the fingers."
+  },
+  {
+   "n": 56,
+   "half": "held-out",
+   "group": "german",
+   "question": "Wo beginnt im Papyrus Ebers das Geheimwissen des Arztes über das Herz und die Gefäße, die zu jedem Körperteil führen?",
+   "keywords": "Geheimwissen Arzt Herz Gefäße",
+   "expected": [
+    "aes:papyrus-ebers:deu:99-1-102-16-eb-854-855-geheimwissen-des-arztes-das-gefa-buch-lines-99-1-99-11",
+    "aes:papyrus-ebers:egy:99-1-102-16-eb-854-855-geheimwissen-des-arztes-das-gefa-buch-lines-99-1-99-11"
+   ],
+   "passage_says": "Papyrus Ebers 99,1-11: beginning of the physician's secret knowledge of the movement of the heart; vessels lead from it to every part of the body."
+  },
+  {
+   "n": 57,
+   "half": "development",
+   "group": "german",
+   "question": "Welcher Spruch gegen Verbrennungen lässt Isis das Feuer löschen und wird über der Milch einer Frau gesprochen, die einen Knaben geboren hat?",
+   "keywords": "Verbrennung Spruch Isis Horus Milch",
+   "expected": [
+    "aes:papyrus-ebers:deu:67-17-69-22-eb-482-514-heilmittel-fur-verbrennungen-und-heilmittel-zum-beseitigen-von-striemen-lines-69-3-69-6",
+    "aes:papyrus-ebers:egy:67-17-69-22-eb-482-514-heilmittel-fur-verbrennungen-und-heilmittel-zum-beseitigen-von-striemen-lines-69-3-69-6",
+    "aes:papyrus-ebers:deu:67-17-69-22-eb-482-514-heilmittel-fur-verbrennungen-und-heilmittel-zum-beseitigen-von-striemen-lines-69-6-69-7",
+    "aes:papyrus-ebers:egy:67-17-69-22-eb-482-514-heilmittel-fur-verbrennungen-und-heilmittel-zum-beseitigen-von-striemen-lines-69-6-69-7"
+   ],
+   "passage_says": "Papyrus Ebers 69,3-7: Horus is burnt in the hills, Isis has water in her mouth; to be said over the milk of a woman who has borne a boy."
+  },
+  {
+   "n": 58,
+   "half": "held-out",
+   "group": "german",
+   "question": "Welches Rezept zum Verschönern der Haut nennt Honig, rotes Natron und unterägyptisches Salz?",
+   "keywords": "Haut verschönern Honig Natron Salz",
+   "expected": [
+    "aes:papyrus-edwin-smith:deu:21.3-8-vso-4.3-8-hautverschonerungsmittel-lines-21.3-vso-4.3-21.6-vso-4.6",
+    "aes:papyrus-edwin-smith:egy:21.3-8-vso-4.3-8-hautverschonerungsmittel-lines-21.3-vso-4.3-21.6-vso-4.6"
+   ],
+   "passage_says": "Papyrus Edwin Smith verso 21,3-6: honey, red natron and Lower Egyptian salt ground together and rubbed on."
+  },
+  {
+   "n": 59,
+   "half": "development",
+   "group": "german",
+   "question": "Wie erklärt der Papyrus Kahun, dass eine Frau nicht sehen kann und an ihrem Nacken leidet?",
+   "keywords": "Kahun Frau Augen Nacken Uterus",
+   "expected": [
+    "aes:papyrus-kahun-vi-1:deu:pkahun-vi.1-london-uc-32057-lines-1.1-1.5",
+    "aes:papyrus-kahun-vi-1:egy:pkahun-vi.1-london-uc-32057-lines-1.1-1.5"
+   ],
+   "passage_says": "Papyrus Kahun VI.1, 1,1-5: a woman whose eyes are ill and whose neck hurts; it is the uterus; fumigate her with incense and fresh oil."
+  },
+  {
+   "n": 60,
+   "half": "held-out",
+   "group": "german",
+   "question": "Bei welchem Hustenmittel wird der Rauch mit einem Schilfrohr eingeatmet?",
+   "keywords": "Husten Rauch Schilfrohr",
+   "expected": [
+    "aes:papyrus-ebers:deu:53-1-55-1-eb-305-325-heilmittel-gegen-husten-lines-54-8-54-9",
+    "aes:papyrus-ebers:egy:53-1-55-1-eb-305-325-heilmittel-gegen-husten-lines-54-8-54-9"
+   ],
+   "passage_says": "Papyrus Ebers 54,8-9: two plants ground and put on the fire; the smoke is swallowed through a reed for one day."
+  },
+  {
+   "n": 61,
+   "half": "development",
+   "group": "german",
+   "question": "Was weiß der Papyrus Ebers über die Verwendung der Rizinuspflanze?",
+   "keywords": "Rizinus Pflanze Verwendung",
+   "expected": [
+    "aes:papyrus-ebers:deu:46-10-48-20-eb-242-260-die-gottermittel-rezepte-gegen-kopfschmerzen-das-rizinus-buch-lines-47-14-47-20",
+    "aes:papyrus-ebers:egy:46-10-48-20-eb-242-260-die-gottermittel-rezepte-gegen-kopfschmerzen-das-rizinus-buch-lines-47-14-47-20",
+    "aes:papyrus-ebers:deu:46-10-48-20-eb-242-260-die-gottermittel-rezepte-gegen-kopfschmerzen-das-rizinus-buch-lines-47-20-48-3",
+    "aes:papyrus-ebers:egy:46-10-48-20-eb-242-260-die-gottermittel-rezepte-gegen-kopfschmerzen-das-rizinus-buch-lines-47-20-48-3"
+   ],
+   "passage_says": "Papyrus Ebers 47,15-48,3: what is made from the castor oil plant; roots for the head, seeds chewed with beer, seeds and oil for the hair."
+  },
+  {
+   "n": 62,
+   "half": "held-out",
+   "group": "german",
+   "question": "Wie wird ein Rind behandelt, das an der Wind-Krankheit leidet und dessen Augen triefen?",
+   "keywords": "Rind Wind Krankheit Augen",
+   "expected": [
+    "aes:papyrus-kahun-lv-2-veterinary:deu:veterinarmedizinischer-papyrus-kahun-lv.2-london-uc-32036-lines-34-51",
+    "aes:papyrus-kahun-lv-2-veterinary:egy:veterinarmedizinischer-papyrus-kahun-lv.2-london-uc-32036-lines-34-51",
+    "aes:papyrus-kahun-lv-2-veterinary:deu:veterinarmedizinischer-papyrus-kahun-lv.2-london-uc-32036-lines-51-69",
+    "aes:papyrus-kahun-lv-2-veterinary:egy:veterinarmedizinischer-papyrus-kahun-lv.2-london-uc-32036-lines-51-69"
+   ],
+   "passage_says": "Veterinary papyrus of Kahun, lines 34-69: a bull with the wind disease, eyes running, temples heavy; treatment and prognosis."
+  },
+  {
+   "n": 63,
+   "half": "development",
+   "group": "german",
+   "question": "Welches Mittel soll lockere Zähne wieder fest machen?",
+   "keywords": "Zähne festigen Mittel",
+   "expected": [
+    "aes:papyrus-ebers:deu:89-2-89-15-eb-739-749-heilmittel-gegen-zahnschmerzen-lines-89-12-89-13",
+    "aes:papyrus-ebers:egy:89-2-89-15-eb-739-749-heilmittel-gegen-zahnschmerzen-lines-89-12-89-13"
+   ],
+   "passage_says": "Papyrus Ebers 89,12-13: to make the teeth firm, celery, a plant and sweet beer, chewed and spat out."
+  },
+  {
+   "n": 64,
+   "half": "held-out",
+   "group": "german",
+   "question": "Welcher Spruch wird beim Auftragen eines Heilmittels auf einen kranken Körperteil gesprochen?",
+   "keywords": "Spruch Auftragen Heilmittel",
+   "expected": [
+    "aes:papyrus-ebers:deu:1-1-2-6-eb-1-3-spruche-zum-auftragen-eines-heilmittels-lines-1-1-1-10",
+    "aes:papyrus-ebers:egy:1-1-2-6-eb-1-3-spruche-zum-auftragen-eines-heilmittels-lines-1-1-1-10",
+    "aes:papyrus-ebers:deu:1-1-2-6-eb-1-3-spruche-zum-auftragen-eines-heilmittels-lines-1-10-1-19",
+    "aes:papyrus-ebers:egy:1-1-2-6-eb-1-3-spruche-zum-auftragen-eines-heilmittels-lines-1-10-1-19"
+   ],
+   "passage_says": "Papyrus Ebers 1,1-19: the spell for applying a remedy to any part of the body: I came from Heliopolis, I came from Sais."
+  },
+  {
+   "n": 65,
+   "half": "development",
+   "group": "original",
+   "question": "Which passage of the Suśrutasaṃhitā lists the eight branches of medicine, beginning with śalya and śālākya?",
+   "keywords": "salya salakya kayacikitsa",
+   "expected": [
+    "dcs:susrutasamhita-sutrasthana:san:su-su.-1-7"
+   ],
+   "passage_says": "Su. Sū. 1.7: śalya, śālākya, kāyacikitsā, bhūtavidyā, kaumārabhṛtya, agadatantra, rasāyanatantra, vājīkaraṇatantra."
+  },
+  {
+   "n": 66,
+   "half": "held-out",
+   "group": "original",
+   "question": "Where does Suśruta name the eight kinds of surgical operation: chedya, bhedya, lekhya and the rest?",
+   "keywords": "chedya bhedya lekhya vedhya",
+   "expected": [
+    "dcs:susrutasamhita-sutrasthana:san:su-su.-5-5"
+   ],
+   "passage_says": "Su. Sū. 5.5: surgical work is of eight kinds: chedya, bhedya, lekhya, vedhya, eṣya, āhārya, visrāvya, sīvya."
+  },
+  {
+   "n": 67,
+   "half": "development",
+   "group": "original",
+   "question": "How many sharp instruments (śastra) does Suśruta count?",
+   "keywords": "viṃśatiḥ śastrāṇi",
+   "expected": [
+    "dcs:susrutasamhita-sutrasthana:san:su-su.-8-3"
+   ],
+   "passage_says": "Su. Sū. 8.3: twenty sharp instruments, named one by one."
+  },
+  {
+   "n": 68,
+   "half": "held-out",
+   "group": "original",
+   "question": "Where does Suśruta say that there are a hundred and one blunt instruments (yantra) and that the hand is the chief of them?",
+   "keywords": "yantraśata hasta pradhāna",
+   "expected": [
+    "dcs:susrutasamhita-sutrasthana:san:su-su.-7-3"
+   ],
+   "passage_says": "Su. Sū. 7.3: a hundred and one yantras; know the hand to be the most important of them."
+  },
+  {
+   "n": 69,
+   "half": "development",
+   "group": "original",
+   "question": "How many kinds of leeches (jalaukā) does Suśruta distinguish, and which are poisonous (saviṣa)?",
+   "keywords": "jalauka savisa nirvisa",
+   "expected": [
+    "dcs:susrutasamhita-sutrasthana:san:su-su.-13-10",
+    "dcs:susrutasamhita-sutrasthana:san:su-su.-13-11",
+    "dcs:susrutasamhita-sutrasthana:san:su-su.-13-12",
+    "dcs:susrutasamhita-sutrasthana:san:su-su.-13-14"
+   ],
+   "passage_says": "Su. Sū. 13.10-14: twelve leeches, six poisonous and six not, their names and where each kind breeds."
+  },
+  {
+   "n": 70,
+   "half": "held-out",
+   "group": "original",
+   "question": "At what age does Suśruta have a child's ears pierced (karṇavyadha), and why?",
+   "keywords": "karṇavyadha bāla",
+   "expected": [
+    "dcs:susrutasamhita-sutrasthana:san:su-su.-16-3"
+   ],
+   "passage_says": "Su. Sū. 16.3: a child's ears are pierced for protection and ornament, in the sixth or seventh month."
+  },
+  {
+   "n": 71,
+   "half": "development",
+   "group": "original",
+   "question": "Where does the Arthaśāstra prescribe a rain gauge (varṣamāna) in the storehouse?",
+   "keywords": "varṣamāna koṣṭhāgāra",
+   "expected": [
+    "dcs:arthasastra-book-2:san:arthas-2-5-7"
+   ],
+   "passage_says": "Arthaśāstra 2.5.7: in the storehouse he should set up a bowl with a mouth one aratni wide as a rain gauge."
+  },
+  {
+   "n": 72,
+   "half": "held-out",
+   "group": "original",
+   "question": "What must the director of mines (ākarādhyakṣa) know according to the Arthaśāstra?",
+   "keywords": "ākarādhyakṣa",
+   "expected": [
+    "dcs:arthasastra-book-2:san:arthas-2-12-1"
+   ],
+   "passage_says": "Arthaśāstra 2.12.1: the director of mines, expert in copper, metals, smelting and colouring of gems, inspects old and new mines."
+  },
+  {
+   "n": 73,
+   "half": "development",
+   "group": "original",
+   "question": "Which verse of the Kṛṣiparāśara lists the eight parts of the plough (hala)?",
+   "keywords": "hala īṣā yuga",
+   "expected": [
+    "dcs:krsiparasara:san:krsipar-1-112"
+   ],
+   "passage_says": "Kṛṣiparāśara 1.112: the parts of the plough: pole, yoke, plough, ... the eight of the plough."
+  },
+  {
+   "n": 74,
+   "half": "held-out",
+   "group": "original",
+   "question": "Which two kinds of brass (pittala) does the Rasaratnasamuccaya distinguish?",
+   "keywords": "pittala dvividha",
+   "expected": [
+    "dcs:rasaratnasamuccaya:san:rrs-5-190"
+   ],
+   "passage_says": "Rasaratnasamuccaya 5.190: brass is of two kinds, rītikā and kākatuṇḍī."
+  },
+  {
+   "n": 75,
+   "half": "development",
+   "group": "original",
+   "question": "How does the Rasaratnasamuccaya explain the name of the crucible (mūṣā)?",
+   "keywords": "mūṣā muṣṇāti doṣān",
+   "expected": [
+    "dcs:rasaratnasamuccaya:san:rrs-10-2"
+   ],
+   "passage_says": "Rasaratnasamuccaya 10.2: because it steals away (muṣṇāti) the impurities it is called mūṣā."
+  },
+  {
+   "n": 76,
+   "half": "held-out",
+   "group": "original",
+   "question": "What are the three defects (doṣa) of mercury (pārada) according to the Rasārṇava?",
+   "keywords": "pārada doṣa",
+   "expected": [
+    "dcs:rasarnava:san:rarn-10-31"
+   ],
+   "passage_says": "Rasārṇava 10.31: mercury has three defects: poison, fire and dirt."
+  },
+  {
+   "n": 77,
+   "half": "development",
+   "group": "original",
+   "question": "Which sūtra of Pāṇini defines a word (pada) as that which ends in sup or tiṅ?",
+   "keywords": "sup tiṅ pada",
+   "expected": [
+    "dcs:astadhyayi:san:astadhyayi-1-4-14"
+   ],
+   "passage_says": "Aṣṭādhyāyī 1.4.14: suptiṅantaṃ padam."
+  },
+  {
+   "n": 78,
+   "half": "held-out",
+   "group": "original",
+   "question": "How does Pāṇini define the agent (kartṛ)?",
+   "keywords": "svatantraḥ kartā",
+   "expected": [
+    "dcs:astadhyayi:san:astadhyayi-1-4-54"
+   ],
+   "passage_says": "Aṣṭādhyāyī 1.4.54: svatantraḥ kartā, the agent is the independent one."
+  },
+  {
+   "n": 79,
+   "half": "development",
+   "group": "original",
+   "question": "Which sūtra of the Nyāyasūtra lists the four means of knowledge (pramāṇa): perception, inference, comparison and testimony?",
+   "keywords": "pratyakṣa anumāna upamāna śabda pramāṇa",
+   "expected": [
+    "dcs:nyayasutra:san:nyasu-1-1-3"
+   ],
+   "passage_says": "Nyāyasūtra 1.1.3: pratyakṣānumānopamānaśabdāḥ pramāṇāni."
+  },
+  {
+   "n": 80,
+   "half": "held-out",
+   "group": "original",
+   "question": "What are the five members (avayava) of an argument in the Nyāyasūtra?",
+   "keywords": "pratijñā hetu udāharaṇa upanaya nigamana",
+   "expected": [
+    "dcs:nyayasutra:san:nyasu-1-1-32"
+   ],
+   "passage_says": "Nyāyasūtra 1.1.32: pratijñā, hetu, udāharaṇa, upanaya and nigamana are the members."
+  },
+  {
+   "n": 81,
+   "half": "development",
+   "group": "original",
+   "question": "Which substances (dravya) does the Vaiśeṣikasūtra list?",
+   "keywords": "dravyāṇi pṛthivī āpas tejas vāyu",
+   "expected": [
+    "dcs:vaisesikasutra:san:vaissu-1-1-4"
+   ],
+   "passage_says": "Vaiśeṣikasūtra 1.1.4: earth, water, fire, air, ether, time, space, self and mind are the substances."
+  },
+  {
+   "n": 82,
+   "half": "held-out",
+   "group": "original",
+   "question": "Where does the Vaiśeṣikasūtra say that things fall because of heaviness (gurutva)?",
+   "keywords": "gurutva patana",
+   "expected": [
+    "dcs:vaisesikasutra:san:vaissu-5-1-7",
+    "dcs:vaisesikasutra:san:vaissu-5-1-13",
+    "dcs:vaisesikasutra:san:vaissu-5-1-18",
+    "dcs:vaisesikasutra:san:vaissu-5-2-3"
+   ],
+   "passage_says": "Vaiśeṣikasūtra 5.1.7 and the like: in the absence of conjunction, falling results from heaviness."
+  },
+  {
+   "n": 83,
+   "half": "development",
+   "group": "original",
+   "question": "How does the Sūryasiddhānta build the day from prāṇa, vināḍī and nāḍī?",
+   "keywords": "prāṇa vināḍī nāḍī",
+   "expected": [
+    "dcs:suryasiddhanta:san:sursiddh-1-11",
+    "dcs:suryasiddhanta:san:sursiddh-1-12"
+   ],
+   "passage_says": "Sūryasiddhānta 1.11-12: six prāṇas make a vināḍī, sixty of those a nāḍī, sixty nāḍīs a sidereal day and night."
+  },
+  {
+   "n": 84,
+   "half": "held-out",
+   "group": "original",
+   "question": "Which verse of the Ṛgveda Vedāṅgajyotiṣa names the five-year cycle (yuga)?",
+   "keywords": "pañcasaṃvatsara yuga",
+   "expected": [
+    "dcs:rgvedavedangajyotisa:san:rvj-1-1"
+   ],
+   "passage_says": "Vedāṅgajyotiṣa 1.1: Prajāpati, who consists of five years and presides over the yuga."
+  },
+  {
+   "n": 85,
+   "half": "development",
+   "group": "original",
+   "question": "Which five medicines (bhesajja) did the Buddha allow the monks: ghee, fresh butter, oil, honey and molasses?",
+   "keywords": "pañca bhesajjāni sappi navanīta tela madhu phāṇita",
+   "expected": [
+    "suttacentral:vinaya-khandhaka-6:pli:pli-tv-kd6-1.2",
+    "suttacentral:vinaya-khandhaka-6:pli:pli-tv-kd6-1.3"
+   ],
+   "passage_says": "Vinaya Kd 6, 1.2-3: these five medicines, namely ghee, butter, oil, honey and molasses; I allow them."
+  },
+  {
+   "n": 86,
+   "half": "held-out",
+   "group": "original",
+   "question": "Where does the physician Jīvaka cut open the scalp (sīsacchavi) of the merchant of Rājagaha?",
+   "keywords": "Jīvaka seṭṭhi sīsacchavi",
+   "expected": [
+    "suttacentral:vinaya-khandhaka-8:pli:pli-tv-kd8-1.18"
+   ],
+   "passage_says": "Vinaya Kd 8, 1.18: Jīvaka ties the merchant to a bed, cuts open the scalp, opens the suture and takes out two living things."
+  },
+  {
+   "n": 87,
+   "half": "development",
+   "group": "original",
+   "question": "Which five kinds of dwelling (leṇa) did the Buddha allow?",
+   "keywords": "pañca leṇāni",
+   "expected": [
+    "suttacentral:vinaya-khandhaka-16:pli:pli-tv-kd16-1.2"
+   ],
+   "passage_says": "Vinaya Kd 16, 1.2: I allow five dwellings: vihāra, aḍḍhayoga, pāsāda, hammiya, guhā."
+  },
+  {
+   "n": 88,
+   "half": "held-out",
+   "group": "original",
+   "question": "What was allowed when Pilindavaccha suffered from heat in the head (sīsābhitāpa)?",
+   "keywords": "Pilindavaccha sīsābhitāpa",
+   "expected": [
+    "suttacentral:vinaya-khandhaka-6:pli:pli-tv-kd6-13.1"
+   ],
+   "passage_says": "Vinaya Kd 6, 13.1: oil on the head, then treatment through the nose (natthukamma) and a nose spoon."
+  },
+  {
+   "n": 89,
+   "half": "development",
+   "group": "original",
+   "question": "Which saffron (κρόκος) does Dioscorides call the best for medical use?",
+   "keywords": "κρόκος κράτιστος",
+   "expected": [
+    "first1kgreek:dioscorides-materia-medica:grc:1.26.1"
+   ],
+   "passage_says": "Dioscorides 1.26: the best saffron for medical use is the Corycian, fresh and of good colour."
+  },
+  {
+   "n": 90,
+   "half": "held-out",
+   "group": "original",
+   "question": "What does Theophrastus say the papyrus (πάπυρος) is used for in Egypt?",
+   "keywords": "πάπυρος χρήσιμος",
+   "expected": [
+    "first1kgreek:theophrastus-tlg001:grc:4.8.4"
+   ],
+   "passage_says": "Theophrastus 4.8.4: the papyrus is useful for many things: boats, sails, mats, ropes, and the books known abroad."
+  },
+  {
+   "n": 91,
+   "half": "development",
+   "group": "original",
+   "question": "Where does Hero describe a small sphere (σφαιρίον) that spins on a pivot over a heated cauldron?",
+   "keywords": "λέβης σφαιρίον ἀτμίς",
+   "expected": [
+    "first1kgreek:hero-tlg001:grc:2.11"
+   ],
+   "passage_says": "Hero, Pneumatica 2.11: a cauldron is heated and a small sphere turns on a pivot as the steam escapes through bent tubes."
+  },
+  {
+   "n": 92,
+   "half": "held-out",
+   "group": "original",
+   "question": "What is the Greek wording of Euclid's definition of a point (σημεῖον)?",
+   "keywords": "σημεῖον μέρος οὐθέν",
+   "expected": [
+    "perseus-greek:euclid-elements:grc:1.def.1"
+   ],
+   "passage_says": "Euclid 1 def. 1: σημεῖόν ἐστιν, οὗ μέρος οὐθέν."
+  },
+  {
+   "n": 93,
+   "half": "development",
+   "group": "original",
+   "question": "Where does Vitruvius use the words firmitas, utilitas and venustas?",
+   "keywords": "firmitas utilitas venustas",
+   "expected": [
+    "perseus-latin:vitruvius-de-architectura:lat:1.3.2",
+    "perseus-latin:vitruvius-de-architectura:eng:1.3.2"
+   ],
+   "passage_says": "Vitruvius 1.3.2: ut habeatur ratio firmitatis, utilitatis, venustatis."
+  },
+  {
+   "n": 94,
+   "half": "held-out",
+   "group": "original",
+   "question": "What is the Latin wording of Vitruvius's warning that lead (plumbum) makes water unwholesome?",
+   "keywords": "plumbum aqua cerussa",
+   "expected": [
+    "perseus-latin:vitruvius-de-architectura:lat:8.6.10",
+    "perseus-latin:vitruvius-de-architectura:lat:8.6.11",
+    "perseus-latin:vitruvius-de-architectura:eng:8.6.10",
+    "perseus-latin:vitruvius-de-architectura:eng:8.6.11"
+   ],
+   "passage_says": "Vitruvius 8.6.10: plumbum videtur esse ideo vitiosum, quod ex eo cerussa nascitur."
+  },
+  {
+   "n": 95,
+   "half": "development",
+   "group": "cross-language",
+   "question": "What does Suśruta say about the use of leeches?",
+   "keywords": "Sushruta leeches bloodletting",
+   "expected": [
+    "dcs:susrutasamhita-sutrasthana:san:su-su.-13-4",
+    "dcs:susrutasamhita-sutrasthana:san:su-su.-13-9",
+    "dcs:susrutasamhita-sutrasthana:san:su-su.-13-10",
+    "dcs:susrutasamhita-sutrasthana:san:su-su.-13-11",
+    "dcs:susrutasamhita-sutrasthana:san:su-su.-13-12"
+   ],
+   "passage_says": "Su. Sū. 13: the chapter on leeches (Sanskrit only)."
+  },
+  {
+   "n": 96,
+   "half": "held-out",
+   "group": "cross-language",
+   "question": "Which Indian text prescribes a rain gauge for the royal storehouse?",
+   "keywords": "rain gauge Arthashastra",
+   "expected": [
+    "dcs:arthasastra-book-2:san:arthas-2-5-7"
+   ],
+   "passage_says": "Arthaśāstra 2.5.7 (Sanskrit only)."
+  },
+  {
+   "n": 97,
+   "half": "development",
+   "group": "cross-language",
+   "question": "What does Theophrastus say about the papyrus plant?",
+   "keywords": "Theophrastus papyrus Egypt",
+   "expected": [
+    "first1kgreek:theophrastus-tlg001:grc:4.8.3",
+    "first1kgreek:theophrastus-tlg001:grc:4.8.4"
+   ],
+   "passage_says": "Theophrastus 4.8.3-4 (Greek only)."
+  },
+  {
+   "n": 98,
+   "half": "held-out",
+   "group": "cross-language",
+   "question": "What does Dioscorides say about saffron?",
+   "keywords": "Dioscorides saffron",
+   "expected": [
+    "first1kgreek:dioscorides-materia-medica:grc:1.26.1"
+   ],
+   "passage_says": "Dioscorides 1.26 (Greek only)."
+  }
+ ]
+}

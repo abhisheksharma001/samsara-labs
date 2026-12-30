@@ -1,0 +1,34 @@
+{
+ "version": 1,
+ "user_agent": "test-agent/0 (fixture)",
+ "sources": [
+  {"id": "fix-tei", "name": "Fixture TEI", "adapter": "tei_cts", "enabled": true,
+   "tradition": "Roman", "license": null,
+   "license_evidence": "file header", "attribution": "Fixture Library",
+   "repo_url": "https://example.org/tei", "base_url": "https://example.org/tei/raw/",
+   "works": [
+    {"work_id": "de-exemplo", "author": "Fixturius", "topics": ["hydraulics", "architecture"],
+     "files": [{"path": "licensed.xml", "language": "lat", "kind": "original"},
+               {"path": "no-licence.xml", "language": "eng", "kind": "translation"},
+               {"path": "noncommercial.xml", "language": "fra", "kind": "translation"},
+               {"path": "missing.xml", "language": "deu", "kind": "translation"}]}
+   ]},
+  {"id": "fix-dcs", "name": "Fixture DCS", "adapter": "conllu", "enabled": true,
+   "tradition": "Indian (Sanskrit)", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_evidence": "readme", "attribution": "Fixture Corpus",
+   "repo_url": "https://example.org/dcs", "base_url": "https://example.org/dcs/",
+   "works": [{"work_id": "krsi", "author": null, "topics": ["agriculture"],
+              "files": [{"path": "Kṛṣi par, 1.conllu", "language": "san", "kind": "original"}]}]},
+  {"id": "fix-unlicensed", "name": "Fixture without a licence", "adapter": "bilara", "enabled": true,
+   "tradition": "Indian Buddhist (Pali)", "license": "All rights reserved",
+   "license_evidence": "none", "attribution": "Nobody",
+   "repo_url": "https://example.org/b", "base_url": "https://example.org/b/",
+   "works": [{"work_id": "kd6", "work": "Khandhaka 6", "author": null, "topics": [],
+              "files": [{"path": "kd6.json", "language": "pli", "kind": "original"},
+                        {"path": "kd6-en.json", "language": "eng", "kind": "translation", "enabled": false, "not_run_reason": "translator's request"}]}]},
+  {"id": "fix-site", "name": "Fixture website", "adapter": "html_page", "enabled": false,
+   "not_run_reason": "Not run here: host not reachable",
+   "tradition": "Chinese", "license": null, "license_evidence": "n/a", "attribution": "n/a",
+   "repo_url": "https://blocked.example", "works": []}
+ ]
+}
